@@ -1498,6 +1498,200 @@ function mountContact2(root) {
 }
 function mountAbout2() { (async () => { await ensurePhoto(PRODUCTS[0], 'pack'); })(); }
 
+/* ---------- PRODUCT DETAIL (Option 2) ---------- */
+const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['hero', 'Angled view'], ['top', 'Top view'], ['stack', 'Stacked bars']];
+const pdp2Src = (p, v) => (v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
+const pdp2Cart = v2svg('<path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/>');
+function productPage2() {
+  const p = byId(route.params.id);
+  if (!p) return notFound();
+  const k = PRODUCTS.indexOf(p);
+  const nat = V2.nature[k] || V2.nature[0];
+  const wished = state.wish.includes(p.id);
+  const related = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
+  const goodness = [0, 1, 2, 3].map((i) => ({ n: V2.nature[(k + i) % V2.nature.length], p: PRODUCTS[(k + i) % PRODUCTS.length] }));
+  const sig = v2Sig(p);
+  const feats = [
+    { t: 'Two Layers', s: 'Bathing Bar', ic: v2Ico.layers },
+    { t: 'Kojic Acid &', s: 'Niacinamide', ic: v2Ico.drop },
+    { t: 'With Alpha', s: 'Arbutin', ic: v2Ico.sprout },
+    { t: esc(p.mood.join(' & ')), s: 'Signature', ic: v2Ico.leaf },
+    { t: 'Suitable for', s: 'All Skin Types', ic: v2Ico.heart },
+  ];
+  const points = [
+    'A two-layer bathing bar, as printed on the pack',
+    'Infused with Kojic Acid, Niacinamide and Alpha Arbutin',
+    `Botanical signature: ${esc(p.mood.join(' and ').toLowerCase())}`,
+    `Suitable for all skin types · net weight ${esc(p.weight)}`,
+  ];
+  const benefits = [
+    { t: esc(p.tagline), ic: v2Ico.leaf },
+    { t: 'Kojic Acid, Niacinamide &amp; Alpha Arbutin', ic: v2Ico.drop },
+    { t: 'Two layers in one bar', ic: v2Ico.layers },
+    { t: 'Suitable for all skin types', ic: v2Ico.heart },
+  ];
+  const tab = (id, label, on) => `<button type="button" role="tab" id="t-${id}" aria-controls="p-${id}" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="${on ? 'on' : ''}" data-tab="${id}">${label}</button>`;
+  return `<section class="v2-pdp"><div class="container">
+    <nav class="v2-crumbs v2-pdp__crumbs" aria-label="Breadcrumb"><a href="#/" aria-label="Home">${v2i('home')}</a><span aria-hidden="true">›</span><a href="#/shop">Shop</a><span aria-hidden="true">›</span><a href="#/shop?cat=${encodeURIComponent(p.category)}">${esc(p.category)} Soaps</a><span aria-hidden="true">›</span><span aria-current="page">${esc(p.fullName)}</span></nav>
+    <div class="v2-pdp__top">
+      <div class="v2-gal" data-reveal="fade">
+        <div class="v2-gal__rail">
+          <button type="button" class="v2-gal__step" data-gstep="-1" aria-label="Previous image">${v2svg('<path d="M6 15l6-6 6 6"/>')}</button>
+          <div class="v2-gal__thumbs" role="tablist" aria-label="Product images">
+            ${PDP2_VIEWS.map(([v, l], i) => `<button type="button" class="v2-gal__thumb ${i ? '' : 'on'}" role="tab" aria-selected="${!i}" aria-label="${l}" data-gview="${v}"><img ${v === 'card' || v === 'pack' ? `data-photo="${p.id}:${v}"` : ''} src="${pdp2Src(p, v)}" alt="" /></button>`).join('')}
+          </div>
+          <button type="button" class="v2-gal__step" data-gstep="1" aria-label="Next image">${v2svg('<path d="M6 9l6 6 6-6"/>')}</button>
+        </div>
+        <div class="v2-gal__main" id="v2GalMain">
+          <img id="v2GalImg" data-photo="${p.id}:card" src="${pdp2Src(p, 'card')}" alt="${esc(p.fullName)}" />
+          <button type="button" class="v2-gal__wish ${wished ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${wished}" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
+          <button type="button" class="v2-gal__zoom" id="v2GalZoom" aria-label="Zoom image">${v2svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/>')}</button>
+        </div>
+      </div>
+      <div class="v2-pdp__info" data-reveal>
+        <span class="v2-eyebrow">Bathing Bar</span>
+        <h1>${esc(p.fullName)}</h1>
+        <p class="v2-pdp__tag">${esc(p.tagline)}</p>
+        <p class="v2-pdp__price">${money(p.price)} <small>Inclusive of all taxes</small></p>
+        <div class="v2-pdp__row"><span>Weight:</span><div class="v2-pdp__chips" role="radiogroup" aria-label="Weight"><button type="button" class="v2-chip on" role="radio" aria-checked="true">${esc(p.weight)}</button></div></div>
+        <div class="v2-pdp__row"><span>Quantity:</span>
+          <div class="v2-qty"><button type="button" data-q="-1" aria-label="Decrease quantity">−</button><input id="v2Qty" type="text" inputmode="numeric" value="1" aria-label="Quantity" /><button type="button" data-q="1" aria-label="Increase quantity">+</button></div>
+        </div>
+        <div class="v2-pdp__ctas">
+          <button type="button" class="v2-btn v2-pdp__add" id="v2Add">${pdp2Cart} Add to Cart</button>
+          <button type="button" class="v2-btn v2-btn--ghost v2-pdp__wish ${wished ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${wished}">${I.heart} <span>${wished ? 'In Wishlist' : 'Add to Wishlist'}</span></button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="v2-pdp__feats" aria-label="In every bar">${feats.map((f) => `<li>${v2svg(f.ic)}<span>${f.t}<br/>${f.s}</span></li>`).join('')}</ul>
+
+    <div class="v2-tabs" role="tablist" aria-label="Product information">
+      ${tab('details', 'Product Details', true)}${tab('ingredients', 'Ingredients', false)}${tab('use', 'How to Use', false)}${tab('reviews', 'Reviews', false)}
+    </div>
+    <div class="v2-tabpanel" role="tabpanel" id="p-details" aria-labelledby="t-details">
+      <div class="v2-pdp__details">
+        <div>
+          <h2>Product Details</h2>
+          <p>${esc(p.description)}</p>
+          <ul class="v2-ticks">${points.map((t) => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
+        </div>
+        <div class="v2-kb">
+          <div class="v2-kb__img" style="--c:${nat.c}"><img src="assets/ingredients/${nat.img}.svg" alt="${esc(nat.n)}" loading="lazy" /></div>
+          <div class="v2-kb__list"><h3>Key Benefits</h3>
+            <ul>${benefits.map((b) => `<li><span>${v2svg(b.ic)}</span>${b.t}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="v2-tabpanel" role="tabpanel" id="p-ingredients" aria-labelledby="t-ingredients" hidden>
+      <div class="v2-pdp__details"><div>
+        <h2>Ingredients</h2>
+        <p>Key ingredients as printed on the ${esc(p.name)} pack.</p>
+        <ul class="v2-ticks">${p.infused.map((t) => `<li>${I.check}<span>${esc(t)}</span></li>`).join('')}</ul>
+      </div></div>
+    </div>
+    <div class="v2-tabpanel" role="tabpanel" id="p-use" aria-labelledby="t-use" hidden>
+      <div class="v2-pdp__details"><div>
+        <h2>How to Use</h2>
+        <ol class="v2-steps">
+          <li><b>1</b><span>Wet the bar and your skin with water.</span></li>
+          <li><b>2</b><span>Work the bar into a lather.</span></li>
+          <li><b>3</b><span>Rinse off well.</span></li>
+          <li><b>4</b><span>Rest the bar on a draining dish so it dries between uses.</span></li>
+        </ol>
+      </div></div>
+    </div>
+    <div class="v2-tabpanel" role="tabpanel" id="p-reviews" aria-labelledby="t-reviews" hidden>
+      <div class="v2-pdp__noreview">
+        <span>${v2i('smile')}</span>
+        <div><h2>No reviews yet</h2><p>Tried the ${esc(p.fullName)}? Tell us how it felt and your review could be featured here.</p></div>
+        <a href="#/contact" class="v2-btn v2-btn--ghost">Share Your Review ${I.arrow}</a>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="v2-sec v2-pdp__related" aria-labelledby="v2-also">
+    <div class="container">
+      ${v2Title('You May Also Like', 'v2-also')}
+      <div class="v2-grid v2-grid--4">${related.map(v2Card).join('')}</div>
+    </div>
+  </section>
+
+  <section class="v2-sec" aria-labelledby="v2-good">
+    <div class="container">
+      <div class="v2-good" data-reveal>
+        <span class="v2-good__leaf v2-good__leaf--l" aria-hidden="true">${V2_LEAVES}</span>
+        <span class="v2-good__leaf v2-good__leaf--r" aria-hidden="true">${V2_LEAVES}</span>
+        <div class="v2-good__copy"><h2 id="v2-good">Powered by<br/>Natural Goodness</h2><p>Botanical signatures, each paired with Kojic Acid, Niacinamide and Alpha Arbutin.</p></div>
+        <ul class="v2-good__row">${goodness.map(({ n, p: q }) => `<li><a href="#/product/${q.id}"><span class="v2-good__ic" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="" loading="lazy" /></span><strong>${n.n}</strong><small>${n.s}</small></a></li>`).join('')}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-services v2-pdp__services" aria-label="Shopping with UPRA">
+    <div class="container v2-services__row">${V2.services.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div>
+  </section>`;
+}
+function mountProduct2(root) {
+  const p = byId(route.params.id); if (!p) return;
+  setMeta(`${p.fullName} — UPRA`, p.short);
+  const ld = document.createElement('script'); ld.type = 'application/ld+json'; ld.id = 'productLd';
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.fullName, description: p.description, brand: { '@type': 'Brand', name: 'UPRA' },
+    offers: { '@type': 'Offer', price: p.price, priceCurrency: STORE.currency, availability: 'https://schema.org/InStock' } });
+  document.head.append(ld); cleanups.push(() => ld.remove());
+
+  const main = $('#v2GalMain', root), big = $('#v2GalImg', root), thumbs = $$('.v2-gal__thumb', root), qty = $('#v2Qty', root);
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + thumbs.length) % thumbs.length;
+    const v = thumbs[cur].dataset.gview;
+    thumbs.forEach((t, j) => { t.classList.toggle('on', j === cur); t.setAttribute('aria-selected', j === cur); });
+    thumbs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    main.classList.remove('zoom');
+    big.classList.add('out');
+    setTimeout(() => {
+      if (v === 'card' || v === 'pack') big.dataset.photo = `${p.id}:${v}`; else delete big.dataset.photo;
+      big.src = pdp2Src(p, v); big.classList.remove('out');
+    }, 220);
+  };
+  const setQty2 = (n) => { qty.value = String(Math.max(1, Math.min(99, Number.isFinite(n) ? n : 1))); };
+  const panels = $$('.v2-tabpanel', root), tabs = $$('[data-tab]', root);
+  const openTab = (id, focus) => {
+    tabs.forEach((t) => { const on = t.dataset.tab === id; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    panels.forEach((pn) => { pn.hidden = pn.id !== `p-${id}`; });
+  };
+  listen(root, 'click', (e) => {
+    let el;
+    if ((el = e.target.closest('[data-gview]'))) show(thumbs.indexOf(el));
+    else if ((el = e.target.closest('[data-gstep]'))) show(cur + +el.dataset.gstep);
+    else if ((el = e.target.closest('[data-q]'))) setQty2(+qty.value + +el.dataset.q);
+    else if ((el = e.target.closest('[data-tab]'))) openTab(el.dataset.tab);
+    else if (e.target.closest('#v2Add')) { addToCart(p.id, +qty.value || 1); }
+    else if (e.target.closest('#v2GalZoom') || (e.target === big)) {
+      const r = main.getBoundingClientRect();
+      if (e.target === big) big.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+      else big.style.transformOrigin = '50% 50%';
+      main.classList.toggle('zoom');
+    }
+  });
+  listen(qty, 'change', () => setQty2(parseInt(qty.value, 10)));
+  listen(main, 'pointermove', (e) => {
+    if (!main.classList.contains('zoom')) return;
+    const r = main.getBoundingClientRect();
+    big.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  });
+  listen($('.v2-tabs', root), 'keydown', (e) => {
+    const i = tabs.findIndex((t) => t.classList.contains('on'));
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { e.preventDefault(); openTab(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); }
+  });
+  // wishlist button label follows the saved state
+  const wishLabel = () => { const on = state.wish.includes(p.id); $$('.v2-pdp__wish span', root).forEach((s) => { s.textContent = on ? 'In Wishlist' : 'Add to Wishlist'; }); };
+  listen(root, 'click', (e) => { if (e.target.closest('[data-wish]')) setTimeout(wishLabel, 0); });
+  (async () => { await ensurePhoto(p, 'card'); await ensurePhoto(p, 'pack'); for (const x of PRODUCTS) await ensurePhoto(x, 'card'); })();
+}
+
 /* homepage design switch: both options live on the same page (#/) */
 let homeVariant = localStorage.getItem('upra.homeV') === '2' ? '2' : '1';
 const homeView = () => (homeVariant === '2' ? homePage2() : homePage());
@@ -1515,12 +1709,12 @@ function accountPage() {
     <a href="#/contact" class="acct-link">${I.arrow}<span><strong>Help &amp; contact</strong><small>Questions about an order</small></span></a>
   </div></section>`;
 }
-const V2_ONLY = ['shop', 'about', 'contact'];   // these pages exist only in the Option 2 design
+const V2_ONLY = ['shop', 'product', 'about', 'contact'];   // these pages exist only in the Option 2 design
 const ROUTES = {
   '': [homeView, homeMount, 'UPRA — Pure Care. Naturally Luxurious.'],
   collection: [homePage, mountHome, 'The Collection — UPRA'],
   shop: [shopPage2, mountShop2, 'Shop — UPRA'],
-  product: [productPage, mountProduct, 'UPRA'],
+  product: [productPage2, mountProduct2, 'UPRA'],
   cart: [cartPage, null, 'Your Bag — UPRA'],
   checkout: [checkoutPage, mountCheckout, 'Checkout — UPRA'],
   order: [orderPage, null, 'Thank You — UPRA'],
