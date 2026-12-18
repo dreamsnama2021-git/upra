@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>UPRA — Pure Care. Naturally Luxurious.</title>
+  <meta name="description" content="UPRA Two Layers Bars: De-Tan, Amber Oud, Neem-Tulsi, Rice Potato and Coolaqua bathing bars, infused with Kojic Acid, Niacinamide and Alpha Arbutin. Shop online." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <meta property="og:title" content="UPRA — Pure Care. Naturally Luxurious." />
+  <meta property="og:description" content="Experience the art of cleansing with UPRA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Nunito:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  } }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Organization", "name": "UPRA", "logo": "assets/logo.svg",
+    "slogan": "Pure Care. Naturally Luxurious." }
+  </script>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__logo"><img src="assets/logo.svg" alt="" width="220" /></div>
+      <div class="loader__bar"><span id="loaderBar"></span></div>
+      <p class="loader__note">Preparing the collection</p>
+    </div>
+  </div>
+
+  <!-- Page transition curtain -->
+  <div class="curtain" id="curtain" aria-hidden="true"><img src="assets/logo.svg" alt="" width="150" /></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <button class="icon-btn header__menu" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h12"/></svg>
+      </button>
+      <a href="#/" class="brand" data-link aria-label="UPRA home"><img src="assets/logo.svg" alt="UPRA" width="114" height="64" /></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#/" data-link>Home</a>
+        <a href="#/shop" data-link>Products</a>
+        <a href="#/about" data-link>About</a>
+        <a href="#/contact" data-link>Contact</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn" id="searchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        </button>
+        <a class="icon-btn v2-only" href="#/account" data-link aria-label="Account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="4"/><path d="M4.2 20.5c.7-4.1 3.9-6.6 7.8-6.6s7.1 2.5 7.8 6.6z"/></svg>
+        </a>
+        <a class="icon-btn" href="#/wishlist" data-link aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>
+          <span class="badge" id="wishCount" hidden>0</span>
+        </a>
+        <button class="icon-btn" id="cartBtn" aria-label="Open bag">
+          <svg class="v1-only" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+          <svg class="v2-only" viewBox="0 0 24 24"><path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/></svg>
+          <span class="badge" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile nav -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#/" data-link>Home</a>
+      <a href="#/shop" data-link>Products</a>
+      <a href="#/about" data-link>About</a>
+      <a href="#/contact" data-link>Contact</a>
+      <a href="#/wishlist" data-link>Wishlist</a>
+      <a href="#/faq" data-link>FAQs</a>
+    </nav>
+  </div>
+
+  <main id="main" tabindex="-1"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#/" data-link class="footer__logo" aria-label="UPRA home"><img src="assets/logo.svg" alt="UPRA" width="150" /></a>
+        <p>Pure care, naturally luxurious. Bars made for the everyday ritual.</p>
+        <div class="socials">
+          <a href="#" data-social="instagram" aria-label="UPRA on Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+          <a href="#" data-social="facebook" aria-label="UPRA on Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2.5H8V14h2.5v6.5H14V14h2.5l.5-3.5h-3V8.6c0-.3.3-.6.5-.6z"/></svg></a>
+          <a href="#" data-social="pinterest" aria-label="UPRA on Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M11 9.5c2.6-1.2 5 .4 4.3 3-.5 1.9-2.5 2.6-3.6 1.4M11.6 11l-2 8.5"/></svg></a>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h3>Shop</h3>
+          <a href="#/shop" data-link>All Bars</a>
+          <a href="#/collection" data-link>The Collection</a>
+          <a href="#/wishlist" data-link>Wishlist</a>
+          <a href="#/cart" data-link>Your Bag</a>
+        </div>
+        <div>
+          <h3>UPRA</h3>
+          <a href="#/about" data-link>About Us</a>
+          <a href="#/contact" data-link>Contact</a>
+          <a href="#/faq" data-link>FAQs</a>
+        </div>
+        <div>
+          <h3>Care</h3>
+          <a href="#/shipping" data-link>Shipping &amp; Returns</a>
+          <a href="#/privacy" data-link>Privacy Policy</a>
+        </div>
+        <div class="footer__contact" id="footerContact">
+          <h3>Contact</h3>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> UPRA. All rights reserved. <span class="footer__credit-sep" aria-hidden="true">|</span> <a class="footer__credit" href="https://greensmedia.info/" target="_blank" rel="noopener">Greens Media</a></span>
+      <span class="footer__tag">Pure Care. Naturally Luxurious.</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer__head">
+      <h2>Your Bag</h2>
+      <button class="icon-btn" data-close-drawer aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="drawer__body" id="drawerBody"></div>
+    <div class="drawer__foot" id="drawerFoot"></div>
+  </aside>
+
+  <!-- Search -->
+  <div class="search" id="search" aria-hidden="true" role="dialog" aria-label="Search products">
+    <div class="search__inner">
+      <div class="search__bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <label class="sr-only" for="searchInput">Search</label>
+        <input id="searchInput" type="search" placeholder="Search bars, moods, collections…" autocomplete="off" />
+        <button class="icon-btn" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="search__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Quick view -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick view">
+    <div class="modal__panel" id="modalPanel"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p style="padding:2rem;text-align:center">UPRA needs JavaScript enabled to show the store.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

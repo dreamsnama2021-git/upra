@@ -1,0 +1,12 @@
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.log
+
+# temporary headless-Chrome profile left by screenshot runs
+screenshots/**/chrome-shot-profile/
+
+# dependencies, if any are ever added
+node_modules/
