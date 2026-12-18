@@ -2223,3 +2223,58 @@ body.is-v2 main > .v2-strip:last-child { padding-bottom: var(--v2-sec-gap); }
 /* keep the gallery and buy box inside narrow screens (thumb row scrolls instead of stretching) */
 .v2-pdp__top > *, .v2-gal > *, .v2-gal__rail { min-width: 0; }
 @media (max-width: 900px) { .v2-gal__thumbs { flex: 1; min-width: 0; } }
+
+/* ==========================================================================
+   Option 2 pages in the Option 1 colours (white · black · leaf green)
+   Used on Products / Product / About / Contact while the homepage design
+   switch is on Option 1 (body.v2-c1). Layout is the Option 2 layout.
+   ========================================================================== */
+body.is-v2.v2-c1 {
+  --v2-g: #5a9a2a; --v2-gd: #437a1d; --v2-leaf: #5a9a2a;
+  --v2-cream: #f6f6f4; --v2-mint: #eef4e6; --v2-paper: #f6f6f4; --v2-ink: #111111;
+  --v2-serif: 'Quicksand', 'Nunito', system-ui, sans-serif;
+  --c1-soft: #f6f6f4; --c1-tint: #f1f6ea;
+}
+/* type: Option 1 headings are Quicksand */
+body.v2-c1 :is(.v2-title h2, .v2-phero h1, .v2-pdp__info h1, .v2-pdp__details h2, .v2-pdp__noreview h2, .v2-kb__list h3, .v2-good__copy h2, .v2-good__row strong,
+  .v2-astory__text h2, .v2-value h3, .v2-step h3, .v2-nbanner h2, .v2-cta h2, .v2-ltitle h2, .v2-reach h3, .v2-mv h3, .v2-grid .v2-card h3) { font-weight: 700; letter-spacing: -0.01em; }
+
+/* announcement strip and footer in black, like Option 1 */
+body.v2-c1 .header > .v2-announce { background: #111; }
+body.v2-c1 .header > .v2-announce svg { stroke: #7fc24a; }
+body.v2-c1.is-v2 .footer { background: #111; }
+body.v2-c1.is-v2 .footer h3 { color: #5a9a2a; }
+body.v2-c1.is-v2 .footer__contact .fc svg { stroke: #7fc24a; }
+body.v2-c1.is-v2 .footer__cols a:hover, body.v2-c1.is-v2 .footer__contact a.fc:hover { color: #7fc24a; }
+
+/* buttons: black primary with a green hover, green for add-to-cart, black outline for ghost */
+body.v2-c1 .v2-btn { background: #111; }
+body.v2-c1 .v2-btn:hover { background: var(--v2-g); }
+body.v2-c1 :is(.v2-btn--sm, .v2-pdp__add) { background: var(--v2-g); }
+body.v2-c1 :is(.v2-btn--sm, .v2-pdp__add):hover { background: #111; }
+body.v2-c1 .v2-btn--ghost { background: #fff; color: #111; box-shadow: inset 0 0 0 1.5px #111; }
+body.v2-c1 .v2-btn--ghost:hover { background: #111; color: #fff; }
+body.v2-c1 .v2-chip.on { background: #111; }
+
+/* page banners: white into a pale leaf tint, no cream */
+body.v2-c1 .v2-phero { background: radial-gradient(50% 90% at 100% 40%, rgba(90, 154, 42, .14), transparent 60%), linear-gradient(110deg, #ffffff 0%, #f7faf3 60%, #eef4e6 100%); }
+body.v2-c1 .v2-nbanner { background: linear-gradient(110deg, #ffffff 0%, #f4f8ee 60%, #eaf2df 100%); }
+body.v2-c1 .v2-pdp { background: #fff; }
+
+/* soft panels: neutral light grey instead of green-cream */
+body.v2-c1 :is(.v2-strip .v2-services__row, .v2-mv, .v2-office, .v2-faq__item[open], .v2-empty, .v2-pdp__feats, .v2-pdp__noreview) { background: var(--c1-soft); }
+body.v2-c1 :is(.v2-q button) { background: var(--c1-tint); }
+body.v2-c1 .v2-roundic, body.v2-c1 .v2-sqic { background: var(--c1-tint); }
+body.v2-c1 .v2-value:hover .v2-roundic, body.v2-c1 .v2-step:hover .v2-roundic { background: #e2eed5; }
+body.v2-c1 .v2-kb { background: var(--c1-tint); box-shadow: inset 0 0 0 1px rgba(17, 17, 17, .06); }
+body.v2-c1 .v2-good { background: var(--c1-soft); }
+
+/* Option 1's dark panel: the call-to-action band turns black */
+body.v2-c1 .v2-cta { background: #111; color: #fff; }
+body.v2-c1 .v2-cta h2 { color: #fff; border-right-color: rgba(255, 255, 255, .2); }
+body.v2-c1 .v2-cta p { color: rgba(255, 255, 255, .75); }
+body.v2-c1 .v2-cta .v2-btn { background: var(--v2-g); }
+body.v2-c1 .v2-cta .v2-btn:hover { background: #fff; color: #111; }
+
+/* service strip above the footer sits on white */
+body.v2-c1 .v2-services { background: #fff; border-top: 1px solid rgba(17, 17, 17, .07); }

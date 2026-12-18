@@ -1750,6 +1750,8 @@ function renderRoute(keepScroll = false) {
   const isHome = route.name === '';
   document.body.classList.toggle('is-home', isHome && homeVariant === '1');
   document.body.classList.toggle('is-v2', homeVariant === '2' || V2_ONLY.includes(route.name));
+  // with the homepage on Option 1, the Option 2 pages take the Option 1 colours
+  document.body.classList.toggle('v2-c1', homeVariant === '1' && V2_ONLY.includes(route.name));
   if (!$('#header > .v2-announce')) {
     const strip = document.createElement('div');
     strip.className = 'v2-announce';
@@ -1759,12 +1761,12 @@ function renderRoute(keepScroll = false) {
   let sw = $('#homeSwitch');
   if (!sw) {
     sw = document.createElement('div');
-    sw.id = 'homeSwitch'; sw.className = 'home-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Homepage design');
+    sw.id = 'homeSwitch'; sw.className = 'home-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Site design');
     sw.innerHTML = '<span>Design</span><button type="button" data-hv="1">Option 1</button><button type="button" data-hv="2">Option 2</button>';
     sw.addEventListener('click', (e) => { const b = e.target.closest('[data-hv]'); if (b) setHomeVariant(b.dataset.hv); });
     document.body.append(sw);
   }
-  sw.hidden = !isHome;
+  sw.hidden = false;   // design switch shows on every page
   sw.querySelectorAll('[data-hv]').forEach((b) => { const on = b.dataset.hv === homeVariant; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   setMeta(title);
   // product pages count as Products
