@@ -402,6 +402,68 @@ function mountMotion(root) {
     listen(el, 'pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
   });
 }
+
+/* ---------- Option 2 motion: staggered scroll reveals + layered parallax ---------- */
+function mountMotion2(root) {
+  // reveal each item of a group with a stagger counted inside its own group
+  const group = (sel, kind = '', step = 0.08) => $$(sel, root).forEach((el) => {
+    if (el.hasAttribute('data-reveal') || el.closest('[hidden]')) return;
+    const sibs = [...el.parentElement.children].filter((c) => c.matches(sel));
+    el.setAttribute('data-reveal', kind);
+    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 7) * step}s`);
+  });
+  group('.v2-feat', 'up');
+  group('.v2-tile', 'up', 0.12);
+  group('.v2-best__track .v2-card', 'scale', 0.07);
+  group('.v2-grid .v2-card', 'up', 0.08);
+  group('.v2-ing', 'pop', 0.09);
+  group('.v2-service', 'up', 0.08);
+  group('.v2-value, .v2-step', 'up', 0.1);
+  group('.v2-proc__arrow', 'fade', 0.1);
+  group('.v2-pdp__feats li', 'up', 0.07);
+  group('.v2-ticks li', 'left', 0.08);
+  group('.v2-steps li', 'left', 0.08);
+  group('.v2-kb__list li', 'right', 0.08);
+  group('.v2-good__row li', 'pop', 0.1);
+  group('.v2-story__facts li', 'up', 0.1);
+  group('.v2-collage figure', 'pop', 0.08);
+  group('.v2-reach__row', 'left', 0.08);
+  group('.v2-faq__item', 'up', 0.06);
+  group('.v2-fgroup', 'up', 0.08);
+  group('.v2-mv > div', 'up', 0.12);
+  group('.v2-phero__copy > *', 'up', 0.1);
+  group('.v2-pdp__info > *', 'right', 0.06);
+  group('.v2-results__bar, .v2-tabs, .v2-office, .v2-map, .v2-form, .v2-cta, .v2-kb, .v2-good, .v2-review__card, .v2-astory__text', 'up', 0);
+  group('.v2-astory__img', 'left', 0);
+  if (reduceMotion) return;
+  // layered parallax: banner photos drift, story photos float at different speeds
+  const layers = [
+    ...$$('.v2-phero__media img', root).map((el) => [el, 26]),
+    ...$$('.v2-story__img img', root).map((el, i) => [el, i ? -34 : 14]),
+    ...$$('.v2-astory__img img', root).map((el) => [el, 16]),
+  ];
+  layers.forEach(([el]) => el.classList.add('v2-par'));
+  if (layers.length) onScroll(() => {
+    const vh = innerHeight;
+    for (const [el, k] of layers) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) continue;
+      el.style.setProperty('--py', `${(((r.top + r.height / 2) - vh / 2) / vh * -k).toFixed(1)}px`);
+    }
+  });
+}
+
+/* back to top, with a ring that fills as the page scrolls */
+const toTop = document.createElement('button');
+toTop.type = 'button'; toTop.className = 'to-top'; toTop.setAttribute('aria-label', 'Back to top');
+toTop.innerHTML = '<svg class="to-top__ring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="100"/></svg><svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
+document.body.appendChild(toTop);
+scrollFns.add(() => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  toTop.classList.toggle('show', scrollY > 600);
+  toTop.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(3) : 0);
+});
 function mountMagnetic(root) {
   if (!finePointer || reduceMotion) return;
   $$('.magnetic', root).forEach((el) => {
@@ -1109,7 +1171,7 @@ function homePage2() {
       <div class="v2-carousel">
         <button class="v2-arrow v2-arrow--l" data-v2scroll="-1" aria-label="Scroll back">${I.arrow}</button>
         <div class="v2-best__track" id="v2Track">${PRODUCTS.map((x, i) => `<article class="v2-card" data-reveal style="--d:${i * 0.06}s">
-          <a class="v2-card__img" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img data-photo="${x.id}:card" src="${photoSrc(x, 'card')}" alt="${esc(x.fullName)}" loading="lazy" /></a>
+          <a class="v2-card__img v2-card__img--photo" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
           <button class="v2-card__wish ${state.wish.includes(x.id) ? 'on' : ''}" data-wish="${x.id}" aria-pressed="${state.wish.includes(x.id)}" aria-label="Save ${esc(x.name)} to wishlist">${I.heart}</button>
           <h3><a href="#/product/${x.id}">${esc(x.name)} Bathing Bar</a></h3>
           <p>${esc(x.tagline)} · ${esc(x.weight)}</p>
@@ -1773,7 +1835,7 @@ function renderRoute(keepScroll = false) {
   const navKey = ['product', 'collection'].includes(route.name) ? 'shop' : route.name;
   $$('.nav a[data-link], .mobile-nav a[data-link]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${navKey}`));
   mount?.(main);
-  mountMotion(main); mountReveals(main); mountParallax(main); mountMagnetic(main);
+  mountMotion(main); mountMotion2(main); mountReveals(main); mountParallax(main); mountMagnetic(main);
   if (keepScroll) scrollTo(0, y); else scrollTo({ top: 0, behavior: 'instant' });
   headerOnScroll();
 }
