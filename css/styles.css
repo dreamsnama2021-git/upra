@@ -2422,3 +2422,9 @@ body.is-v2 .footer__tag { font-size: 15px; }
 /* footer links stay one per line; contact rows keep the icon beside the text */
 body.is-v2 .footer__cols a { display: block; width: fit-content; }
 body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width: auto; }
+
+/* banner: always the full width; height follows the photo's 2:1 shape, capped to the screen */
+@media (min-width: 901px) {
+  .v2-hero--photo .v2-hero__frame { width: 100%; aspect-ratio: auto; height: clamp(440px, calc(100vw * 887 / 1774), calc(100vh - var(--header-h))); max-height: none; }
+  .v2-hero--photo .v2-hero__bg { object-fit: cover; object-position: 70% 50%; }
+}
