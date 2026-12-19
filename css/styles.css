@@ -2428,3 +2428,27 @@ body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width:
   .v2-hero--photo .v2-hero__frame { width: 100%; aspect-ratio: auto; height: clamp(440px, calc(100vw * 887 / 1774), calc(100vh - var(--header-h))); max-height: none; }
   .v2-hero--photo .v2-hero__bg { object-fit: cover; object-position: 70% 50%; }
 }
+
+/* banner, device by device */
+/* tablet and phone: photo on top, copy centred across the full width below it */
+@media (max-width: 900px) {
+  .v2-hero--photo .v2-hero__inner { justify-content: center; padding-block: 28px 36px; }
+  .v2-hero--photo .v2-hero__copy { width: 100%; max-width: 620px; margin-inline: auto; text-align: center; }
+  .v2-hero--photo .v2-hero__lead { margin-inline: auto; }
+  .v2-hero--photo .v2-hero__ctas { justify-content: center; }
+  .v2-hero--photo .v2-hero__bg { object-position: 75% 50%; }
+}
+@media (max-width: 520px) {
+  .v2-hero--photo .v2-hero__bg { aspect-ratio: 4 / 3; object-position: 80% 50%; }
+  .v2-hero--photo .v2-hero__title { font-size: clamp(30px, 8.6vw, 38px); }
+  .v2-hero--photo .v2-hero__lead { font-size: 15px; }
+  .v2-hero--photo .v2-hero__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .v2-hero--photo .v2-hero__ctas .v2-btn { padding-inline: 12px; }
+}
+/* small laptops: keep the copy clear of the soaps */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .v2-hero--photo .v2-hero__copy { max-width: 40%; }
+  .v2-hero--photo .v2-hero__title { font-size: clamp(32px, 3.6vw, 42px); }
+  .v2-hero--photo .v2-hero__lead { font-size: 15px; }
+  .v2-hero--photo .v2-hero__bg { object-position: 85% 50%; }
+}
