@@ -1139,17 +1139,19 @@ function v2Slide(p) {
     <div class="v2-hero__ctas"><a href="#/product/${p.id}" class="v2-btn">Shop Now ${I.arrow}</a><button class="v2-btn v2-btn--ghost" data-add="${p.id}">${I.bag} Add to Cart</button></div>`;
 }
 function homePage2() {
-  const p0 = PRODUCTS[homeState.v2 || 0];
   return `
-  <section class="v2-hero" aria-label="Featured bars">
-    <div class="v2-hero__leaves" aria-hidden="true"></div>
-    <div class="container v2-hero__grid">
-      <div class="v2-hero__copy fade-swap" id="v2Copy">${v2Slide(p0)}</div>
-      <div class="v2-hero__media"><img id="v2Img" data-photo="${p0.id}:pack" src="${photoSrc(p0, 'pack')}" alt="${esc(p0.fullName)}" /></div>
+  <section class="v2-hero v2-hero--photo" aria-labelledby="v2-hero-title">
+    <div class="v2-hero__frame">
+      <img class="v2-hero__bg" src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />
+      <div class="container v2-hero__inner">
+        <div class="v2-hero__copy" data-reveal="left">
+          <span class="v2-hero__eyebrow">Two Layers Bathing Bars</span>
+          <h1 class="v2-hero__title" id="v2-hero-title">Pure Care,<br/>Naturally Luxurious.</h1>
+          <p class="v2-hero__lead">Five 125 g bars, each with two layers, Kojic Acid, Niacinamide and Alpha Arbutin, and its own botanical signature.</p>
+          <div class="v2-hero__ctas"><a href="#/shop" class="v2-btn">Shop Now ${I.arrow}</a><a href="#/about" class="v2-btn v2-btn--ghost">Our Story ${I.arrow}</a></div>
+        </div>
+      </div>
     </div>
-    <button class="v2-arrow v2-arrow--l" data-v2="-1" aria-label="Previous bar">${I.arrow}</button>
-    <button class="v2-arrow v2-arrow--r" data-v2="1" aria-label="Next bar">${I.arrow}</button>
-    <div class="v2-dots" role="tablist" aria-label="Choose a bar">${PRODUCTS.map((x, i) => `<button role="tab" data-v2go="${i}" class="${i === (homeState.v2 || 0) ? 'on' : ''}" aria-label="${esc(x.name)}"></button>`).join('')}</div>
   </section>
 
   <section class="v2-feats" aria-label="What’s in every bar">
@@ -1243,8 +1245,8 @@ function mountHome2(root) {
     homeState.v2 = (i + PRODUCTS.length) % PRODUCTS.length;
     const p = PRODUCTS[homeState.v2];
     const im = $('#v2Img', root);
-    im.classList.add('out');
-    setTimeout(() => { im.dataset.photo = `${p.id}:pack`; im.src = photoSrc(p, 'pack'); im.alt = p.fullName; im.classList.remove('out'); ensurePhoto(p, 'pack'); }, 300);
+    if (im) im.classList.add('out');
+    if (im) setTimeout(() => { im.dataset.photo = `${p.id}:pack`; im.src = photoSrc(p, 'pack'); im.alt = p.fullName; im.classList.remove('out'); ensurePhoto(p, 'pack'); }, 300);
     swap($('#v2Copy', root), v2Slide(p));
     $$('[data-v2go]', root).forEach((d, k) => d.classList.toggle('on', k === homeState.v2));
   };
