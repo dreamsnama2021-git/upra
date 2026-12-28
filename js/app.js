@@ -1430,41 +1430,44 @@ function mountShop2(root) {
   (async () => { for (const p of PRODUCTS) await ensurePhoto(p, 'card'); })();
 }
 
-/* ---------- PRODUCTS, Option 1: one wide row per bar, no filters (there are only five) ---------- */
+/* ---------- PRODUCTS, Option 1: one stage plus a picker, so all five bars fit on a single screen ---------- */
 function shopPage1() {
   const q = (route.params.q || '').trim(), cat = CATEGORIES.includes(route.params.cat) ? route.params.cat : '';
   // links from the search box or a category still narrow the list; "Show all" brings back the five
   const list = PRODUCTS.filter((p) => (!cat || p.category === cat)
     && (!q || `${p.name} ${p.tagline} ${p.category} ${p.infused.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
   const note = q ? `Results for “${esc(q)}”` : cat ? `${esc(cat)} bars` : '';
-  return `<section class="s1-hero" aria-labelledby="s1-title">
-    <img class="s1-hero__bg" src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />
-    <div class="container s1-hero__inner"><div class="s1-hero__copy" data-reveal="left">
-      <span class="eyebrow">The Collection</span>
-      <h1 id="s1-title">Five bars.<br/>One <em>ritual.</em></h1>
-      <p>Two layers in every bar, with Kojic Acid, Niacinamide and Alpha Arbutin. Pick the botanical signature you love.</p>
-    </div></div>
-  </section>
-  <section class="s1-list" aria-label="All bars"><div class="container">
-    ${note ? `<p class="s1-note">${note} <a href="#/shop">Show all ${PRODUCTS.length} bars</a></p>` : ''}
-    ${list.map((p) => { const n = PRODUCTS.indexOf(p) + 1; return `<article class="s1-row" data-reveal="up" style="--bar:${p.color}">
-      <a class="s1-row__img" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
+  return `<section class="s1" aria-labelledby="s1-title"><div class="container">
+    <div class="s1-head">
+      <h1 id="s1-title">Our <em>bars</em></h1>
+      <p>${note ? `${note} <a href="#/shop">Show all ${PRODUCTS.length} bars</a>` : 'Pick a bar to see it up close.'}</p>
+    </div>
+    ${list.length ? `<div class="s1-stage">${list.map((p, i) => `<article class="s1-item" id="s1-${p.id}" ${i ? 'hidden' : ''}>
+      <a class="s1-item__img" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" width="1671" height="941" /></a>
       <button class="v2-card__wish ${state.wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${state.wish.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
-      <div class="s1-row__body">
-        <span class="s1-row__num"><b>0${n}</b> / 0${PRODUCTS.length}</span>
+      <div class="s1-item__body">
+        <p class="s1-item__sig">${esc(v2Sig(p))}</p>
         <h2><a href="#/product/${p.id}">${esc(p.name)}</a></h2>
-        <p class="s1-row__sig">${esc(v2Sig(p))}</p>
-        <p class="s1-row__text">${esc(p.short)}</p>
-        <ul class="s1-row__tags" aria-label="Infused with">${p.infused.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="s1-row__buy">
-          <strong>${money(p.price)} <small>${esc(p.weight)}</small></strong>
+        <p class="s1-item__text">${esc(p.short)}</p>
+        <ul class="s1-item__tags" aria-label="Infused with">${p.infused.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <p class="s1-item__price">${money(p.price)} <small>${esc(p.weight)}</small></p>
+        <div class="s1-item__buy">
           <button class="v2-btn s1-add" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">${I.bag} Add to Cart</button>
-          <a class="s1-more" href="#/product/${p.id}" aria-label="View details of ${esc(p.name)}">View details ${I.arrow}</a>
+          <a class="v2-btn v2-btn--ghost" href="#/product/${p.id}" aria-label="View details of ${esc(p.name)}">View Details</a>
         </div>
       </div>
-    </article>`; }).join('') || `<div class="v2-empty">${v2i('search')}<h3>No bars found</h3><p>Try another word, or see the full collection.</p><a class="v2-btn" href="#/shop">Show all bars</a></div>`}
-  </div></section>
-  ${v2Strip(V2_FACTS, 'In every UPRA bar')}`;
+    </article>`).join('')}</div>
+    <div class="s1-pick" role="group" aria-label="Choose a bar">${list.map((p, i) => `<button type="button" class="s1-pick__btn ${i ? '' : 'on'}" data-s1="${p.id}" aria-pressed="${!i}" aria-controls="s1-${p.id}">
+      <img src="assets/collection/${p.id}.webp" alt="" width="1671" height="941" /><span><b>${esc(p.name)}</b><small>${money(p.price)}</small></span></button>`).join('')}</div>`
+    : `<div class="v2-empty">${v2i('search')}<h3>No bars found</h3><p>Try another word, or see the full collection.</p><a class="v2-btn" href="#/shop">Show all bars</a></div>`}
+  </div></section>`;
+}
+function mountShop1(root) {
+  listen(root, 'click', (e) => {
+    const btn = e.target.closest('[data-s1]'); if (!btn) return;
+    $$('[data-s1]', root).forEach((x) => { const on = x === btn; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    $$('.s1-item', root).forEach((x) => { x.hidden = x.id !== `s1-${btn.dataset.s1}`; });
+  });
 }
 
 /* ---------- ABOUT ---------- */
@@ -1817,7 +1820,7 @@ const V2_ONLY = ['shop', 'product', 'about', 'contact'];   // these pages exist 
 const ROUTES = {
   '': [homeView, homeMount, 'UPRA — Pure Care. Naturally Luxurious.'],
   collection: [homePage, mountHome, 'The Collection — UPRA'],
-  shop: [() => (homeVariant === '2' ? shopPage2() : shopPage1()), (root) => { if (homeVariant === '2') mountShop2(root); }, 'Shop — UPRA'],
+  shop: [() => (homeVariant === '2' ? shopPage2() : shopPage1()), (root) => (homeVariant === '2' ? mountShop2(root) : mountShop1(root)), 'Shop — UPRA'],
   product: [productPage2, mountProduct2, 'UPRA'],
   cart: [cartPage, null, 'Your Bag — UPRA'],
   checkout: [checkoutPage, mountCheckout, 'Checkout — UPRA'],
