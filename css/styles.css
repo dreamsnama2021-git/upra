@@ -2468,3 +2468,5 @@ body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width:
 .h-shop { --v2-g: #2f6b1f; --v2-gd: #1f4a14; --v2-leaf: #5a9a2a; --v2-ink: #111; }
 .h-shop .v2-card { border: 1px solid var(--line); }
 .h-shop .v2-card__price { font-weight: 700; }
+/* slightly taller photo than the 16:9 original */
+.h-shop .v2-card__img--photo { aspect-ratio: 3 / 2; }
