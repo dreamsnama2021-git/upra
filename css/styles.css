@@ -2459,3 +2459,7 @@ body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width:
   .h-hero__sticky { background-size: cover; background-position: center; }
   .h-hero__stage { top: calc(var(--bh) * .05 + var(--ph) * .26); left: calc(50% + var(--ph) * .055); }
 }
+
+.h-cats[hidden] { display: none; }
+/* with that section hidden, the collection follows the icon strip: give it normal top spacing */
+.h-cats[hidden] + .h-shop { padding-top: clamp(48px, 5vw, 80px) !important; }

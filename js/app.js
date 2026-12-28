@@ -591,7 +591,8 @@ function homePage() {
     </div>
   </section>
 
-  <section class="section h-cats" aria-labelledby="cats-title">
+  <!-- Hidden for now: remove the "hidden" attribute to show this section again -->
+  <section class="section h-cats" aria-labelledby="cats-title" hidden>
     <div class="container cats">
       <div class="cats__intro">
         <span class="eyebrow" data-reveal>Shop by category</span>
@@ -617,7 +618,7 @@ function homePage() {
         <h2 class="h2" id="all-title" data-reveal>Shop all <em class="serif-italic">bars</em></h2></div>
         <a href="#/shop" class="link-line" data-reveal>View all ${I.arrow}</a></div>
       <div class="dk-grid">${PRODUCTS.map((x, i) => `<article class="dk-card" data-reveal style="--d:${i * 0.07}s">
-        <a class="dk-card__img" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img data-photo="${x.id}:card" src="${photoSrc(x, 'card')}" alt="${esc(x.fullName)}" loading="lazy" /></a>
+        <a class="dk-card__img" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img class="is-photo" src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
         <div class="dk-card__body">
           <div class="dk-card__row"><h3><a href="#/product/${x.id}">${esc(x.name)}</a></h3><span>${money(x.price)}</span></div>
           <p>${esc(x.tagline)}</p>
