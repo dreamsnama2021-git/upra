@@ -1332,7 +1332,7 @@ const v2PriceMin = () => Math.min(...PRODUCTS.map((p) => p.price));
 const v2PriceMax = () => Math.max(...PRODUCTS.map((p) => p.price));
 function v2Card(p) {
   return `<article class="v2-card v2-pop">
-    <a class="v2-card__img" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img data-photo="${p.id}:card" src="${photoSrc(p, 'card')}" alt="${esc(p.fullName)}" loading="lazy" /></a>
+    <a class="v2-card__img v2-card__img--photo" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
     <button class="v2-card__wish ${state.wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${state.wish.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
     <h3><a href="#/product/${p.id}">${esc(p.fullName)}</a></h3>
     <p>${esc(v2Sig(p))} · ${esc(p.weight)}</p>

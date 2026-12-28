@@ -2470,3 +2470,5 @@ body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width:
 .h-shop .v2-card__price { font-weight: 700; }
 /* slightly taller photo than the 16:9 original */
 .h-shop .v2-card__img--photo { aspect-ratio: 3 / 2; }
+/* Products page and related cards: same photo shape as Shop all bars */
+.v2-pop .v2-card__img--photo { aspect-ratio: 3 / 2; }
