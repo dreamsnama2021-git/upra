@@ -2463,3 +2463,8 @@ body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width:
 .h-cats[hidden] { display: none; }
 /* with that section hidden, the collection follows the icon strip: give it normal top spacing */
 .h-cats[hidden] + .h-shop { padding-top: clamp(48px, 5vw, 80px) !important; }
+
+/* Option 1 "Shop all bars": same cards and carousel as Option 2's Our Collection */
+.h-shop { --v2-g: #2f6b1f; --v2-gd: #1f4a14; --v2-leaf: #5a9a2a; --v2-ink: #111; }
+.h-shop .v2-card { border: 1px solid var(--line); }
+.h-shop .v2-card__price { font-weight: 700; }

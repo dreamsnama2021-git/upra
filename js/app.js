@@ -617,14 +617,7 @@ function homePage() {
       <div class="section-head"><div><span class="eyebrow" data-reveal>The Collection</span>
         <h2 class="h2" id="all-title" data-reveal>Shop all <em class="serif-italic">bars</em></h2></div>
         <a href="#/shop" class="link-line" data-reveal>View all ${I.arrow}</a></div>
-      <div class="dk-grid">${PRODUCTS.map((x, i) => `<article class="dk-card" data-reveal style="--d:${i * 0.07}s">
-        <a class="dk-card__img" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img class="is-photo" src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
-        <div class="dk-card__body">
-          <div class="dk-card__row"><h3><a href="#/product/${x.id}">${esc(x.name)}</a></h3><span>${money(x.price)}</span></div>
-          <p>${esc(x.tagline)}</p>
-          <div class="dk-card__actions"><button class="dk-btn" data-add="${x.id}">Add to cart</button><a class="dk-more" href="#/product/${x.id}">More ${I.arrow}</a></div>
-        </div>
-      </article>`).join('')}</div>
+      ${barCarousel()}
     </div>
   </section>
 
@@ -752,6 +745,7 @@ function mountHome(root) {
 
   listen(root, 'click', (e) => {
     let el;
+    if ((el = e.target.closest('[data-v2scroll]'))) { scrollBars(el, root); return; }
     if ((el = e.target.closest('[data-hero]'))) { scrollToHero(homeState.i + Number(el.dataset.hero)); return; }
     if ((el = e.target.closest('[data-notes]'))) {
       const i = Number(el.dataset.notes), p = PRODUCTS[i];
@@ -1139,6 +1133,25 @@ function v2Slide(p) {
     <p class="v2-hero__bar"><b style="--c:${p.color}"></b><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
     <div class="v2-hero__ctas"><a href="#/product/${p.id}" class="v2-btn">Shop Now ${I.arrow}</a><button class="v2-btn v2-btn--ghost" data-add="${p.id}">${I.bag} Add to Cart</button></div>`;
 }
+// product cards in a side-scrolling row, shared by both homepages
+function barCarousel() {
+  return `<div class="v2-carousel">
+        <button class="v2-arrow v2-arrow--l" data-v2scroll="-1" aria-label="Scroll back">${I.arrow}</button>
+        <div class="v2-best__track" id="v2Track">${PRODUCTS.map((x, i) => `<article class="v2-card" data-reveal style="--d:${i * 0.06}s">
+          <a class="v2-card__img v2-card__img--photo" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
+          <button class="v2-card__wish ${state.wish.includes(x.id) ? 'on' : ''}" data-wish="${x.id}" aria-pressed="${state.wish.includes(x.id)}" aria-label="Save ${esc(x.name)} to wishlist">${I.heart}</button>
+          <h3><a href="#/product/${x.id}">${esc(x.name)} Bathing Bar</a></h3>
+          <p>${esc(x.tagline)} · ${esc(x.weight)}</p>
+          <div class="v2-card__buy"><strong class="v2-card__price">${money(x.price)}</strong>
+          <button class="v2-btn v2-btn--sm" data-add="${x.id}" aria-label="Add ${esc(x.name)} to cart">${I.bag} Add to Cart</button></div>
+        </article>`).join('')}</div>
+        <button class="v2-arrow v2-arrow--r" data-v2scroll="1" aria-label="Scroll forward">${I.arrow}</button>
+      </div>`;
+}
+function scrollBars(el, root) {
+  const t = $('#v2Track', root);
+  t.scrollBy({ left: +el.dataset.v2scroll * (t.firstElementChild.offsetWidth + 20), behavior: 'smooth' });
+}
 function homePage2() {
   return `
   <section class="v2-hero v2-hero--photo" aria-labelledby="v2-hero-title">
@@ -1171,18 +1184,7 @@ function homePage2() {
   <section class="v2-sec v2-best" aria-labelledby="v2-best">
     <div class="container">
       ${v2Title('Our Collection', 'v2-best')}
-      <div class="v2-carousel">
-        <button class="v2-arrow v2-arrow--l" data-v2scroll="-1" aria-label="Scroll back">${I.arrow}</button>
-        <div class="v2-best__track" id="v2Track">${PRODUCTS.map((x, i) => `<article class="v2-card" data-reveal style="--d:${i * 0.06}s">
-          <a class="v2-card__img v2-card__img--photo" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
-          <button class="v2-card__wish ${state.wish.includes(x.id) ? 'on' : ''}" data-wish="${x.id}" aria-pressed="${state.wish.includes(x.id)}" aria-label="Save ${esc(x.name)} to wishlist">${I.heart}</button>
-          <h3><a href="#/product/${x.id}">${esc(x.name)} Bathing Bar</a></h3>
-          <p>${esc(x.tagline)} · ${esc(x.weight)}</p>
-          <div class="v2-card__buy"><strong class="v2-card__price">${money(x.price)}</strong>
-          <button class="v2-btn v2-btn--sm" data-add="${x.id}" aria-label="Add ${esc(x.name)} to cart">${I.bag} Add to Cart</button></div>
-        </article>`).join('')}</div>
-        <button class="v2-arrow v2-arrow--r" data-v2scroll="1" aria-label="Scroll forward">${I.arrow}</button>
-      </div>
+      ${barCarousel()}
     </div>
   </section>
 
@@ -1256,7 +1258,7 @@ function mountHome2(root) {
     let el;
     if ((el = e.target.closest('[data-v2]'))) go(homeState.v2 + +el.dataset.v2);
     else if ((el = e.target.closest('[data-v2go]'))) go(+el.dataset.v2go);
-    else if ((el = e.target.closest('[data-v2scroll]'))) { const t = $('#v2Track', root); t.scrollBy({ left: +el.dataset.v2scroll * (t.firstElementChild.offsetWidth + 20), behavior: 'smooth' }); }
+    else if ((el = e.target.closest('[data-v2scroll]'))) scrollBars(el, root);
   });
   listen($('#v2Join', root), 'submit', (ev) => {
     ev.preventDefault();
