@@ -2452,3 +2452,10 @@ body.is-v2 .footer__contact .fc { display: flex; align-items: flex-start; width:
   .v2-hero--photo .v2-hero__lead { font-size: 15px; }
   .v2-hero--photo .v2-hero__bg { object-position: 85% 50%; }
 }
+
+/* Option 1 banner: photo always covers the full width; the bar follows the podium as the photo scales */
+@media (min-width: 901px) {
+  .h-hero { --bh: max(88svh, 600px); --ph: max(var(--bh), calc(100vw / 2.29)); }
+  .h-hero__sticky { background-size: cover; background-position: center; }
+  .h-hero__stage { top: calc(var(--bh) * .05 + var(--ph) * .26); left: calc(50% + var(--ph) * .055); }
+}

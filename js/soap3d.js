@@ -4,10 +4,10 @@
    paper sleeve), studio lighting, interactive stages and rendered "photo"
    scenes. All assets are generated in the browser: no model files to load.
    ========================================================================== */
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as THREE from './vendor/three.module.min.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+import { mergeVertices } from './vendor/BufferGeometryUtils.js';
 
 const LOGO_URL = 'assets/logo.svg';
 const W = 2.4, H = 0.82, D = 1.55;          // bar dimensions (scene units)
