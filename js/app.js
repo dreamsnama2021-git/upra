@@ -1462,6 +1462,86 @@ function aboutPage2() {
   </div></div></section>`;
 }
 
+/* Option 1 About: photo banner with the breadcrumb only, Brief, Our Story, Vision & Mission, Our Values, Shelf to Bath */
+function aboutPage1() {
+  const photo = (id, alt) => `<img src="assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
+  const brief = 'UPRA makes Two Layers bathing bars for everyday care. Each one is infused with Kojic Acid, Niacinamide and Alpha Arbutin, and finished with its own botanical signature.';
+  const facts = [['2', 'layers in every bar'], [String(PRODUCTS.length), 'bars in the collection'], ['3', 'actives in each bar'], ['125 g', 'net weight per bar']];
+  const values = [
+    ['leaf', 'Everyday Care', 'Bars made for your daily bathing ritual.'],
+    ['layers', 'Two Layers', 'Every bar is made in two layers.'],
+    ['flask', 'Thoughtful Actives', 'Kojic Acid, Niacinamide and Alpha Arbutin in each one.'],
+    ['heart', 'Customer Trust', 'Clear, honest product information.'],
+  ];
+  const steps = [
+    ['search', 'Choose', 'Pick a bar by its botanical signature.'],
+    ['bag', 'Add to bag', 'One tap from any product card.'],
+    ['card', 'Check out', 'Fill in your details in a few steps.'],
+    ['truck', 'Delivery', 'Your order comes to your door.'],
+    ['smile', 'Enjoy', 'Lather, rinse and take your time.'],
+  ];
+  return `<section class="a1-banner" aria-label="About UPRA">
+    <h1 class="sr-only">About UPRA</h1>
+    <img src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />
+    <div class="container"><nav class="a1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">About</span></nav></div>
+  </section>
+
+  <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container">
+    <h2 class="eyebrow" id="a1-brief" data-reveal>Brief</h2>
+    <p class="a1-brief__text" id="a1Words">${brief.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>
+    <ul class="a1-facts">${facts.map(([n, t], i) => `<li data-reveal="up" style="--d:${i * 0.08}s"><strong>${n}</strong><span>${t}</span></li>`).join('')}</ul>
+  </div></section>
+
+  <section class="a1-sec a1-story" aria-labelledby="a1-story"><div class="container a1-story__grid">
+    <div class="a1-story__text" data-reveal>
+      <h2 id="a1-story">Our Story</h2>
+      <p>UPRA began with a simple belief: everyday cleansing should feel like care.</p>
+      <p>So we make bathing bars in two layers, and give each one a character of its own, from saffron and sandalwood to menthol and mint. Five bars, 125 g each, every one labelled suitable for all skin types.</p>
+      <a href="#/shop" class="btn magnetic">Shop all bars ${I.arrow}</a>
+    </div>
+    <div class="a1-mosaic">
+      <figure data-reveal="up">${photo('neem-tulsi', 'Neem-Tulsi bathing bar with neem and tulsi leaves')}</figure>
+      <figure data-reveal="up" style="--d:.12s">${photo('de-tan', 'De-Tan bathing bar with saffron and sandalwood')}</figure>
+      <figure data-reveal="up" style="--d:.24s">${photo('rice-potato', 'Rice Potato bathing bar with rice and potato')}</figure>
+    </div>
+  </div></section>
+
+  <section class="a1-sec a1-vm" aria-labelledby="a1-vm"><div class="container">
+    <h2 id="a1-vm" data-reveal>Vision &amp; Mission</h2>
+    <div class="a1-vm__grid">
+      <article data-reveal="up">${photo('amber-oud', '')}<div>${v2i('eye')}<h3>Our Vision</h3><p>To be a bathing-bar brand people trust and enjoy, every single day.</p></div></article>
+      <article data-reveal="up" style="--d:.12s">${photo('coolaqua', '')}<div>${v2i('target')}<h3>Our Mission</h3><p>To make everyday cleansing gentle, simple and a little special.</p></div></article>
+    </div>
+  </div></section>
+
+  <section class="a1-sec a1-values" aria-labelledby="a1-values"><div class="container a1-values__grid">
+    <div class="a1-values__head" data-reveal><h2 id="a1-values">Our Values</h2><p>What guides every bar we make.</p></div>
+    <ul>${values.map(([ic, t, d], i) => `<li data-reveal="up" style="--d:${i * 0.08}s"><i>${v2i(ic)}</i><h3>${t}</h3><p>${d}</p></li>`).join('')}</ul>
+  </div></section>
+
+  <section class="a1-sec a1-path" aria-labelledby="a1-path"><div class="container">
+    <h2 id="a1-path" data-reveal>From Our Shelf to Your Bath</h2>
+    <ol id="a1Path">${steps.map(([ic, t, d], i) => `<li data-reveal="up" style="--d:${i * 0.14}s"><i>${v2i(ic)}</i><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+  </div></section>`;
+}
+function mountAbout1(root) {
+  const words = $$('#a1Words span', root), path = $('#a1Path', root), banner = $('.a1-banner img', root);
+  if (reduceMotion) { words.forEach((w) => w.classList.add('on')); path.style.setProperty('--lp', 1); return; }
+  onScroll(() => {
+    const vh = innerHeight;
+    // the brief darkens word by word as it is read
+    const r = words[0].parentElement.getBoundingClientRect();
+    const p = (vh * 0.88 - r.top) / (vh * 0.38 + r.height * 0.5);
+    words.forEach((w, i) => w.classList.toggle('on', i / words.length < p));
+    // the line joining the steps draws itself
+    const q = path.getBoundingClientRect();
+    // finish by mid-screen, or by the end of the page when a tall screen stops scrolling sooner
+    const start = vh * 0.9, end = Math.max(vh * 0.45, q.top + scrollY - (document.documentElement.scrollHeight - vh) + 20);
+    path.style.setProperty('--lp', (end >= start ? 1 : Math.min(1, Math.max(0, (start - q.top) / (start - end)))).toFixed(3));
+    if (scrollY < vh) banner.style.setProperty('--by', `${(scrollY * 0.12).toFixed(1)}px`);
+  });
+}
+
 /* ---------- CONTACT ---------- */
 const V2_MAP = `<svg class="v2-map__svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
   <rect width="400" height="200" fill="#eef0e8"/>
@@ -1762,7 +1842,7 @@ const ROUTES = {
   order: [orderPage, null, 'Thank You — UPRA'],
   wishlist: [wishlistPage, null, 'Wishlist — UPRA'],
   account: [accountPage, null, 'Account — UPRA'],
-  about: [aboutPage2, mountAbout2, 'Our Story — UPRA'],
+  about: [() => (homeVariant === '2' ? aboutPage2() : aboutPage1()), (root) => (homeVariant === '2' ? mountAbout2() : mountAbout1(root)), 'Our Story — UPRA'],
   contact: [contactPage2, mountContact2, 'Contact — UPRA'],
   faq: [faqPage, null, 'FAQs — UPRA'],
   shipping: [shippingPage, null, 'Shipping & Returns — UPRA'],
