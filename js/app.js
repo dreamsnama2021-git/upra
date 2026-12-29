@@ -1561,7 +1561,7 @@ function contactPage2() {
     { ic: 'chat', t: 'WhatsApp', v: wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">+${esc(wa)}</a>` : v2Placeholder('WhatsApp number to be added'), s: 'Send us your queries' },
   ];
   const req = '<b aria-hidden="true">*</b>';
-  return `${homeVariant === '1' ? s1Banner('Contact', 'Contact Us') : v2PageHero({ eyebrow: 'Get in Touch', title: 'Contact Us', text: 'Have a question, feedback or need assistance?<br/>We’d love to hear from you.', imgs: [[PRODUCTS[4], 'pack']] })}
+  return `${homeVariant === '1' ? s1Banner('Contact', 'Contact Us', '<picture><img src="assets/banner-contact.webp" alt="Coolaqua and Neem-Tulsi bathing bars with mint, ice and aloe" width="2000" height="689" fetchpriority="high" /></picture>', ' s1-banner--contact') : v2PageHero({ eyebrow: 'Get in Touch', title: 'Contact Us', text: 'Have a question, feedback or need assistance?<br/>We’d love to hear from you.', imgs: [[PRODUCTS[4], 'pack']] })}
 
   <section class="v2-sec"><div class="container v2-contact">
     <div class="v2-contact__side">

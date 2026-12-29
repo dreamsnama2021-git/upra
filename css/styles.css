@@ -2773,3 +2773,7 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .v2-contact .v2-office { grid-template-columns: minmax(0, 1fr); }
   .v2-contact .v2-map { height: 260px; }
 }
+
+/* Contact banner: both soaps in view on wide screens; phones show the Coolaqua side */
+.s1-banner--contact picture img { object-position: 6% 50%; }
+@media (min-width: 768px) { .s1-banner--contact picture img { object-position: 50% 68%; } }
