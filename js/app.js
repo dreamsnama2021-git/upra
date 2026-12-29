@@ -621,7 +621,11 @@ function homePage() {
     </div>
   </section>
 
-
+  <section class="h-nature" aria-labelledby="v2-nature">
+    <div class="container">
+      ${natureRow()}
+    </div>
+  </section>
 
   <section class="h-notes" id="ingredients" aria-label="What's inside">
     <div class="pd-card">
@@ -1133,6 +1137,9 @@ function v2Slide(p) {
     <p class="v2-hero__bar"><b style="--c:${p.color}"></b><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
     <div class="v2-hero__ctas"><a href="#/product/${p.id}" class="v2-btn">Shop Now ${I.arrow}</a><button class="v2-btn v2-btn--ghost" data-add="${p.id}">${I.bag} Add to Cart</button></div>`;
 }
+// "Powered by Nature": title and five ingredient circles, shared by both homepages
+const natureRow = () => `${v2Title('Powered by Nature', 'v2-nature')}
+      <div class="v2-nature__row">${V2.nature.map((n, i) => `<div class="v2-ing" data-reveal style="--d:${i * 0.07}s"><span class="v2-ing__ic v2-ing__ic--img" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="${n.n}" loading="lazy" width="200" height="200" /></span><strong>${n.n}</strong><small>${n.s}</small></div>`).join('')}</div>`;
 // product cards in a side-scrolling row, shared by both homepages
 function barCarousel() {
   return `<div class="v2-carousel">
@@ -1210,8 +1217,7 @@ function homePage2() {
 
   <section class="v2-sec v2-nature" aria-labelledby="v2-nature">
     <div class="container">
-      ${v2Title('Powered by Nature', 'v2-nature')}
-      <div class="v2-nature__row">${V2.nature.map((n, i) => `<div class="v2-ing" data-reveal style="--d:${i * 0.07}s"><span class="v2-ing__ic v2-ing__ic--img" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="${n.n}" loading="lazy" width="200" height="200" /></span><strong>${n.n}</strong><small>${n.s}</small></div>`).join('')}</div>
+      ${natureRow()}
     </div>
   </section>
 
