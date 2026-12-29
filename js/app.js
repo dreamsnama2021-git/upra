@@ -1465,8 +1465,6 @@ function aboutPage2() {
 /* Option 1 About: photo banner with the breadcrumb only, Brief, Our Story, Vision & Mission, Our Values, Shelf to Bath */
 function aboutPage1() {
   const photo = (id, alt) => `<img src="assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
-  const brief = 'UPRA makes Two Layers bathing bars for everyday care. Each one is infused with Kojic Acid, Niacinamide and Alpha Arbutin, and finished with its own botanical signature.';
-  const facts = [['2', 'layers in every bar'], [String(PRODUCTS.length), 'bars in the collection'], ['3', 'actives in each bar'], ['125 g', 'net weight per bar']];
   const values = [
     ['leaf', 'Everyday Care', 'Bars made for your daily bathing ritual.'],
     ['layers', 'Two Layers', 'Every bar is made in two layers.'],
@@ -1486,10 +1484,16 @@ function aboutPage1() {
     <div class="container"><nav class="a1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">About</span></nav></div>
   </section>
 
-  <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container">
-    <h2 class="eyebrow" id="a1-brief" data-reveal>Brief</h2>
-    <p class="a1-brief__text" id="a1Words">${brief.split(' ').map((w) => `<span>${w}</span>`).join(' ')}</p>
-    <ul class="a1-facts">${facts.map(([n, t], i) => `<li data-reveal="up" style="--d:${i * 0.08}s"><strong>${n}</strong><span>${t}</span></li>`).join('')}</ul>
+  <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container a1-brief__grid">
+    <div class="a1-brief__head" data-reveal>
+      <h2 id="a1-brief">Brief</h2>
+      <p>UPRA makes Two Layers bathing bars for everyday care.</p>
+    </div>
+    <div class="a1-brief__text">
+      <p data-reveal="up">We are a bathing-bar brand built around one simple idea: the soap you use every day deserves some thought. Every bar we make comes in two layers and weighs 125 g.</p>
+      <p data-reveal="up" style="--d:.1s">Each one is infused with Kojic Acid, Niacinamide and Alpha Arbutin, then finished with its own botanical signature. De-Tan has saffron and sandalwood, Amber Oud has oud and sandalwood, Neem-Tulsi has neem and tulsi, Rice Potato has rice husk and potato starch, and Coolaqua has menthol and mint.</p>
+      <p data-reveal="up" style="--d:.2s">All five bars are labelled suitable for all skin types, so you can simply choose the one you like best.</p>
+    </div>
   </div></section>
 
   <section class="a1-sec a1-story" aria-labelledby="a1-story"><div class="container a1-story__grid">
@@ -1525,14 +1529,10 @@ function aboutPage1() {
   </div></section>`;
 }
 function mountAbout1(root) {
-  const words = $$('#a1Words span', root), path = $('#a1Path', root), banner = $('.a1-banner img', root);
-  if (reduceMotion) { words.forEach((w) => w.classList.add('on')); path.style.setProperty('--lp', 1); return; }
+  const path = $('#a1Path', root), banner = $('.a1-banner img', root);
+  if (reduceMotion) { path.style.setProperty('--lp', 1); return; }
   onScroll(() => {
     const vh = innerHeight;
-    // the brief darkens word by word as it is read
-    const r = words[0].parentElement.getBoundingClientRect();
-    const p = (vh * 0.88 - r.top) / (vh * 0.38 + r.height * 0.5);
-    words.forEach((w, i) => w.classList.toggle('on', i / words.length < p));
     // the line joining the steps draws itself
     const q = path.getBoundingClientRect();
     // finish by mid-screen, or by the end of the page when a tall screen stops scrolling sooner

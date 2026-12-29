@@ -2637,19 +2637,15 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .a1-crumb span { color: #437a1d; }
 
 /* brief */
-.a1-brief__text { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 3.3vw, 50px); line-height: 1.28 !important; letter-spacing: -0.015em; max-width: 23em; margin-top: clamp(16px, 1.8vw, 26px) !important; text-wrap: pretty; }
-.a1-brief__text span { color: #c3c6be; transition: color .5s; }
-.a1-brief__text span.on { color: #111; }
-.a1-facts { list-style: none; margin: clamp(36px, 4.6vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-.a1-facts li { padding: 24px 20px 0 0; }
-.a1-facts strong { display: block; font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.1; color: #437a1d; font-variant-numeric: tabular-nums; }
-.a1-facts span { font-size: 15px; color: #4c4c48; }
+.a1-brief__grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(24px, 5.4vw, 92px); align-items: start; }
+.a1-brief__text { display: grid; gap: 18px; }
+.a1-brief__text p { font-size: 16.5px; max-width: 42em; }
 
 /* story */
 .a1-story { background: #f6f6f4; }
 .a1-story__grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(32px, 5.4vw, 92px); align-items: center; }
 .a1-story__text p { margin-top: 18px; font-size: 16.5px; max-width: 32em; }
-.a1-story__text h2 + p { font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; color: #437a1d; }
+:is(.a1-story__text, .a1-brief__head) h2 + p { margin-top: 18px; font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; color: #437a1d; }
 .a1-story__text .btn { --bg: var(--olive); --fg: #fff; margin-top: 30px; }
 .a1-story__text .btn::before { background: #111; }
 .a1-mosaic { display: grid; grid-template-columns: 1.25fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; aspect-ratio: 1.28; }
@@ -2704,8 +2700,7 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 }
 @media (max-width: 767px) {
   .a1-banner > img { object-position: 78% 60%; }
-  .a1-facts { grid-template-columns: 1fr 1fr; }
-  .a1-story__grid, .a1-vm__grid, .a1-values__grid { grid-template-columns: 1fr; }
+  .a1-brief__grid, .a1-story__grid, .a1-vm__grid, .a1-values__grid { grid-template-columns: 1fr; }
   .a1-mosaic { gap: 10px; aspect-ratio: 1.1; }
   .a1-vm article { min-height: 340px; }
   .a1-values li { grid-template-columns: auto 1fr; gap: 4px 18px; padding: 20px 0; }
