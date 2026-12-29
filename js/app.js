@@ -105,7 +105,7 @@ async function renderShotsDeferred() {
   if (!three || !$('img[data-shot], .hotspots')) return;
   const idle = () => new Promise((res) => (window.requestIdleCallback ? requestIdleCallback(res, { timeout: 600 }) : setTimeout(res, 60)));
   try {
-    const vw = Math.min(innerWidth, 1920), aspect = innerWidth / (innerHeight * (innerWidth > 900 ? 1.12 : 0.9) * 1.2);
+    const vw = Math.min(innerWidth, 1920), aspect = innerWidth / (innerHeight * (innerWidth >= 768 ? 1.12 : 0.9) * 1.2);
     await idle(); SHOT.story = three.renderShot(PRODUCTS, 'story', 1000, 1250).url; applyShots();
     await idle(); SHOT.macro = three.renderShot(PRODUCTS, 'macro', 1000, 1180).url; applyShots();
     await idle(); SHOT.lifestyle = three.renderShot(PRODUCTS, 'lifestyle', Math.round(vw * 1.2), Math.round((vw * 1.2) / aspect)); applyShots();
@@ -955,7 +955,7 @@ function mountCheckout(root) {
     const ok = el.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value) : el.type === 'tel' ? el.value.replace(/\D/g, '').length >= 7 : el.value.trim().length > 0;
     el.closest('.field').classList.toggle('invalid', !ok); return ok;
   };
-  $('input[required]', form).forEach((el) => {
+  $$('input[required]', form).forEach((el) => {
     el.addEventListener('blur', () => el.value && valid(el));
     el.addEventListener('input', () => el.closest('.field').classList.contains('invalid') && valid(el));
   });
@@ -1335,7 +1335,7 @@ function shopPage2() {
 function mountShop2(root) {
   const grid = $('#v2Grid', root), lo = $('#v2Lo', root), hi = $('#v2Hi', root);
   const allBox = $('[data-fall]', root);
-  if (innerWidth <= 900) $$('.v2-fgroup', root).forEach((d, i) => { if (i) d.open = false; });
+  if (innerWidth < 768) $$('.v2-fgroup', root).forEach((d, i) => { if (i) d.open = false; });
   const paintRange = () => {
     const min = +lo.min, span = (+lo.max - min) || 1;
     $('#v2Fill', root).style.cssText = `left:${((shop2.lo - min) / span) * 100}%;right:${100 - ((shop2.hi - min) / span) * 100}%`;
