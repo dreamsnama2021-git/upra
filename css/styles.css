@@ -2625,10 +2625,7 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .a1-sec p { margin: 0; color: #4c4c48; line-height: 1.65; }
 
 /* banner: the photo alone, with the breadcrumb */
-.a1-banner { position: relative; margin-top: var(--header-h); height: 190px; overflow: hidden; background: #ecd9c6; }
-.a1-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; translate: 0 var(--by, 0); animation: a1-in 1.8s var(--ease) both; }
 @keyframes a1-in { from { scale: 1.08; } to { scale: 1; } }
-.a1-banner::before, .a1-banner > img { z-index: -1; }
 
 /* brief */
 .a1-brief__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 5.4vw, 92px); align-items: center; }
@@ -2712,7 +2709,6 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .a1-path li:hover i { background: #111; transform: translateY(-5px); }
 }
 @media (max-width: 767px) {
-  .a1-banner > img { object-position: 78% 60%; }
   .a1-brief__grid, .a1-story__grid, .a1-values__grid { grid-template-columns: 1fr; }
   .a1-mosaic { gap: 10px; aspect-ratio: 1.1; }
   .a1-why__grid { grid-template-columns: 1fr 1fr; gap: 30px 16px; align-items: start; }
@@ -2735,16 +2731,7 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .a1-path i { width: 56px; height: 56px; margin: 0; grid-row: 1 / 3; box-shadow: 0 0 0 6px #fff; }
   .a1-path li p { max-width: none; margin-top: 2px; }
 }
-@media (prefers-reduced-motion: reduce) { .a1-banner > img, .s1-banner picture img { animation: none; } }
-
-/* shorter About banner: the photo is scaled down so all five soaps fit, its plain left side continued underneath */
-@media (min-width: 768px) {
-  .a1-banner { --bw: 72; height: 26vw; }
-  .a1-banner::before { content: ''; position: absolute; inset: 0; background: url('../assets/hero-option2.webp') 0 58% / 135% calc(var(--bw) * .5vw / var(--tz, 1)) no-repeat; translate: 0 var(--by, 0); }
-  .a1-banner > img { left: auto; right: 0; width: calc(var(--bw) * 1%); object-position: 50% 58%; transform-origin: 100% 60%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%); mask-image: linear-gradient(90deg, transparent, #000 13%); }
-}
-@media (min-width: 768px) and (max-width: 1099px) { .a1-banner { --bw: 67; height: calc(25vw / var(--tz)); } }
-@media (min-width: 1700px) { .a1-banner { --bw: 67; height: 25vw; } }
+@media (prefers-reduced-motion: reduce) { .s1-banner picture img { animation: none; } }
 
 /* Page banner, Option 1 (Products, About, Contact): full-width photo at the About banner's height, light black shade, centred heading */
 .s1-banner { position: relative; isolation: isolate; margin-top: var(--header-h); height: 190px; overflow: hidden; background: #e9d3ae; }
@@ -2791,3 +2778,7 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .a1-vm article:last-child { margin-top: 44px; }
 }
 @media (max-width: 767px) { .a1-story { background-size: 300px; } }
+
+/* About banner: both soaps and the marble slab in view; phones show the soap side */
+.s1-banner--about picture img { object-position: 6% 50%; }
+@media (min-width: 768px) { .s1-banner--about picture img { object-position: 50% 76%; } }

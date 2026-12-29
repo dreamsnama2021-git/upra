@@ -1488,7 +1488,7 @@ function aboutPage1() {
     ['truck', 'Delivery', 'Your order comes to your door.'],
     ['smile', 'Enjoy', 'Lather, rinse and take your time.'],
   ];
-  return `${s1Banner('About', 'About Us', '<img src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />', ' a1-banner')}
+  return `${s1Banner('About', 'About Us', '<picture><img src="assets/banner-about.webp" alt="Neem-Tulsi and Coolaqua bathing bars on a marble slab with mint leaves" width="2000" height="750" fetchpriority="high" /></picture>', ' s1-banner--about')}
 
   <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container a1-brief__grid">
     <div class="a1-brief__text">
@@ -1539,7 +1539,7 @@ function aboutPage1() {
   </div></section>`;
 }
 function mountAbout1(root) {
-  const path = $('#a1Path', root), banner = $('.a1-banner img', root);
+  const path = $('#a1Path', root);
   if (reduceMotion) { path.style.setProperty('--lp', 1); return; }
   onScroll(() => {
     const vh = innerHeight;
@@ -1548,7 +1548,6 @@ function mountAbout1(root) {
     // finish by mid-screen, or by the end of the page when a tall screen stops scrolling sooner
     const start = vh * 0.9, end = Math.max(vh * 0.45, q.top + scrollY - (document.documentElement.scrollHeight - vh) + 20);
     path.style.setProperty('--lp', (end >= start ? 1 : Math.min(1, Math.max(0, (start - q.top) / (start - end)))).toFixed(3));
-    if (scrollY < vh) banner.parentElement.style.setProperty('--by', `${(scrollY * 0.12).toFixed(1)}px`);
   });
 }
 
