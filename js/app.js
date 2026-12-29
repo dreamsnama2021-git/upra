@@ -1561,16 +1561,6 @@ function mountAbout1(root) {
 }
 
 /* ---------- CONTACT ---------- */
-const V2_MAP = `<svg class="v2-map__svg" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="400" height="200" fill="#eef0e8"/>
-  <g fill="#e3e6dc">${[[20, 18, 70, 40], [110, 14, 60, 50], [200, 22, 80, 36], [300, 12, 80, 44], [26, 84, 60, 46], [120, 96, 70, 40], [214, 90, 56, 52], [300, 100, 76, 40], [30, 150, 80, 36], [140, 152, 64, 34], [236, 158, 70, 30], [320, 156, 60, 34]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`).join('')}</g>
-  <path d="M0 70 C80 64 150 80 230 74 S360 60 400 66" stroke="#fff" stroke-width="9" fill="none"/>
-  <path d="M0 140 C90 134 170 146 260 140 S360 132 400 136" stroke="#fff" stroke-width="7" fill="none"/>
-  <path d="M96 0 C100 60 92 130 100 200M190 0 C186 70 196 140 188 200M292 0 C296 60 288 130 296 200" stroke="#fff" stroke-width="6" fill="none"/>
-  <path d="M340 0 C320 50 360 90 330 130 S350 180 340 200" stroke="#bcdcf0" stroke-width="12" fill="none" opacity=".9"/>
-  <path d="M0 70 C80 64 150 80 230 74 S360 60 400 66" stroke="#f6e7b8" stroke-width="3" fill="none"/>
-  <g transform="translate(200 92)"><path d="M0 -36c-11 0-19 8-19 19 0 14 19 31 19 31s19-17 19-31c0-11-8-19-19-19z" fill="#2f6b1f"/><circle cx="0" cy="-17" r="6.5" fill="#fff"/></g>
-</svg>`;
 function contactPage2() {
   const phone = SOCIAL.phone, wa = SOCIAL.whatsapp;
   const rows = [
@@ -1588,7 +1578,8 @@ function contactPage2() {
       <div class="v2-reach">${rows.map((r) => `<div class="v2-reach__row" data-reveal><span class="v2-sqic">${v2i(r.ic)}</span><div><h3>${r.t}</h3><p class="v2-reach__v">${r.v}</p><small>${r.s}</small></div></div>`).join('')}</div>
       <div class="v2-office" data-reveal>
         <div class="v2-office__head">${v2i('pin')}<div><h3>Our Office</h3><p>${esc(SOCIAL.address)}</p></div></div>
-        <div class="v2-map">${V2_MAP}<a class="v2-map__btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SOCIAL.address)}" target="_blank" rel="noopener">View on Google Maps ${v2i('ext')}</a></div>
+        <div class="v2-map"><iframe src="https://www.google.com/maps?q=${SOCIAL.mapPin}&z=16&output=embed" title="Map showing the UPRA office at ${esc(SOCIAL.address)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <a class="v2-map__btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Diamond Industrial Estate, Dahisar East, Mumbai, Maharashtra 400068')}" target="_blank" rel="noopener">View on Google Maps ${v2i('ext')}</a>
       </div>
     </div>
     <div class="v2-contact__main">

@@ -148,5 +148,6 @@ export const SOCIAL = {
   whatsapp: null,               // e.g. '919876543210' (country code, no +) shows a WhatsApp button
   email: 'hello@example.com',   // PLACEHOLDER
   phone: null,                  // e.g. '+91 98765 43210' shows a phone row in the footer
-  address: 'Street, City, State – PIN',   // PLACEHOLDER: replace with the real address
+  address: 'Diamond Industrial Estate, Ketki Pada, Dahisar East, Mumbai – 400068, Maharashtra, India.',
+  mapPin: '19.2548074,72.8714864',   // Google Maps listing "Diamond Industrial Estate, Dahisar East"
 };
