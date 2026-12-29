@@ -627,6 +627,8 @@ function homePage() {
     </div>
   </section>
 
+  ${storySection('h-story')}
+
   <section class="h-notes" id="ingredients" aria-label="What's inside">
     <div class="pd-card">
       <div class="pd-card__media">
@@ -1137,6 +1139,26 @@ function v2Slide(p) {
     <p class="v2-hero__bar"><b style="--c:${p.color}"></b><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
     <div class="v2-hero__ctas"><a href="#/product/${p.id}" class="v2-btn">Shop Now ${I.arrow}</a><button class="v2-btn v2-btn--ghost" data-add="${p.id}">${I.bag} Add to Cart</button></div>`;
 }
+// "Our Story" with two photos, shared by both homepages (cls adds the Option 1 colours)
+const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labelledby="v2-story">
+    <div class="container v2-story__grid">
+      <div class="v2-story__img" data-reveal="left">
+        <img data-photo="neem-tulsi:card" src="${photoSrc(PRODUCTS[2], 'card')}" alt="Neem-Tulsi bathing bar" loading="lazy" />
+        <img data-photo="de-tan:card" src="${photoSrc(PRODUCTS[0], 'card')}" alt="De-Tan bathing bar" loading="lazy" />
+      </div>
+      <div class="v2-story__text" data-reveal>
+        <span class="v2-eyebrow">Our Story</span>
+        <h2 id="v2-story">More Than a Soap,<br/>an Everyday Ritual.</h2>
+        <p>UPRA began with a simple belief: the smallest daily rituals deserve real care. Five Two Layers Bars, each infused with Kojic Acid, Niacinamide and Alpha Arbutin, and each with its own botanical signature.</p>
+        <ul class="v2-story__facts">
+          <li>${v2svg('<path d="M4 9.5c0-2 1.6-3.5 3.5-3.5h9C18.4 6 20 7.5 20 9.5V11H4z"/><path d="M4 11h16v3.5c0 2-1.6 3.5-3.5 3.5h-9C5.6 18 4 16.5 4 14.5z"/>')}<span><strong>Two Layers</strong><small>in every bar</small></span></li>
+          <li>${v2svg('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>')}<span><strong>5 Bars</strong><small>5 botanical signatures</small></span></li>
+          <li>${v2svg('<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>')}<span><strong>All Skin Types</strong><small>125 g each</small></span></li>
+        </ul>
+        <a href="#/about" class="v2-btn">Know More ${I.arrow}</a>
+      </div>
+    </div>
+  </section>`;
 // "Powered by Nature": title and five ingredient circles, shared by both homepages
 const natureRow = () => `${v2Title('Powered by Nature', 'v2-nature')}
       <div class="v2-nature__row">${V2.nature.map((n, i) => `<div class="v2-ing" data-reveal style="--d:${i * 0.07}s"><span class="v2-ing__ic v2-ing__ic--img" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="${n.n}" loading="lazy" width="200" height="200" /></span><strong>${n.n}</strong><small>${n.s}</small></div>`).join('')}</div>`;
@@ -1195,25 +1217,7 @@ function homePage2() {
     </div>
   </section>
 
-  <section class="v2-story" aria-labelledby="v2-story">
-    <div class="container v2-story__grid">
-      <div class="v2-story__img" data-reveal="left">
-        <img data-photo="neem-tulsi:card" src="${photoSrc(PRODUCTS[2], 'card')}" alt="Neem-Tulsi bathing bar" loading="lazy" />
-        <img data-photo="de-tan:card" src="${photoSrc(PRODUCTS[0], 'card')}" alt="De-Tan bathing bar" loading="lazy" />
-      </div>
-      <div class="v2-story__text" data-reveal>
-        <span class="v2-eyebrow">Our Story</span>
-        <h2 id="v2-story">More Than a Soap,<br/>an Everyday Ritual.</h2>
-        <p>UPRA began with a simple belief: the smallest daily rituals deserve real care. Five Two Layers Bars, each infused with Kojic Acid, Niacinamide and Alpha Arbutin, and each with its own botanical signature.</p>
-        <ul class="v2-story__facts">
-          <li>${v2svg('<path d="M4 9.5c0-2 1.6-3.5 3.5-3.5h9C18.4 6 20 7.5 20 9.5V11H4z"/><path d="M4 11h16v3.5c0 2-1.6 3.5-3.5 3.5h-9C5.6 18 4 16.5 4 14.5z"/>')}<span><strong>Two Layers</strong><small>in every bar</small></span></li>
-          <li>${v2svg('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>')}<span><strong>5 Bars</strong><small>5 botanical signatures</small></span></li>
-          <li>${v2svg('<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>')}<span><strong>All Skin Types</strong><small>125 g each</small></span></li>
-        </ul>
-        <a href="#/about" class="v2-btn">Know More ${I.arrow}</a>
-      </div>
-    </div>
-  </section>
+  ${storySection()}
 
   <section class="v2-sec v2-nature" aria-labelledby="v2-nature">
     <div class="container">

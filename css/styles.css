@@ -2486,3 +2486,11 @@ body.v2-c1 .s1-all:hover { background: #111; }
   .h-nature .v2-title span { width: 28px; flex: none; }
   .h-nature .v2-title h2 { font-size: clamp(22px, 6.6vw, 28px); white-space: nowrap; }
 }
+
+/* Option 1 homepage: "Our Story" in Option 1's white, black and leaf green */
+.h-story { --v2-g: #5a9a2a; --v2-gd: #437a1d; --v2-ink: #111; --v2-cream: #f6f6f4; --v2-serif: var(--serif); margin-top: 0; }
+.h-story .v2-story__text h2 { font-weight: 600; font-size: clamp(28px, 3vw, 44px); }
+.h-story .v2-eyebrow { color: #437a1d; }
+.h-story .v2-story__img img { box-shadow: 0 26px 44px -30px rgba(0, 0, 0, .45); }
+.h-story .v2-btn { background: #111; }
+.h-story .v2-btn:hover { background: var(--v2-g); }
