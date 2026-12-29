@@ -2504,6 +2504,6 @@ body.v2-c1 .s1-all:hover { background: #111; }
 .h-close .v2-loop__band { background: linear-gradient(100deg, #437a1d, #4c8722); box-shadow: 0 18px 34px -26px rgba(0, 0, 0, .7); }
 .h-close .v2-loop__field button { background: #111; box-shadow: none; }
 .h-close .v2-loop__field button:hover { background: var(--v2-g); }
-.h-contact[hidden] { display: none; }
 .h-close .v2-review__card .btn { white-space: nowrap; padding: 0 24px; letter-spacing: .14em; }
 @media (min-width: 1000px) { .h-close .v2-review__card { max-width: 960px; } }
+body.is-home .h-close + .h-contact { padding-top: 0; }

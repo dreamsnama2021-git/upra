@@ -614,7 +614,7 @@ function homePage() {
 
   ${closingSections('h-close')}
 
-  <section class="section h-contact" aria-labelledby="contact-title" hidden>
+  <section class="section h-contact" aria-labelledby="contact-title">
     <div class="container">
       <form class="join" id="joinForm" novalidate data-reveal>
         <span class="join__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
