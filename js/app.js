@@ -1398,7 +1398,6 @@ function shopPage1() {
     <div class="container"><div class="s1-banner__copy" data-reveal>
       <nav class="s1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">Products</span></nav>
       <h1>Our Soap Collection</h1>
-      <p>Five Two Layers bathing bars, each with Kojic Acid, Niacinamide and its own botanical signature.</p>
     </div></div>
   </section>
   <section class="v2-sec"><div class="container">
