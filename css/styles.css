@@ -2778,9 +2778,9 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .s1-banner--contact picture img { object-position: 6% 50%; }
 @media (min-width: 768px) { .s1-banner--contact picture img { object-position: 50% 68%; } }
 
-/* ABOUT (Option 1): leaf line-art texture behind every section, and tighter spacing */
-.a1-sec { padding-block: clamp(40px, 4.7vw, 80px); background-image: url('../assets/texture-leaf.svg'); background-size: 400px; background-position: 50% 0; }
-.a1-values { background-image: url('../assets/texture-leaf-light.svg'); }
+/* ABOUT (Option 1): tighter spacing, and a leaf line-art texture behind Our Story */
+.a1-sec { padding-block: clamp(40px, 4.7vw, 80px); }
+.a1-story { background: #f6f6f4 url('../assets/texture-leaf.svg') 50% 0 / 400px; }
 .a1-why__grid { margin-top: clamp(24px, 2.6vw, 42px); }
 .a1-why ul { gap: clamp(22px, 2.2vw, 36px); }
 .a1-path ol { margin-top: clamp(26px, 3vw, 46px); }
@@ -2790,4 +2790,4 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .a1-values li { padding-block: 18px; }
   .a1-vm article:last-child { margin-top: 44px; }
 }
-@media (max-width: 767px) { .a1-sec { background-size: 300px; } }
+@media (max-width: 767px) { .a1-story { background-size: 300px; } }
