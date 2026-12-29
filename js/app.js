@@ -1551,7 +1551,7 @@ function mountAbout1(root) {
     // finish by mid-screen, or by the end of the page when a tall screen stops scrolling sooner
     const start = vh * 0.9, end = Math.max(vh * 0.45, q.top + scrollY - (document.documentElement.scrollHeight - vh) + 20);
     path.style.setProperty('--lp', (end >= start ? 1 : Math.min(1, Math.max(0, (start - q.top) / (start - end)))).toFixed(3));
-    if (scrollY < vh) banner.style.setProperty('--by', `${(scrollY * 0.12).toFixed(1)}px`);
+    if (scrollY < vh) banner.parentElement.style.setProperty('--by', `${(scrollY * 0.12).toFixed(1)}px`);
   });
 }
 

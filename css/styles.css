@@ -2626,7 +2626,7 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .a1-sec p { margin: 0; color: #4c4c48; line-height: 1.65; }
 
 /* banner: the photo alone, with the breadcrumb */
-.a1-banner { position: relative; margin-top: var(--header-h); height: clamp(260px, 37vw, 620px); overflow: hidden; background: #ecd9c6; }
+.a1-banner { position: relative; margin-top: var(--header-h); height: clamp(220px, 31vw, 540px); overflow: hidden; background: #ecd9c6; }
 .a1-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 62%; translate: 0 var(--by, 0); animation: a1-in 1.8s var(--ease) both; }
 @keyframes a1-in { from { scale: 1.08; } to { scale: 1; } }
 .a1-banner .container { position: relative; height: 100%; display: flex; align-items: flex-end; padding-bottom: clamp(18px, 2.6vw, 40px); }
@@ -2742,3 +2742,12 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .a1-path li p { max-width: none; margin-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .a1-banner > img { animation: none; } }
+
+/* shorter About banner: the photo is scaled down so all five soaps fit, its plain left side continued underneath */
+@media (min-width: 768px) {
+  .a1-banner { --bw: 84%; }
+  .a1-banner::before { content: ''; position: absolute; inset: 0; background: url('../assets/hero-option2.webp') 0 58% / var(--bw) auto no-repeat; translate: 0 var(--by, 0); }
+  .a1-banner > img { left: auto; right: 0; width: var(--bw); object-position: 50% 58%; transform-origin: 100% 60%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 13%); mask-image: linear-gradient(90deg, transparent, #000 13%); }
+}
+@media (min-width: 768px) and (max-width: 1099px) { .a1-banner { --bw: 78%; height: calc(28vw / var(--tz)); } }
+@media (min-width: 1700px) { .a1-banner { --bw: 78%; height: 28vw; } }
