@@ -1284,12 +1284,6 @@ const s1Banner = (crumb, title, media = s1Wide, cls = '') => `<section class="s1
     </div></div>
   </section>`;
 const v2Strip = (items, label) => `<section class="v2-strip" aria-label="${label}"><div class="container"><div class="v2-services__row">${items.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div></div></section>`;
-const V2_FACTS = [
-  { t: 'Two Layers Bars', s: 'As printed on every pack', href: '#/about', ic: v2Ico.layers },
-  { t: 'Kojic & Niacinamide', s: 'Infused in every bar', href: '#/faq', ic: v2Ico.drop },
-  { t: 'Alpha Arbutin', s: 'Infused in every bar', href: '#/faq', ic: v2Ico.sprout },
-  { t: 'All Skin Types', s: 'Labelled on every pack', href: '#/faq', ic: v2Ico.heart },
-];
 
 /* ---------- PRODUCTS (shop) ---------- */
 const shop2 = { cats: [], sigs: [], lo: 0, hi: 0, sort: 'featured', q: '' };
@@ -1312,7 +1306,7 @@ function shopPage2() {
   Object.assign(shop2, { cats: p.cat && cats.includes(p.cat) ? [p.cat] : [], sigs: [], lo, hi, sort: 'featured', q: p.q || '' });
   const check = (attr, val, label, n, on) => `<label class="v2-check"><input type="checkbox" ${attr}="${esc(val)}" ${on ? 'checked' : ''} /><span>${esc(label)} <small>(${n})</small></span></label>`;
   return `${v2PageHero({ crumb: 'Shop', title: 'Our Soap Collection', text: 'Five Two Layers bathing bars, each with Kojic Acid, Niacinamide and its own botanical signature.', imgs: [[PRODUCTS[2], 'card'], [PRODUCTS[0], 'card']] })}
-  <section class="v2-sec"><div class="container v2-shop">
+  <section class="v2-sec v2-sec--end"><div class="container v2-shop">
     <aside class="v2-filter" aria-label="Filters">
       <h2>Filter By</h2>
       <details class="v2-fgroup" open><summary>Category</summary>
@@ -1338,8 +1332,7 @@ function shopPage2() {
       <p class="v2-q" id="v2Q" hidden></p>
       <div class="v2-grid" id="v2Grid"></div>
     </div>
-  </div></section>
-  ${v2Strip(V2_FACTS, 'In every UPRA bar')}`;
+  </div></section>`;
 }
 function mountShop2(root) {
   const grid = $('#v2Grid', root), lo = $('#v2Lo', root), hi = $('#v2Hi', root);
@@ -1403,15 +1396,14 @@ function shopPage1() {
     && (!q || `${p.name} ${p.tagline} ${p.category} ${p.infused.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
   const title = q ? `Results for “${esc(q)}”` : cat ? `${esc(cat)} Soaps` : 'All Soaps';
   return `${s1Banner('Products', 'Our Soap Collection')}
-  <section class="v2-sec"><div class="container">
+  <section class="v2-sec v2-sec--end"><div class="container">
     <div class="v2-results__bar">
       <h2>${title} <small>(${list.length} Product${list.length === 1 ? '' : 's'})</small></h2>
       ${q || cat ? `<a class="v2-btn v2-btn--ghost v2-btn--sm s1-all" href="#/shop">Show all ${PRODUCTS.length} soaps</a>` : ''}
     </div>
     ${list.length ? `<div class="v2-grid">${list.map(v2Card).join('')}</div>`
     : `<div class="v2-empty">${v2i('search')}<h3>No bars found</h3><p>Try another word, or see the full collection.</p><a class="v2-btn" href="#/shop">Show all soaps</a></div>`}
-  </div></section>
-  ${v2Strip(V2_FACTS, 'In every UPRA bar')}`;
+  </div></section>`;
 }
 
 /* ---------- ABOUT ---------- */
