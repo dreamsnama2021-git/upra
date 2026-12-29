@@ -2492,5 +2492,7 @@ body.v2-c1 .s1-all:hover { background: #111; }
 .h-story .v2-story__text h2 { font-weight: 600; font-size: clamp(28px, 3vw, 44px); }
 .h-story .v2-eyebrow { color: #437a1d; }
 .h-story .v2-story__img img { box-shadow: 0 26px 44px -30px rgba(0, 0, 0, .45); }
-.h-story .v2-btn { background: #111; }
-.h-story .v2-btn:hover { background: var(--v2-g); }
+/* Know More: same button as Add to Cart in What's Inside; the rising hover fill is black here because the background is light */
+.h-story .btn { --bg: var(--olive); --fg: #fff; }
+.h-story .btn::before { background: #111; }
+.h-story .btn:hover { color: #fff; }

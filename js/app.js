@@ -1155,7 +1155,7 @@ const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labell
           <li>${v2svg('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>')}<span><strong>5 Bars</strong><small>5 botanical signatures</small></span></li>
           <li>${v2svg('<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>')}<span><strong>All Skin Types</strong><small>125 g each</small></span></li>
         </ul>
-        <a href="#/about" class="v2-btn">Know More ${I.arrow}</a>
+        <a href="#/about" class="${cls ? 'btn magnetic pd-card__add' : 'v2-btn'}">Know More ${I.arrow}</a>
       </div>
     </div>
   </section>`;
