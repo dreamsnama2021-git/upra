@@ -1,0 +1,9 @@
+{
+  // Cloudflare: serves this folder; page addresses such as /about open index.html
+  "name": "upra",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "single-page-application"
+  }
+}

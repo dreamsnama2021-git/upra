@@ -1,0 +1,11 @@
+# files that are not part of the website
+.git
+.claude
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+screenshots
+server.js
+README.md
+wrangler.jsonc

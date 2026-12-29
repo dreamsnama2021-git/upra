@@ -9,7 +9,7 @@ import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
 import { RoomEnvironment } from './vendor/RoomEnvironment.js';
 import { mergeVertices } from './vendor/BufferGeometryUtils.js';
 
-const LOGO_URL = 'assets/logo.svg';
+const LOGO_URL = '/assets/logo.svg';
 const W = 2.4, H = 0.82, D = 1.55;          // bar dimensions (scene units)
 const DOME = 0.34;                          // pillow dome amount
 export const SOAP_HALF_HEIGHT = (H / 2) * (1 + DOME);

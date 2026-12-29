@@ -71,7 +71,7 @@ function shotSrc(name) {
 function hotspots() {
   return (SHOT.lifestyle?.anchors || []).filter((a) => a.x > 4 && a.x < 96 && a.y > 4 && a.y < 96).map((a) => {
     const p = byId(a.id);
-    return `<a class="hotspot" href="#/product/${p.id}" style="left:${a.x}%;top:${a.y}%" aria-label="${esc(p.name)}, ${money(p.price)}"><i></i><span class="hotspot__card"><strong>${esc(p.name)}</strong><span>${money(p.price)} · View</span></span></a>`;
+    return `<a class="hotspot" href="/product/${p.id}" style="left:${a.x}%;top:${a.y}%" aria-label="${esc(p.name)}, ${money(p.price)}"><i></i><span class="hotspot__card"><strong>${esc(p.name)}</strong><span>${money(p.price)} · View</span></span></a>`;
   }).join('');
 }
 function applyShots() {
@@ -172,7 +172,7 @@ function card(p, i = 0) {
   const wished = state.wish.includes(p.id);
   return `<article class="card" data-reveal style="--d:${(i % 3) * 0.09}s">
     <div class="card__media">
-      <a href="#/product/${p.id}" aria-label="View ${esc(p.name)}">
+      <a href="/product/${p.id}" aria-label="View ${esc(p.name)}">
         <img class="main" src="${img(p, 'hero')}" alt="${esc(p.name)} soap bar by UPRA" loading="lazy" width="800" height="800" />
         ${three ? `<img class="alt" ${IMG[p.id]?.pack ? `src="${IMG[p.id].pack}"` : `data-alt="${p.id}"`} alt="" aria-hidden="true" width="800" height="800" />` : ''}
       </a>
@@ -185,7 +185,7 @@ function card(p, i = 0) {
     </div>
     <div class="card__body">
       <span class="card__mood">${p.mood.map(esc).join(' · ')}</span>
-      <div class="card__row"><h3 class="card__name"><a href="#/product/${p.id}">${esc(p.name)}</a></h3><span class="card__price">${money(p.price)}</span></div>
+      <div class="card__row"><h3 class="card__name"><a href="/product/${p.id}">${esc(p.name)}</a></h3><span class="card__price">${money(p.price)}</span></div>
       ${stars(p)}
       <p class="card__desc">${esc(p.short)}</p>
       <button class="btn btn--ghost card__mobile-add" data-add="${p.id}">Add to Bag</button>
@@ -204,7 +204,7 @@ function splitWords(words, offset = 0) {
 }
 function pageHead(eyebrow, title, sub, crumbs = []) {
   return `<header class="page-head"><div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a>${crumbs.map((c) => `<span>/</span>${c}`).join('')}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map((c) => `<span>/</span>${c}`).join('')}</nav>
     <h1 class="display split" data-split>${splitWords(title.split(' ').map((w) => [esc(w)]))}</h1>
     ${sub ? `<p class="lede" data-reveal style="--d:.3s">${sub}</p>` : ''}
     ${eyebrow ? '' : ''}
@@ -230,8 +230,8 @@ function closeDrawer() {
 function lineItem(l, compact = false) {
   const p = byId(l.id);
   return `<div class="line-item">
-    <a class="line-item__img" href="#/product/${p.id}"><img src="${img(p)}" alt="${esc(p.name)}" /></a>
-    <div><a href="#/product/${p.id}" class="line-item__name">${esc(p.name)}</a>
+    <a class="line-item__img" href="/product/${p.id}"><img src="${img(p)}" alt="${esc(p.name)}" /></a>
+    <div><a href="/product/${p.id}" class="line-item__name">${esc(p.name)}</a>
       <div class="line-item__meta">${money(p.price)} · ${esc(p.tagline)}</div>
       ${qtyControl(p.id, l.qty)}
       ${compact ? '' : ''}
@@ -243,14 +243,14 @@ function shippingNote() { return STORE.freeShippingNote ? `<p class="muted">${es
 function renderDrawer() {
   const body = $('#drawerBody'), foot = $('#drawerFoot');
   if (!state.cart.length) {
-    body.innerHTML = `<div class="empty">${I.bag}<h3 class="h3">Your bag is empty</h3><p class="muted">Begin with a bar that suits your mood.</p><a href="#/shop" class="btn" data-close-drawer>Explore the Collection</a></div>`;
+    body.innerHTML = `<div class="empty">${I.bag}<h3 class="h3">Your bag is empty</h3><p class="muted">Begin with a bar that suits your mood.</p><a href="/shop" class="btn" data-close-drawer>Explore the Collection</a></div>`;
     foot.innerHTML = ''; return;
   }
   body.innerHTML = state.cart.map((l) => lineItem(l, true)).join('');
   foot.innerHTML = `<div class="summary-row summary-row--total"><span>Subtotal</span><span>${money(cartSubtotal())}</span></div>
     ${shippingNote()}
-    <a href="#/checkout" class="btn btn--block" data-close-drawer>Checkout ${I.arrow}</a>
-    <a href="#/cart" class="btn btn--ghost btn--block" data-close-drawer>View Bag</a>`;
+    <a href="/checkout" class="btn btn--block" data-close-drawer>Checkout ${I.arrow}</a>
+    <a href="/cart" class="btn btn--ghost btn--block" data-close-drawer>View Bag</a>`;
 }
 
 /* ---------------- search ---------------- */
@@ -275,7 +275,7 @@ function renderSearch(q) {
   const res = matchProducts(q);
   const out = $('#searchResults');
   const hint = `<div class="search__hint">${q ? `${res.length} result${res.length === 1 ? '' : 's'} for “${esc(q)}”` : 'Popular: '}${q ? '' : CATEGORIES.map((c) => `<button class="chip" data-search-term="${c}">${c}</button>`).join('')}</div>`;
-  out.innerHTML = hint + (res.length ? res.map((p) => `<a class="search-item" href="#/product/${p.id}"><img src="${img(p)}" alt="" /><span><strong>${esc(p.name)}</strong><span class="muted">${money(p.price)} · ${esc(p.category)}</span></span></a>`).join('')
+  out.innerHTML = hint + (res.length ? res.map((p) => `<a class="search-item" href="/product/${p.id}"><img src="${img(p)}" alt="" /><span><strong>${esc(p.name)}</strong><span class="muted">${money(p.price)} · ${esc(p.category)}</span></span></a>`).join('')
     : `<p class="muted" style="grid-column:1/-1">Nothing matches yet. Try a mood such as “warm” or “fresh”.</p>`);
 }
 
@@ -295,7 +295,7 @@ function openQuick(id) {
       <div class="moods" style="margin:6px 0 14px">${p.mood.map((m) => `<span class="mood">${esc(m)}</span>`).join('')}</div>
       <div class="pdp__buy">${qtyControl('qv', 1, 'qty--lg')}<button class="btn" data-add-qty="${p.id}" data-from="qv">Add to Bag</button>
         <button class="wish-btn ${state.wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${state.wish.includes(p.id)}" aria-label="Save to wishlist">${I.heart}</button></div>
-      <a href="#/product/${p.id}" class="link-line" style="margin-top:14px;align-self:start" data-close-modal>View full details ${I.arrow}</a>
+      <a href="/product/${p.id}" class="link-line" style="margin-top:14px;align-self:start" data-close-modal>View full details ${I.arrow}</a>
     </div>`;
   $('#modal').classList.add('open'); $('#modal').setAttribute('aria-hidden', 'false');
   document.body.classList.add('no-scroll');
@@ -511,8 +511,8 @@ const spaced = (s) => `· ${esc(s.toUpperCase())} ·`;
 
 function heroInfo(p) {
   return `<p class="h-hero__line"><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
-    <div class="h-hero__ctas"><a class="btn magnetic" href="#/product/${p.id}">Shop ${esc(p.name)}</a>
-    <a class="link-line" href="#/" data-scroll="collection">View collection ${I.arrow}</a></div>`;
+    <div class="h-hero__ctas"><a class="btn magnetic" href="/product/${p.id}">Shop ${esc(p.name)}</a>
+    <a class="link-line" href="/" data-scroll="collection">View collection ${I.arrow}</a></div>`;
 }
 function buyInfo() {
   const p = PRODUCTS[homeState.buy], sz = SIZES[homeState.size];
@@ -569,15 +569,15 @@ function homePage() {
         <span class="eyebrow" data-reveal>Shop by category</span>
         <h2 class="cats__title" id="cats-title" data-reveal>Three ways<br/>to begin.</h2>
         <p class="cats__text" data-reveal>Botanical, aromatic or fresh. Every bar has two layers, with Kojic Acid and Niacinamide.</p>
-        <a href="#/shop" class="cats__link" data-reveal>Shop all bars ${I.arrow}</a>
+        <a href="/shop" class="cats__link" data-reveal>Shop all bars ${I.arrow}</a>
       </div>
       <div class="cats__grid">
         ${CATEGORIES.map((c, k) => { const list = PRODUCTS.filter((x) => x.category === c); const lead = list[list.length - 1]; const from = Math.min(...list.map((x) => x.price)); return `<article class="cat-card" data-reveal style="--d:${k * 0.08}s">
-          <a class="cat-card__img" href="#/shop?cat=${encodeURIComponent(c)}" aria-label="Shop ${esc(c)} bars"><img data-photo="${lead.id}:card" src="${photoSrc(lead, 'card')}" alt="${esc(lead.fullName)}" loading="lazy" /></a>
-          <h3><a href="#/shop?cat=${encodeURIComponent(c)}">${esc(c)}</a></h3>
+          <a class="cat-card__img" href="/shop?cat=${encodeURIComponent(c)}" aria-label="Shop ${esc(c)} bars"><img data-photo="${lead.id}:card" src="${photoSrc(lead, 'card')}" alt="${esc(lead.fullName)}" loading="lazy" /></a>
+          <h3><a href="/shop?cat=${encodeURIComponent(c)}">${esc(c)}</a></h3>
           <p class="cat-card__meta">${list.map((x) => esc(x.name)).join(' <i>|</i> ')}</p>
           <div class="cat-card__foot"><span>${list.length > 1 ? 'From ' : ''}${money(from)}</span>
-            <a class="cat-card__go" href="#/shop?cat=${encodeURIComponent(c)}" aria-label="Shop ${esc(c)}">${I.bag}</a></div>
+            <a class="cat-card__go" href="/shop?cat=${encodeURIComponent(c)}" aria-label="Shop ${esc(c)}">${I.bag}</a></div>
         </article>`; }).join('')}
       </div>
     </div>
@@ -587,7 +587,7 @@ function homePage() {
     <div class="container">
       <div class="section-head"><div><span class="eyebrow" data-reveal>The Collection</span>
         <h2 class="h2" id="all-title" data-reveal>Shop all <em class="serif-italic">bars</em></h2></div>
-        <a href="#/shop" class="link-line" data-reveal>View all ${I.arrow}</a></div>
+        <a href="/shop" class="link-line" data-reveal>View all ${I.arrow}</a></div>
       ${barCarousel()}
     </div>
   </section>
@@ -612,7 +612,7 @@ function homePage() {
         <div class="faq2__intro" data-reveal>
           <h3 class="faq2__title">Questions before you order</h3>
           <p class="muted">Can’t find your answer? We’re happy to help.</p>
-          <a class="btn btn--ghost btn--sm" href="#/faq">All FAQs</a>
+          <a class="btn btn--ghost btn--sm" href="/faq">All FAQs</a>
         </div>
         <div class="faq-list faq-list--sm">${FAQS.slice(0, 5).map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>
       </div>
@@ -775,7 +775,7 @@ function mountShop(root) {
     grid.innerHTML = list.length ? list.map(card).join('') : `<div class="empty" style="grid-column:1/-1"><h3 class="h3">No bars match</h3><p class="muted">Try another mood or clear the filters.</p><button class="btn btn--ghost" id="clearFilters">Clear filters</button></div>`;
     $$('[data-reveal]', grid).forEach((el, i) => setTimeout(() => el.classList.add('in'), 40 + i * 60));
     const qs = new URLSearchParams(); if (shopState.q) qs.set('q', shopState.q); if (shopState.cat !== 'All') qs.set('cat', shopState.cat);
-    history.replaceState(null, '', `#/shop${qs.toString() ? '?' + qs : ''}`);
+    history.replaceState(null, '', `/shop${qs.toString() ? '?' + qs : ''}`);
   };
   $('#shopQ', root).addEventListener('input', (e) => { shopState.q = e.target.value; draw(); });
   $('#shopPrice', root).addEventListener('change', (e) => { shopState.price = e.target.value; draw(); });
@@ -797,7 +797,7 @@ function productPage() {
   const related = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 3);
   const wished = state.wish.includes(p.id);
   return `<section class="pdp"><div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:26px"><a href="#/">Home</a><span>/</span><a href="#/shop">Shop</a><span>/</span><span aria-current="page">${esc(p.name)}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb" style="margin-bottom:26px"><a href="/">Home</a><span>/</span><a href="/shop">Shop</a><span>/</span><span aria-current="page">${esc(p.name)}</span></nav>
     <div class="pdp__grid">
       <div class="gallery" data-reveal="fade">
         <div class="gallery__thumbs" role="tablist" aria-label="Product images">
@@ -823,13 +823,13 @@ function productPage() {
           <details><summary>Description</summary><div class="acc-body">${esc(p.description)}</div></details>
           <details><summary>How to Use</summary><div class="acc-body">Wet the bar and your hands with warm water. Work into a lather, then rinse. Between uses, rest the bar on a draining dish so it can dry.</div></details>
           ${p.infused?.length ? `<details open><summary>Infused With</summary><div class="acc-body"><ul style="margin:0;padding-left:18px">${p.infused.map((i) => `<li>${esc(i)}</li>`).join('')}</ul><p class="muted" style="margin:12px 0 0">Key ingredients as printed on the pack. Suitable for all skin types.${p.weight ? ` Net weight ${esc(p.weight)}.` : ''}</p></div></details>` : ''}
-          <details><summary>Shipping &amp; Returns</summary><div class="acc-body">Delivery options and costs are shown at checkout. See <a href="#/shipping" style="text-decoration:underline">Shipping &amp; Returns</a> for details.</div></details>
+          <details><summary>Shipping &amp; Returns</summary><div class="acc-body">Delivery options and costs are shown at checkout. See <a href="/shipping" style="text-decoration:underline">Shipping &amp; Returns</a> for details.</div></details>
         </div>
       </div>
     </div>
   </div></section>
   <section class="related"><div class="container">
-    <div class="section-head"><div><span class="eyebrow" data-reveal>Pairs Well With</span><h2 class="h2 split" data-split>${splitWords([['You'], ['may'], ['also'], ['<em class="serif-italic">love</em>']])}</h2></div><a class="link-line" href="#/shop" data-reveal>Shop all ${I.arrow}</a></div>
+    <div class="section-head"><div><span class="eyebrow" data-reveal>Pairs Well With</span><h2 class="h2 split" data-split>${splitWords([['You'], ['may'], ['also'], ['<em class="serif-italic">love</em>']])}</h2></div><a class="link-line" href="/shop" data-reveal>Shop all ${I.arrow}</a></div>
     <div class="grid">${related.map(card).join('')}</div>
   </div></section>
   <div class="sticky-buy" id="stickyBuy"><div><strong>${esc(p.name)}</strong><span class="muted">${money(p.price)}</span></div><button class="btn btn--sm" data-add="${p.id}">Add to Bag</button></div>`;
@@ -878,9 +878,9 @@ function mountProduct(root) {
 
 /* ---------- CART ---------- */
 function cartPage() {
-  if (!state.cart.length) return `${pageHead('', 'Your Bag', '', ['Bag'])}<div class="container"><div class="empty">${I.bag}<h2 class="h3">Your bag is empty</h2><p class="muted">Discover the collection and find a bar for every moment.</p><a class="btn" href="#/shop">Shop the Collection</a></div></div><div style="height:100px"></div>`;
+  if (!state.cart.length) return `${pageHead('', 'Your Bag', '', ['Bag'])}<div class="container"><div class="empty">${I.bag}<h2 class="h3">Your bag is empty</h2><p class="muted">Discover the collection and find a bar for every moment.</p><a class="btn" href="/shop">Shop the Collection</a></div></div><div style="height:100px"></div>`;
   return `<section class="cart-page"><div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><span>Bag</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Bag</span></nav>
     <h1 class="display split" data-split style="font-size:clamp(48px,6vw,96px);margin:16px 0 40px">${splitWords([['Your'], ['<em class="serif-italic">Bag</em>']])}</h1>
     <div class="two-col">
       <div id="cartLines">${state.cart.map((l) => lineItem(l)).join('')}</div>
@@ -890,8 +890,8 @@ function cartPage() {
         <div class="summary-row"><span>Shipping</span><span class="muted">At checkout</span></div>
         <div class="divider"></div>
         <div class="summary-row summary-row--total"><span>Total</span><span>${money(cartSubtotal())}</span></div>
-        <a href="#/checkout" class="btn btn--block magnetic">Secure Checkout ${I.arrow}</a>
-        <a href="#/shop" class="link-line" style="justify-self:center">Continue shopping</a>
+        <a href="/checkout" class="btn btn--block magnetic">Secure Checkout ${I.arrow}</a>
+        <a href="/shop" class="link-line" style="justify-self:center">Continue shopping</a>
       </aside>
     </div></div></section>`;
 }
@@ -904,7 +904,7 @@ function checkoutPage() {
   if (!state.cart.length) return cartPage();
   const ship = STORE.shipping;
   return `<section class="checkout"><div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><a href="#/cart">Bag</a><span>/</span><span>Checkout</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/cart">Bag</a><span>/</span><span>Checkout</span></nav>
     <h1 class="display" style="font-size:clamp(48px,6vw,96px);margin:16px 0 44px">Checkout</h1>
     <div class="two-col">
       <form id="checkoutForm" novalidate>
@@ -966,7 +966,7 @@ function mountCheckout(root) {
     const order = { no: 'UP' + Date.now().toString(36).toUpperCase().slice(-6), name: form.first.value, email: form.email.value,
       items: state.cart, total: cartSubtotal() + (STORE.shipping[form.ship.value] || 0) };
     sessionStorage.setItem('upra.lastOrder', JSON.stringify(order));
-    location.hash = `#/order/${order.no}`;
+    go(`/order/${order.no}`);
     setCart([]);
   });
 }
@@ -977,14 +977,14 @@ function orderPage() {
     <span class="eyebrow">Order ${esc(o.no)}</span>
     <h1 class="display" style="font-size:clamp(46px,6vw,92px)">Thank you, <em class="serif-italic">${esc(o.name)}.</em></h1>
     <p class="lede" style="text-align:center">Your order of ${o.items.reduce((n, l) => n + l.qty, 0)} bar(s), totalling ${money(o.total)}, has been placed. (Demo: no payment taken and no email sent.)</p>
-    <a href="#/shop" class="btn">Continue Shopping</a></section>`;
+    <a href="/shop" class="btn">Continue Shopping</a></section>`;
 }
 
 /* ---------- WISHLIST ---------- */
 function wishlistPage() {
   const list = state.wish.map(byId).filter(Boolean);
   return `${pageHead('', 'Wishlist', list.length ? 'The bars you have saved for later.' : '', ['Wishlist'])}
-  <div class="container shop-grid">${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty">${I.heart}<h2 class="h3">Nothing saved yet</h2><p class="muted">Tap the heart on any bar to keep it here.</p><a class="btn" href="#/shop">Explore the Collection</a></div>`}</div>`;
+  <div class="container shop-grid">${list.length ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="empty">${I.heart}<h2 class="h3">Nothing saved yet</h2><p class="muted">Tap the heart on any bar to keep it here.</p><a class="btn" href="/shop">Explore the Collection</a></div>`}</div>`;
 }
 
 /* ---------- INFO PAGES ---------- */
@@ -1023,7 +1023,7 @@ function privacyPage() {
   <div class="container prose"><p>This store keeps your bag and wishlist in your own browser (local storage) so they are there when you come back. Nothing is sent to a server by this demo.</p>${ph('Replace with UPRA’s full privacy policy before launch.')}</div>`;
 }
 function notFound() {
-  return `<section class="success"><span class="eyebrow">404</span><h1 class="display" style="font-size:clamp(46px,6vw,92px)">Page not <em class="serif-italic">found</em></h1><a href="#/" class="btn">Back to Home</a></section>`;
+  return `<section class="success"><span class="eyebrow">404</span><h1 class="display" style="font-size:clamp(46px,6vw,92px)">Page not <em class="serif-italic">found</em></h1><a href="/" class="btn">Back to Home</a></section>`;
 }
 function mountContact(root) {
   const f = $('#contactForm', root); if (!f) return;
@@ -1060,10 +1060,10 @@ const V2 = {
     { n: 'Menthol & Mint', s: 'In Coolaqua', c: '#3fa7b5', img: 'menthol-mint', ic: '<path d="M12 20v-6"/><path d="M12 14c-4 0-6.5-2.5-6.5-6.5C9.5 7.5 12 10 12 14z"/><path d="M12 14c4 0 6.5-2.5 6.5-6.5-4 0-6.5 2.5-6.5 6.5z"/>' },
   ],
   services: [
-    { t: 'Free Shipping', s: 'Above ₹499', href: '#/shipping', ic: '<path d="M1.8 6.5h11.7v9.8H1.8z"/><path d="M13.5 9.6h4.3l3.4 3.7v3h-7.7"/><circle cx="6" cy="17.6" r="1.9"/><circle cx="17.2" cy="17.6" r="1.9"/>' },
-    { t: 'Secure Payments', s: '100% Safe & Secure', href: '#/faq', ic: '<path d="M12 2.8l7.6 3v5.6c0 4.7-3.2 8.3-7.6 9.8-4.4-1.5-7.6-5.1-7.6-9.8V5.8z"/><path d="M8.4 12.1l2.6 2.6 4.7-5.1"/>' },
-    { t: 'Easy Returns', s: 'Hassle-free', href: '#/shipping', ic: '<path d="M19.6 9.4A8 8 0 0 0 5.2 7.2"/><path d="M4.4 14.6a8 8 0 0 0 14.4 2.2"/><path d="M4.8 3.4v4.3h4.3"/><path d="M19.2 20.6v-4.3h-4.3"/>' },
-    { t: 'Customer Support', s: 'Mon – Sat, 10 AM – 6 PM', href: '#/contact', ic: '<path d="M4.4 13.2v-1.7a7.6 7.6 0 0 1 15.2 0v1.7"/><rect x="2.8" y="12.6" width="4.2" height="6.2" rx="1.7"/><rect x="17" y="12.6" width="4.2" height="6.2" rx="1.7"/><path d="M19.1 18.8c0 1.6-1.7 2.6-4.1 2.6h-2.2"/>' },
+    { t: 'Free Shipping', s: 'Above ₹499', href: '/shipping', ic: '<path d="M1.8 6.5h11.7v9.8H1.8z"/><path d="M13.5 9.6h4.3l3.4 3.7v3h-7.7"/><circle cx="6" cy="17.6" r="1.9"/><circle cx="17.2" cy="17.6" r="1.9"/>' },
+    { t: 'Secure Payments', s: '100% Safe & Secure', href: '/faq', ic: '<path d="M12 2.8l7.6 3v5.6c0 4.7-3.2 8.3-7.6 9.8-4.4-1.5-7.6-5.1-7.6-9.8V5.8z"/><path d="M8.4 12.1l2.6 2.6 4.7-5.1"/>' },
+    { t: 'Easy Returns', s: 'Hassle-free', href: '/shipping', ic: '<path d="M19.6 9.4A8 8 0 0 0 5.2 7.2"/><path d="M4.4 14.6a8 8 0 0 0 14.4 2.2"/><path d="M4.8 3.4v4.3h4.3"/><path d="M19.2 20.6v-4.3h-4.3"/>' },
+    { t: 'Customer Support', s: 'Mon – Sat, 10 AM – 6 PM', href: '/contact', ic: '<path d="M4.4 13.2v-1.7a7.6 7.6 0 0 1 15.2 0v1.7"/><rect x="2.8" y="12.6" width="4.2" height="6.2" rx="1.7"/><rect x="17" y="12.6" width="4.2" height="6.2" rx="1.7"/><path d="M19.1 18.8c0 1.6-1.7 2.6-4.1 2.6h-2.2"/>' },
   ],
 };
 const V2_LEAVES = `<svg class="v2-loop__leaves" viewBox="0 0 170 130" aria-hidden="true"><defs><linearGradient id="v2lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9f3a"/><stop offset="1" stop-color="#1f5212"/></linearGradient><linearGradient id="v2lf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ab651"/><stop offset="1" stop-color="#2c6a1a"/></linearGradient></defs>
@@ -1079,7 +1079,7 @@ const closingSections = (cls = '') => `<section class="v2-sec v2-review ${cls}" 
       <div class="v2-review__card" data-reveal>
         <span class="v2-review__mark" aria-hidden="true">“</span>
         <div><h3>Tried an UPRA bar?</h3><p>We’d love to hear how it felt. Share your experience and it could be featured here.</p></div>
-        <a href="#/contact" class="${cls ? 'btn btn--ghost' : 'v2-btn v2-btn--ghost'}">Share Your Review ${I.arrow}</a>
+        <a href="/contact" class="${cls ? 'btn btn--ghost' : 'v2-btn v2-btn--ghost'}">Share Your Review ${I.arrow}</a>
       </div>
     </div>
   </section>
@@ -1124,21 +1124,21 @@ const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labell
           <li>${v2svg('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/>')}<span><strong>5 Bars</strong><small>5 botanical signatures</small></span></li>
           <li>${v2svg('<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>')}<span><strong>All Skin Types</strong><small>125 g each</small></span></li>
         </ul>
-        <a href="#/about" class="${cls ? 'btn magnetic pd-card__add' : 'v2-btn'}">Know More ${I.arrow}</a>
+        <a href="/about" class="${cls ? 'btn magnetic pd-card__add' : 'v2-btn'}">Know More ${I.arrow}</a>
       </div>
     </div>
   </section>`;
 // "Powered by Nature": title and five ingredient circles
 const natureRow = () => `${v2Title('Powered by Nature', 'v2-nature')}
-      <div class="v2-nature__row">${V2.nature.map((n, i) => `<div class="v2-ing" data-reveal style="--d:${i * 0.07}s"><span class="v2-ing__ic v2-ing__ic--img" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="${n.n}" loading="lazy" width="200" height="200" /></span><strong>${n.n}</strong><small>${n.s}</small></div>`).join('')}</div>`;
+      <div class="v2-nature__row">${V2.nature.map((n, i) => `<div class="v2-ing" data-reveal style="--d:${i * 0.07}s"><span class="v2-ing__ic v2-ing__ic--img" style="--c:${n.c}"><img src="/assets/ingredients/${n.img}.svg" alt="${n.n}" loading="lazy" width="200" height="200" /></span><strong>${n.n}</strong><small>${n.s}</small></div>`).join('')}</div>`;
 // product cards in a side-scrolling row
 function barCarousel() {
   return `<div class="v2-carousel">
         <button class="v2-arrow v2-arrow--l" data-v2scroll="-1" aria-label="Scroll back">${I.arrow}</button>
         <div class="v2-best__track" id="v2Track">${PRODUCTS.map((x, i) => `<article class="v2-card" data-reveal style="--d:${i * 0.06}s">
-          <a class="v2-card__img v2-card__img--photo" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
+          <a class="v2-card__img v2-card__img--photo" href="/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="/assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
           <button class="v2-card__wish ${state.wish.includes(x.id) ? 'on' : ''}" data-wish="${x.id}" aria-pressed="${state.wish.includes(x.id)}" aria-label="Save ${esc(x.name)} to wishlist">${I.heart}</button>
-          <h3><a href="#/product/${x.id}">${esc(x.name)} Bathing Bar</a></h3>
+          <h3><a href="/product/${x.id}">${esc(x.name)} Bathing Bar</a></h3>
           <p>${esc(x.tagline)} · ${esc(x.weight)}</p>
           <div class="v2-card__buy"><strong class="v2-card__price">${money(x.price)}</strong>
           <button class="v2-btn v2-btn--sm" data-add="${x.id}" aria-label="Add ${esc(x.name)} to cart">${I.bag} Add to Cart</button></div>
@@ -1184,11 +1184,11 @@ const v2Sig = (p) => (BOTANICALS.find((b) => b.product === p.id) || {}).name || 
 const v2Placeholder = (t) => `<em class="v2-tbd">${t}</em>`;
 
 /* Page banner: photo, light black shade, centred breadcrumb and heading (Products, About, Contact) */
-const s1Wide = '<picture><source media="(min-width: 768px)" srcset="assets/banner-products-wide.webp" width="2000" height="654" /><img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" /></picture>';
+const s1Wide = '<picture><source media="(min-width: 768px)" srcset="/assets/banner-products-wide.webp" width="2000" height="654" /><img src="/assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" /></picture>';
 const s1Banner = (crumb, title, media = s1Wide, cls = '') => `<section class="s1-banner${cls}">
     ${media}
     <div class="container"><div class="s1-banner__copy" data-reveal>
-      <nav class="s1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">${crumb}</span></nav>
+      <nav class="s1-crumb" aria-label="Breadcrumb"><a href="/">Home</a>${I.arrow}<span aria-current="page">${crumb}</span></nav>
       <h1>${title}</h1>
     </div></div>
   </section>`;
@@ -1197,9 +1197,9 @@ const v2Strip = (items, label) => `<section class="v2-strip" aria-label="${label
 /* ---------- PRODUCTS (shop) ---------- */
 function v2Card(p) {
   return `<article class="v2-card v2-pop">
-    <a class="v2-card__img v2-card__img--photo" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
+    <a class="v2-card__img v2-card__img--photo" href="/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="/assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
     <button class="v2-card__wish ${state.wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${state.wish.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
-    <h3><a href="#/product/${p.id}">${esc(p.fullName)}</a></h3>
+    <h3><a href="/product/${p.id}">${esc(p.fullName)}</a></h3>
     <p>${esc(v2Sig(p))} · ${esc(p.weight)}</p>
     <div class="v2-card__buy"><strong class="v2-card__price">${money(p.price)}</strong>
       <button class="v2-btn v2-btn--sm" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">${v2svg('<path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/>')} Add to Cart</button></div>
@@ -1216,10 +1216,10 @@ function shopPage1() {
   <section class="v2-sec v2-sec--end"><div class="container">
     <div class="v2-results__bar">
       <h2>${title} <small>(${list.length} Product${list.length === 1 ? '' : 's'})</small></h2>
-      ${q || cat ? `<a class="v2-btn v2-btn--ghost v2-btn--sm s1-all" href="#/shop">Show all ${PRODUCTS.length} soaps</a>` : ''}
+      ${q || cat ? `<a class="v2-btn v2-btn--ghost v2-btn--sm s1-all" href="/shop">Show all ${PRODUCTS.length} soaps</a>` : ''}
     </div>
     ${list.length ? `<div class="v2-grid">${list.map(v2Card).join('')}</div>`
-    : `<div class="v2-empty">${v2i('search')}<h3>No bars found</h3><p>Try another word, or see the full collection.</p><a class="v2-btn" href="#/shop">Show all soaps</a></div>`}
+    : `<div class="v2-empty">${v2i('search')}<h3>No bars found</h3><p>Try another word, or see the full collection.</p><a class="v2-btn" href="/shop">Show all soaps</a></div>`}
   </div></section>`;
 }
 
@@ -1227,7 +1227,7 @@ function shopPage1() {
 
 /* About: photo banner with the breadcrumb only, Brief with Vision & Mission, Our Story, Why Choose Us, Our Values, Shelf to Bath */
 function aboutPage1() {
-  const photo = (id, alt) => `<img src="assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
+  const photo = (id, alt) => `<img src="/assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
   const values = [
     ['leaf', 'Everyday Care', 'Bars made for your daily bathing ritual.'],
     ['layers', 'Two Layers', 'Every bar is made in two layers.'],
@@ -1250,7 +1250,7 @@ function aboutPage1() {
     ['truck', 'Delivery', 'Your order comes to your door.'],
     ['smile', 'Enjoy', 'Lather, rinse and take your time.'],
   ];
-  return `${s1Banner('About', 'About Us', '<picture><img src="assets/banner-about.webp" alt="Neem-Tulsi and Coolaqua bathing bars on a marble slab with mint leaves" width="2000" height="750" fetchpriority="high" /></picture>', ' s1-banner--about')}
+  return `${s1Banner('About', 'About Us', '<picture><img src="/assets/banner-about.webp" alt="Neem-Tulsi and Coolaqua bathing bars on a marble slab with mint leaves" width="2000" height="750" fetchpriority="high" /></picture>', ' s1-banner--about')}
 
   <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container a1-brief__grid">
     <div class="a1-brief__text">
@@ -1272,7 +1272,7 @@ function aboutPage1() {
       <h2 id="a1-story">Our Story</h2>
       <p>UPRA began with a simple belief: everyday cleansing should feel like care.</p>
       <p>So we make bathing bars in two layers, and give each one a character of its own, from saffron and sandalwood to menthol and mint. Five bars, 125 g each, every one labelled suitable for all skin types.</p>
-      <a href="#/shop" class="btn magnetic">Shop all bars ${I.arrow}</a>
+      <a href="/shop" class="btn magnetic">Shop all bars ${I.arrow}</a>
     </div>
     <div class="a1-mosaic">
       <figure data-reveal="up">${photo('neem-tulsi', 'Neem-Tulsi bathing bar with neem and tulsi leaves')}</figure>
@@ -1322,7 +1322,7 @@ function contactPage2() {
     { ic: 'chat', t: 'WhatsApp', v: wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">+${esc(wa)}</a>` : v2Placeholder('WhatsApp number to be added'), s: 'Send us your queries' },
   ];
   const req = '<b aria-hidden="true">*</b>';
-  return `${s1Banner('Contact', 'Contact Us', '<picture><img src="assets/banner-contact.webp" alt="Coolaqua and Neem-Tulsi bathing bars with mint, ice and aloe" width="2000" height="689" fetchpriority="high" /></picture>', ' s1-banner--contact')}
+  return `${s1Banner('Contact', 'Contact Us', '<picture><img src="/assets/banner-contact.webp" alt="Coolaqua and Neem-Tulsi bathing bars with mint, ice and aloe" width="2000" height="689" fetchpriority="high" /></picture>', ' s1-banner--contact')}
 
   <section class="v2-sec"><div class="container v2-contact">
     <div class="v2-contact__side">
@@ -1408,7 +1408,7 @@ function productPage2() {
   ];
   const tab = (id, label, on) => `<button type="button" role="tab" id="t-${id}" aria-controls="p-${id}" aria-selected="${on}" tabindex="${on ? 0 : -1}" class="${on ? 'on' : ''}" data-tab="${id}">${label}</button>`;
   return `<section class="v2-pdp"><div class="container">
-    <nav class="v2-crumbs v2-pdp__crumbs" aria-label="Breadcrumb"><a href="#/" aria-label="Home">${v2i('home')}</a><span aria-hidden="true">›</span><a href="#/shop">Shop</a><span aria-hidden="true">›</span><a href="#/shop?cat=${encodeURIComponent(p.category)}">${esc(p.category)} Soaps</a><span aria-hidden="true">›</span><span aria-current="page">${esc(p.fullName)}</span></nav>
+    <nav class="v2-crumbs v2-pdp__crumbs" aria-label="Breadcrumb"><a href="/" aria-label="Home">${v2i('home')}</a><span aria-hidden="true">›</span><a href="/shop">Shop</a><span aria-hidden="true">›</span><a href="/shop?cat=${encodeURIComponent(p.category)}">${esc(p.category)} Soaps</a><span aria-hidden="true">›</span><span aria-current="page">${esc(p.fullName)}</span></nav>
     <div class="v2-pdp__top">
       <div class="v2-gal" data-reveal="fade">
         <div class="v2-gal__rail">
@@ -1453,7 +1453,7 @@ function productPage2() {
           <ul class="v2-ticks">${points.map((t) => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
         </div>
         <div class="v2-kb">
-          <div class="v2-kb__img" style="--c:${nat.c}"><img src="assets/ingredients/${nat.img}.svg" alt="${esc(nat.n)}" loading="lazy" /></div>
+          <div class="v2-kb__img" style="--c:${nat.c}"><img src="/assets/ingredients/${nat.img}.svg" alt="${esc(nat.n)}" loading="lazy" /></div>
           <div class="v2-kb__list"><h3>Key Benefits</h3>
             <ul>${benefits.map((b) => `<li><span>${v2svg(b.ic)}</span>${b.t}</li>`).join('')}</ul>
           </div>
@@ -1482,7 +1482,7 @@ function productPage2() {
       <div class="v2-pdp__noreview">
         <span>${v2i('smile')}</span>
         <div><h2>No reviews yet</h2><p>Tried the ${esc(p.fullName)}? Tell us how it felt and your review could be featured here.</p></div>
-        <a href="#/contact" class="v2-btn v2-btn--ghost">Share Your Review ${I.arrow}</a>
+        <a href="/contact" class="v2-btn v2-btn--ghost">Share Your Review ${I.arrow}</a>
       </div>
     </div>
   </div></section>
@@ -1500,7 +1500,7 @@ function productPage2() {
         <span class="v2-good__leaf v2-good__leaf--l" aria-hidden="true">${V2_LEAVES}</span>
         <span class="v2-good__leaf v2-good__leaf--r" aria-hidden="true">${V2_LEAVES}</span>
         <div class="v2-good__copy"><h2 id="v2-good">Powered by<br/>Natural Goodness</h2><p>Botanical signatures, each paired with Kojic Acid, Niacinamide and Alpha Arbutin.</p></div>
-        <ul class="v2-good__row">${goodness.map(({ n, p: q }) => `<li><a href="#/product/${q.id}"><span class="v2-good__ic" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="" loading="lazy" /></span><strong>${n.n}</strong><small>${n.s}</small></a></li>`).join('')}</ul>
+        <ul class="v2-good__row">${goodness.map(({ n, p: q }) => `<li><a href="/product/${q.id}"><span class="v2-good__ic" style="--c:${n.c}"><img src="/assets/ingredients/${n.img}.svg" alt="" loading="lazy" /></span><strong>${n.n}</strong><small>${n.s}</small></a></li>`).join('')}</ul>
       </div>
     </div>
   </section>`;
@@ -1567,9 +1567,9 @@ function mountProduct2(root) {
 function accountPage() {
   return `<section class="page-head"><div class="container"><span class="eyebrow">Account</span><h1>Your <em>account</em></h1><p class="muted">Customer sign-in is not set up yet. Meanwhile, everything you save stays on this device.</p></div></section>
   <section class="section"><div class="container acct-links">
-    <a href="#/wishlist" class="acct-link">${I.heart}<span><strong>Wishlist</strong><small>${state.wish.length} saved</small></span></a>
-    <a href="#/cart" class="acct-link">${I.bag}<span><strong>Your bag</strong><small>${cartCount()} item${cartCount() === 1 ? '' : 's'}</small></span></a>
-    <a href="#/contact" class="acct-link">${I.arrow}<span><strong>Help &amp; contact</strong><small>Questions about an order</small></span></a>
+    <a href="/wishlist" class="acct-link">${I.heart}<span><strong>Wishlist</strong><small>${state.wish.length} saved</small></span></a>
+    <a href="/cart" class="acct-link">${I.bag}<span><strong>Your bag</strong><small>${cartCount()} item${cartCount() === 1 ? '' : 's'}</small></span></a>
+    <a href="/contact" class="acct-link">${I.arrow}<span><strong>Help &amp; contact</strong><small>Questions about an order</small></span></a>
   </div></section>`;
 }
 const V2_PAGES = ['shop', 'product', 'about', 'contact'];   // pages that use the v2 layout classes, in the site colours (v2-c1)
@@ -1589,12 +1589,17 @@ const ROUTES = {
   shipping: [shippingPage, null, 'Shipping & Returns — UPRA'],
   privacy: [privacyPage, null, 'Privacy Policy — UPRA'],
 };
-let route = { name: '', params: {} };
-function parseHash() {
-  if (/^#\/?home-2\b/.test(location.hash)) history.replaceState(null, '', '#/');   // old design link
-  const h = location.hash.replace(/^#\/?/, '');
-  const [path, query] = h.split('?');
-  const [name, id] = path.split('/');
+let route = { name: '', params: {} }, shownUrl = '';
+/* links made before the clean addresses (…/#/about) still open the right page */
+function upgradeOldLink() {
+  if (!location.hash.startsWith('#/')) return;
+  const old = location.hash.slice(1);
+  history.replaceState(null, '', /^\/home-2\b/.test(old) ? '/' : old.replace(/^\/+/, '/'));
+}
+function parseUrl() {
+  upgradeOldLink();
+  const query = location.search.slice(1);
+  const [name, id] = location.pathname.replace(/^\/+|\/+$/g, '').replace(/^index\.html$/, '').split('/');
   const params = Object.fromEntries(new URLSearchParams(query || ''));
   if (id) params.id = decodeURIComponent(id);
   return { name: ROUTES[name] ? name : name ? '404' : '', params };
@@ -1605,7 +1610,7 @@ function setMeta(title, desc) {
 }
 function renderRoute(keepScroll = false) {
   cleanups.forEach((f) => f()); cleanups = [];
-  route = parseHash();
+  route = parseUrl(); shownUrl = location.pathname + location.search;
   const [view, mount, title] = ROUTES[route.name] || [notFound, null, 'Not Found — UPRA'];
   const main = $('#main');
   const y = scrollY;
@@ -1623,7 +1628,7 @@ function renderRoute(keepScroll = false) {
   setMeta(title);
   // product pages count as Products
   const navKey = ['product', 'collection'].includes(route.name) ? 'shop' : route.name;
-  $$('.nav a[data-link], .mobile-nav a[data-link]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${navKey}`));
+  $$('.nav a[data-link], .mobile-nav a[data-link]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `/${navKey}`));
   mount?.(main);
   mountMotion(main); mountMotion2(main); mountReveals(main); mountParallax(main); mountMagnetic(main);
   if (!document.body.classList.contains('is-loading')) renderPhotosDeferred();
@@ -1631,6 +1636,12 @@ function renderRoute(keepScroll = false) {
   headerOnScroll();
 }
 let firstRoute = true, navBusy = false;
+// open a page of the site at its own address, without reloading
+function go(url) {
+  if (url === location.pathname + location.search) { closeMobileNav(); scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' }); return; }
+  history.pushState(null, '', url);
+  setTimeout(navigate, 0);
+}
 async function navigate() {
   closeMobileNav();
   if ($('#search').classList.contains('open')) closeSearch();
@@ -1648,7 +1659,8 @@ async function navigate() {
   c.classList.remove('in'); c.classList.add('out');
   setTimeout(() => { c.classList.remove('out'); navBusy = false; }, 720);
 }
-window.addEventListener('hashchange', navigate);
+// back and forward buttons, and old # links pasted while the site is open
+window.addEventListener('popstate', () => { upgradeOldLink(); if (location.pathname + location.search !== shownUrl) navigate(); });
 
 /* ==========================================================================
    GLOBAL EVENTS
@@ -1669,7 +1681,7 @@ $('#scrim').addEventListener('click', closeDrawer);
 $('#searchBtn').addEventListener('click', openSearch);
 $('#searchClose').addEventListener('click', closeSearch);
 $('#searchInput').addEventListener('input', (e) => renderSearch(e.target.value));
-$('#searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const q = e.target.value.trim(); closeSearch(); location.hash = `#/shop${q ? '?q=' + encodeURIComponent(q) : ''}`; } });
+$('#searchInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { const q = e.target.value.trim(); closeSearch(); go(`/shop${q ? '?q=' + encodeURIComponent(q) : ''}`); } });
 $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeQuick(); });
 
 document.addEventListener('keydown', (e) => {
@@ -1713,7 +1725,7 @@ document.addEventListener('click', (e) => {
     e.preventDefault(); closeMobileNav();
     const id = el.dataset.scroll;
     if (route.name === '' || route.name === 'collection') $('#' + id)?.scrollIntoView({ behavior: 'smooth' });
-    else { homeState.pendingScroll = id; location.hash = '#/'; }
+    else { homeState.pendingScroll = id; go('/'); }
     return;
   }
   if ((el = t.closest('[data-add]'))) { addToCart(el.dataset.add, 1); return; }
@@ -1768,10 +1780,10 @@ document.addEventListener('change', (e) => {
   if (SOCIAL.phone) rows.push(`<a class="fc" href="tel:${SOCIAL.phone.replace(/\s/g, '')}">${ic.phone}<span><small>Phone</small>${esc(SOCIAL.phone)}</span></a>`);
   if (SOCIAL.whatsapp) rows.push(`<a class="fc" href="https://wa.me/${SOCIAL.whatsapp}" target="_blank" rel="noopener">${ic.chat}<span><small>WhatsApp</small>Chat with us</span></a>`);
   if (SOCIAL.address) rows.push(`<span class="fc">${ic.pin}<span><small>Address</small>${esc(SOCIAL.address)}</span></span>`);
-  rows.push(`<a class="fc" href="#/contact" data-link>${ic.form}<span><small>Message</small>Contact form</span></a>`);
+  rows.push(`<a class="fc" href="/contact" data-link>${ic.form}<span><small>Message</small>Contact form</span></a>`);
   $('#footerContact').insertAdjacentHTML('beforeend', rows.join(''));
 }
-document.addEventListener('cart:change', () => { if (route.name === 'checkout' && !state.cart.length && !location.hash.includes('order')) renderRoute(); });
+document.addEventListener('cart:change', () => { if (route.name === 'checkout' && !state.cart.length && !location.pathname.startsWith('/order')) renderRoute(); });
 $('#year').textContent = new Date().getFullYear();
 $$('[data-social]').forEach((a) => { const u = SOCIAL[a.dataset.social]; if (u && u !== '#') { a.href = u; a.target = '_blank'; a.rel = 'noopener'; } });
 
@@ -1803,3 +1815,14 @@ async function boot() {
   setTimeout(renderShotsDeferred, 900);
 }
 boot();
+
+/* page links: change page in place; new-tab clicks, downloads and outside links work as usual */
+document.addEventListener('click', (e) => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]');
+  if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
+  const href = a.getAttribute('href');
+  if (href === '#main') { e.preventDefault(); $('#main').focus(); return; }
+  if (!href.startsWith('/') || href.startsWith('//')) return;
+  e.preventDefault(); go(href);
+});

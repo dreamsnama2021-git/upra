@@ -34,4 +34,4 @@ Then open http://localhost:5173.
 
 - **Checkout is a demo.** It validates the form and shows a confirmation, but it takes no payment. Connect a payment provider in `mountCheckout` (in `js/app.js`).
 - **Newsletter and contact forms** need an email or CRM service.
-- **SEO:** pages use hash routes (`#/shop`). For full search indexing, move to server-rendered or pre-rendered routes, for example by porting to Next.js or Astro.
+- **SEO:** every page has its own address (`/shop`, `/product/de-tan`), served by the single-page setting in `wrangler.jsonc`. For full search indexing, move to server-rendered or pre-rendered routes, for example by porting to Next.js or Astro.
