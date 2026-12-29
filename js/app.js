@@ -408,7 +408,7 @@ function mountMotion(root) {
   });
 }
 
-/* ---------- Option 2 motion: staggered scroll reveals + layered parallax ---------- */
+/* ---------- v2 layout motion: staggered scroll reveals + layered parallax ---------- */
 function mountMotion2(root) {
   // reveal each item of a group with a stagger counted inside its own group
   const group = (sel, kind = '', step = 0.08) => $$(sel, root).forEach((el) => {
@@ -1042,7 +1042,7 @@ function mountContact(root) {
    ========================================================================== */
 
 /* ==========================================================================
-   HOMEPAGE — OPTION 2 (#/home-2): green & cream layout from the brand mock-up
+   Shared v2 sections: carousel, nature row, story, reviews, newsletter
    ========================================================================== */
 const V2 = {
   feats: [
@@ -1073,14 +1073,7 @@ const V2_LEAVES = `<svg class="v2-loop__leaves" viewBox="0 0 170 130" aria-hidde
 </svg>`;
 const v2svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const v2Title = (t, id) => `<div class="v2-title" data-reveal><span></span><h2 id="${id}">${t}</h2><span></span></div>`;
-function v2Slide(p) {
-  return `<span class="v2-hero__eyebrow">Two Layers Bathing Bars</span>
-    <h1 class="v2-hero__title">Pure Care,<br/>Naturally Luxurious.</h1>
-    <p class="v2-hero__lead">Experience the art of cleansing with UPRA. Every 125 g bar has two layers, with Kojic Acid and Niacinamide.</p>
-    <p class="v2-hero__bar"><b style="--c:${p.color}"></b><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
-    <div class="v2-hero__ctas"><a href="#/product/${p.id}" class="v2-btn">Shop Now ${I.arrow}</a><button class="v2-btn v2-btn--ghost" data-add="${p.id}">${I.bag} Add to Cart</button></div>`;
-}
-// Review card, "Stay in the Loop" and service strip, shared by both homepages (cls adds the Option 1 colours)
+// Review card, "Stay in the Loop" and service strip
 const closingSections = (cls = '') => `<section class="v2-sec v2-review ${cls}" aria-label="Reviews">
     <div class="container">
       <div class="v2-review__card" data-reveal>
@@ -1115,7 +1108,7 @@ function mountLoop(root) {
     if (ok) inp.value = '';
   });
 }
-// "Our Story" with two photos, shared by both homepages (cls adds the Option 1 colours)
+// "Our Story" with two photos
 const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labelledby="v2-story">
     <div class="container v2-story__grid">
       <div class="v2-story__img" data-reveal="left">
@@ -1135,10 +1128,10 @@ const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labell
       </div>
     </div>
   </section>`;
-// "Powered by Nature": title and five ingredient circles, shared by both homepages
+// "Powered by Nature": title and five ingredient circles
 const natureRow = () => `${v2Title('Powered by Nature', 'v2-nature')}
       <div class="v2-nature__row">${V2.nature.map((n, i) => `<div class="v2-ing" data-reveal style="--d:${i * 0.07}s"><span class="v2-ing__ic v2-ing__ic--img" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="${n.n}" loading="lazy" width="200" height="200" /></span><strong>${n.n}</strong><small>${n.s}</small></div>`).join('')}</div>`;
-// product cards in a side-scrolling row, shared by both homepages
+// product cards in a side-scrolling row
 function barCarousel() {
   return `<div class="v2-carousel">
         <button class="v2-arrow v2-arrow--l" data-v2scroll="-1" aria-label="Scroll back">${I.arrow}</button>
@@ -1157,78 +1150,9 @@ function scrollBars(el, root) {
   const t = $('#v2Track', root);
   t.scrollBy({ left: +el.dataset.v2scroll * (t.firstElementChild.offsetWidth + 20), behavior: 'smooth' });
 }
-function homePage2() {
-  return `
-  <section class="v2-hero v2-hero--photo" aria-labelledby="v2-hero-title">
-    <div class="v2-hero__frame">
-      <img class="v2-hero__bg" src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />
-      <div class="container v2-hero__inner">
-        <div class="v2-hero__copy" data-reveal="left">
-          <span class="v2-hero__eyebrow">Two Layers Bathing Bars</span>
-          <h1 class="v2-hero__title" id="v2-hero-title">Pure Care,<br/>Naturally Luxurious.</h1>
-          <p class="v2-hero__lead">Five 125 g bars, each with two layers, Kojic Acid, Niacinamide and Alpha Arbutin, and its own botanical signature.</p>
-          <div class="v2-hero__ctas"><a href="#/shop" class="v2-btn">Shop Now ${I.arrow}</a><a href="#/about" class="v2-btn v2-btn--ghost">Our Story ${I.arrow}</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="v2-feats" aria-label="What’s in every bar">
-    <div class="container v2-feats__row">${V2.feats.map((f, i) => `<div class="v2-feat" data-reveal style="--d:${i * 0.06}s">${v2svg(f.ic)}<span>${f.t}<br/>${f.s}</span></div>`).join('')}</div>
-  </section>
-
-  <section class="v2-sec v2-range" aria-labelledby="v2-range">
-    <div class="container">
-      ${v2Title('Shop by Range', 'v2-range')}
-      <div class="v2-range__row">${['Aromatic', 'Botanical', 'Fresh'].filter((c) => CATEGORIES.includes(c)).map((c, i) => { const items = PRODUCTS.filter((x) => x.category === c); return `<a class="v2-tile" href="#/shop?cat=${encodeURIComponent(c)}" data-reveal style="--d:${i * 0.08}s" aria-label="Shop ${esc(c)} bars">
-        <span class="v2-tile__img" style="--n:${items.length}">${items.map((x) => `<img data-photo="${x.id}:card" src="${photoSrc(x, 'card')}" alt="" loading="lazy" />`).join('')}</span>
-        <span class="v2-tile__body"><span><strong>${esc(c)}</strong><small>${items.map((x) => esc(x.name)).join(' · ')}</small></span><em>${items.length} ${items.length === 1 ? 'bar' : 'bars'} ${I.arrow}</em></span></a>`; }).join('')}</div>
-    </div>
-  </section>
-
-  <section class="v2-sec v2-best" aria-labelledby="v2-best">
-    <div class="container">
-      ${v2Title('Our Collection', 'v2-best')}
-      ${barCarousel()}
-    </div>
-  </section>
-
-  ${storySection()}
-
-  <section class="v2-sec v2-nature" aria-labelledby="v2-nature">
-    <div class="container">
-      ${natureRow()}
-    </div>
-  </section>
-
-  ${closingSections()}`;
-}
-function mountHome2(root) {
-  homeState.v2 = homeState.v2 || 0;
-
-  const go = (i) => {
-    homeState.v2 = (i + PRODUCTS.length) % PRODUCTS.length;
-    const p = PRODUCTS[homeState.v2];
-    const im = $('#v2Img', root);
-    if (im) im.classList.add('out');
-    if (im) setTimeout(() => { im.dataset.photo = `${p.id}:pack`; im.src = photoSrc(p, 'pack'); im.alt = p.fullName; im.classList.remove('out'); ensurePhoto(p, 'pack'); }, 300);
-    swap($('#v2Copy', root), v2Slide(p));
-    $$('[data-v2go]', root).forEach((d, k) => d.classList.toggle('on', k === homeState.v2));
-  };
-  const swap = (el, html) => { el.classList.add('out'); setTimeout(() => { el.innerHTML = html; el.classList.remove('out'); }, 300); };
-  listen(root, 'click', (e) => {
-    let el;
-    if ((el = e.target.closest('[data-v2]'))) go(homeState.v2 + +el.dataset.v2);
-    else if ((el = e.target.closest('[data-v2go]'))) go(+el.dataset.v2go);
-    else if ((el = e.target.closest('[data-v2scroll]'))) scrollBars(el, root);
-  });
-  mountLoop(root);
-  // render every pack photo for the slider in the background
-  (async () => { for (const p of PRODUCTS) await ensurePhoto(p, 'pack'); })();
-}
 
 /* ==========================================================================
-   OPTION 2 — Products, About and Contact pages (green & cream design)
+   Products, About and Contact pages
    ========================================================================== */
 const v2Ico = {
   home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
@@ -1259,22 +1183,7 @@ const v2i = (k) => v2svg(v2Ico[k]);
 const v2Sig = (p) => (BOTANICALS.find((b) => b.product === p.id) || {}).name || p.tagline;
 const v2Placeholder = (t) => `<em class="v2-tbd">${t}</em>`;
 
-/* page banner: copy on the left, product photo fading in from the right */
-function v2PageHero({ eyebrow, crumb, title, text, cta = '', imgs }) {
-  return `<section class="v2-phero">
-    <div class="v2-hero__leaves" aria-hidden="true"></div>
-    <div class="container v2-phero__grid">
-      <div class="v2-phero__copy" data-reveal>
-        ${crumb ? `<nav class="v2-crumbs" aria-label="Breadcrumb"><a href="#/">${v2i('home')} Home</a><span aria-hidden="true">›</span><span aria-current="page">${crumb}</span></nav>` : `<span class="v2-eyebrow">${eyebrow}</span>`}
-        <h1>${title}</h1>
-        <p>${text}</p>
-        ${cta}
-      </div>
-    </div>
-    <div class="v2-phero__media" style="--n:${imgs.length}" aria-hidden="true">${imgs.map((x) => (typeof x === 'string' ? `<img src="${x}" alt="" />` : `<img data-photo="${x[0].id}:${x[1]}" src="${photoSrc(x[0], x[1])}" alt="" />`)).join('')}</div>
-  </section>`;
-}
-/* Option 1 page banner: photo, light black shade, centred breadcrumb and heading (Products, About, Contact) */
+/* Page banner: photo, light black shade, centred breadcrumb and heading (Products, About, Contact) */
 const s1Wide = '<picture><source media="(min-width: 768px)" srcset="assets/banner-products-wide.webp" width="2000" height="654" /><img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" /></picture>';
 const s1Banner = (crumb, title, media = s1Wide, cls = '') => `<section class="s1-banner${cls}">
     ${media}
@@ -1286,9 +1195,6 @@ const s1Banner = (crumb, title, media = s1Wide, cls = '') => `<section class="s1
 const v2Strip = (items, label) => `<section class="v2-strip" aria-label="${label}"><div class="container"><div class="v2-services__row">${items.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div></div></section>`;
 
 /* ---------- PRODUCTS (shop) ---------- */
-const shop2 = { cats: [], sigs: [], lo: 0, hi: 0, sort: 'featured', q: '' };
-const v2PriceMin = () => Math.min(...PRODUCTS.map((p) => p.price));
-const v2PriceMax = () => Math.max(...PRODUCTS.map((p) => p.price));
 function v2Card(p) {
   return `<article class="v2-card v2-pop">
     <a class="v2-card__img v2-card__img--photo" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
@@ -1299,96 +1205,7 @@ function v2Card(p) {
       <button class="v2-btn v2-btn--sm" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">${v2svg('<path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/>')} Add to Cart</button></div>
   </article>`;
 }
-function shopPage2() {
-  const cats = ['Aromatic', 'Botanical', 'Fresh'].filter((c) => CATEGORIES.includes(c));
-  const lo = v2PriceMin(), hi = v2PriceMax();
-  const p = route.params;
-  Object.assign(shop2, { cats: p.cat && cats.includes(p.cat) ? [p.cat] : [], sigs: [], lo, hi, sort: 'featured', q: p.q || '' });
-  const check = (attr, val, label, n, on) => `<label class="v2-check"><input type="checkbox" ${attr}="${esc(val)}" ${on ? 'checked' : ''} /><span>${esc(label)} <small>(${n})</small></span></label>`;
-  return `${v2PageHero({ crumb: 'Shop', title: 'Our Soap Collection', text: 'Five Two Layers bathing bars, each with Kojic Acid, Niacinamide and its own botanical signature.', imgs: [[PRODUCTS[2], 'card'], [PRODUCTS[0], 'card']] })}
-  <section class="v2-sec v2-sec--end"><div class="container v2-shop">
-    <aside class="v2-filter" aria-label="Filters">
-      <h2>Filter By</h2>
-      <details class="v2-fgroup" open><summary>Category</summary>
-        ${check('data-fall', 'all', 'All Soaps', PRODUCTS.length, !shop2.cats.length)}
-        ${cats.map((c) => check('data-fcat', c, `${c} Soaps`, PRODUCTS.filter((x) => x.category === c).length, shop2.cats.includes(c))).join('')}
-      </details>
-      <details class="v2-fgroup" open><summary>Botanical Signature</summary>
-        ${PRODUCTS.map((x) => check('data-fsig', v2Sig(x), v2Sig(x), 1, false)).join('')}
-      </details>
-      <details class="v2-fgroup" open><summary>Price Range</summary>
-        <div class="v2-range2" ${lo === hi ? 'data-flat' : ''}><span class="v2-range2__fill" id="v2Fill"></span>
-          <input type="range" id="v2Lo" min="${lo}" max="${hi}" value="${lo}" step="1" aria-label="Minimum price" />
-          <input type="range" id="v2Hi" min="${lo}" max="${hi}" value="${hi}" step="1" aria-label="Maximum price" /></div>
-        <p class="v2-range2__val" id="v2PriceVal">${money(lo)} – ${money(hi)}</p>
-      </details>
-      <button type="button" class="v2-btn v2-btn--block" id="v2Clear">${v2i('reset')} Clear Filters</button>
-    </aside>
-    <div class="v2-results">
-      <div class="v2-results__bar">
-        <h2 id="v2ResTitle">All Soaps <small>(${PRODUCTS.length} Products)</small></h2>
-        <label class="v2-sort">Sort By: <select id="v2Sort"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="name">Name: A to Z</option></select></label>
-      </div>
-      <p class="v2-q" id="v2Q" hidden></p>
-      <div class="v2-grid" id="v2Grid"></div>
-    </div>
-  </div></section>`;
-}
-function mountShop2(root) {
-  const grid = $('#v2Grid', root), lo = $('#v2Lo', root), hi = $('#v2Hi', root);
-  const allBox = $('[data-fall]', root);
-  if (innerWidth < 768) $$('.v2-fgroup', root).forEach((d, i) => { if (i) d.open = false; });
-  const paintRange = () => {
-    const min = +lo.min, span = (+lo.max - min) || 1;
-    $('#v2Fill', root).style.cssText = `left:${((shop2.lo - min) / span) * 100}%;right:${100 - ((shop2.hi - min) / span) * 100}%`;
-    $('#v2PriceVal', root).textContent = `${money(shop2.lo)} – ${money(shop2.hi)}`;
-  };
-  const draw = () => {
-    const q = shop2.q.toLowerCase();
-    let list = PRODUCTS.filter((p) => (!shop2.cats.length || shop2.cats.includes(p.category))
-      && (!shop2.sigs.length || shop2.sigs.includes(v2Sig(p)))
-      && p.price >= shop2.lo && p.price <= shop2.hi
-      && (!q || `${p.name} ${p.tagline} ${p.category} ${p.infused.join(' ')}`.toLowerCase().includes(q)));
-    if (shop2.sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
-    if (shop2.sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
-    if (shop2.sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
-    const title = shop2.cats.length === 1 ? `${shop2.cats[0]} Soaps` : 'All Soaps';
-    $('#v2ResTitle', root).innerHTML = `${title} <small>(${list.length} Product${list.length === 1 ? '' : 's'})</small>`;
-    const qEl = $('#v2Q', root);
-    qEl.hidden = !shop2.q;
-    if (shop2.q) qEl.innerHTML = `Results for “${esc(shop2.q)}” <button type="button" id="v2QClear">Clear search ${I.close}</button>`;
-    grid.innerHTML = list.length ? list.map(v2Card).join('') : `<div class="v2-empty">${v2i('search')}<h3>No bars match these filters</h3><p>Try another category or signature.</p><button type="button" class="v2-btn" data-v2clear>Clear Filters</button></div>`;
-    applyPhotos();
-  };
-  const clearAll = () => {
-    Object.assign(shop2, { cats: [], sigs: [], lo: +lo.min, hi: +hi.max, q: '' });
-    $$('[data-fcat], [data-fsig]', root).forEach((b) => { b.checked = false; });
-    allBox.checked = true; lo.value = lo.min; hi.value = hi.max;
-    paintRange(); draw();
-  };
-  listen(root, 'change', (e) => {
-    const t = e.target;
-    if (t.matches('[data-fall]')) { if (t.checked) { shop2.cats = []; $$('[data-fcat]', root).forEach((b) => { b.checked = false; }); } else t.checked = !shop2.cats.length; }
-    else if (t.matches('[data-fcat]')) { shop2.cats = $$('[data-fcat]', root).filter((b) => b.checked).map((b) => b.dataset.fcat); allBox.checked = !shop2.cats.length; }
-    else if (t.matches('[data-fsig]')) shop2.sigs = $$('[data-fsig]', root).filter((b) => b.checked).map((b) => b.dataset.fsig);
-    else if (t.id === 'v2Sort') shop2.sort = t.value;
-    else return;
-    draw();
-  });
-  listen(root, 'input', (e) => {
-    if (e.target !== lo && e.target !== hi) return;
-    if (+lo.value > +hi.value) { if (e.target === lo) lo.value = hi.value; else hi.value = lo.value; }
-    shop2.lo = +lo.value; shop2.hi = +hi.value; paintRange(); draw();
-  });
-  listen(root, 'click', (e) => {
-    if (e.target.closest('#v2Clear, [data-v2clear]')) clearAll();
-    else if (e.target.closest('#v2QClear')) { shop2.q = ''; history.replaceState(null, '', '#/shop'); draw(); }
-  });
-  paintRange(); draw();
-  (async () => { for (const p of PRODUCTS) await ensurePhoto(p, 'card'); })();
-}
 
-/* ---------- PRODUCTS, Option 1: the Option 2 layout without filters or sorting (only five bars) ---------- */
 function shopPage1() {
   const q = (route.params.q || '').trim(), cat = CATEGORIES.includes(route.params.cat) ? route.params.cat : '';
   // links from the search box or a category still narrow the list; "Show all" brings back the five
@@ -1407,63 +1224,8 @@ function shopPage1() {
 }
 
 /* ---------- ABOUT ---------- */
-function aboutPage2() {
-  const values = [
-    { ic: 'leaf', t: 'Everyday Care', s: 'Bars made for your daily bathing ritual' },
-    { ic: 'layers', t: 'Two Layers', s: 'Every bar is made in two layers' },
-    { ic: 'flask', t: 'Thoughtful Actives', s: 'Kojic Acid, Niacinamide and Alpha Arbutin' },
-    { ic: 'heart', t: 'Customer Trust', s: 'Clear, honest product information' },
-  ];
-  const steps = [
-    { ic: 'search', t: 'Choose', s: 'Pick a bar by range or botanical signature' },
-    { ic: 'bag', t: 'Add to Bag', s: 'One tap from any product card' },
-    { ic: 'card', t: 'Checkout', s: '100% safe & secure payments' },
-    { ic: 'truck', t: 'Delivery', s: 'Free shipping on orders above ₹499' },
-    { ic: 'smile', t: 'Enjoy', s: 'Your everyday bathing ritual' },
-  ];
-  return `${v2PageHero({ eyebrow: 'About UPRA', title: 'A Soap Brand<br/>That Cares', text: 'Two Layers bathing bars made for your everyday ritual, each with its own botanical signature.', cta: `<a href="#/shop" class="v2-btn">Shop Our Soaps ${I.arrow}</a>`, imgs: [[PRODUCTS[0], 'pack']] })}
 
-  <section class="v2-sec"><div class="container v2-astory">
-    <div class="v2-astory__img" data-reveal="left"><img data-photo="neem-tulsi:card" src="${photoSrc(PRODUCTS[2], 'card')}" alt="Neem-Tulsi bathing bar" loading="lazy" /><img data-photo="rice-potato:card" src="${photoSrc(PRODUCTS[3], 'card')}" alt="Rice Potato bathing bar" loading="lazy" /></div>
-    <div class="v2-astory__text" data-reveal>
-      <span class="v2-eyebrow">Our Story</span>
-      <h2>The UPRA Story</h2>
-      <p>UPRA began with a simple belief: everyday cleansing should feel like care. We make Two Layers bathing bars, each infused with Kojic Acid, Niacinamide and Alpha Arbutin and finished with its own botanical signature, from saffron and sandalwood to menthol and mint.</p>
-      <p>Five bars, 125 g each, every one labelled suitable for all skin types. One everyday ritual.</p>
-    </div>
-  </div></section>
-
-  <section class="v2-sec"><div class="container"><div class="v2-mv" data-reveal>
-    <div>${v2i('target')}<span><h3>Our Mission</h3><p>To make everyday cleansing gentle, simple and a little special.</p></span></div>
-    <div>${v2i('eye')}<span><h3>Our Vision</h3><p>To be a bathing-bar brand people trust and enjoy, every single day.</p></span></div>
-  </div></div></section>
-
-  <section class="v2-sec"><div class="container">
-    ${v2Title('Our Values', 'v2-values')}
-    <div class="v2-values">${values.map((v, i) => `<div class="v2-value" data-reveal style="--d:${i * 0.07}s"><span class="v2-roundic">${v2i(v.ic)}</span><h3>${v.t}</h3><p>${v.s}</p></div>`).join('')}</div>
-  </div></section>
-
-  <section class="v2-nbanner" aria-labelledby="v2-nb">
-    <div class="container v2-nbanner__grid">
-      <div data-reveal><span class="v2-eyebrow">Powered by Nature</span><h2 id="v2-nb">Nature’s Goodness<br/>in Every Bar</h2><p>Every UPRA bar pairs Kojic Acid, Niacinamide and Alpha Arbutin with the botanicals printed on its pack: saffron, sandalwood, oud, neem, tulsi, rice, potato, menthol and mint.</p></div>
-      <div class="v2-collage" data-reveal="right">${V2.nature.map((n) => `<figure><img src="assets/ingredients/${n.img}.svg" alt="" loading="lazy" /><figcaption>${n.n}</figcaption></figure>`).join('')}</div>
-    </div>
-  </section>
-
-  <section class="v2-sec"><div class="container">
-    ${v2Title('From Our Shelf to Your Bath', 'v2-proc')}
-    <div class="v2-proc">${steps.map((s, i) => `<div class="v2-step" data-reveal style="--d:${i * 0.07}s"><span class="v2-roundic">${v2i(s.ic)}</span><h3>${s.t}</h3><p>${s.s}</p></div>`).join(`<span class="v2-proc__arrow" aria-hidden="true">${v2i('arrowR')}</span>`)}</div>
-  </div></section>
-
-  <section class="v2-sec v2-sec--end"><div class="container"><div class="v2-cta" data-reveal>
-    ${V2_LEAVES.replace('class="v2-loop__leaves"', 'class="v2-cta__leaves"').replace(/v2lf/g, 'v2cf')}
-    <h2>Experience<br/>the UPRA Difference</h2>
-    <p>Two layers, one everyday ritual,<br/>in every bar.</p>
-    <a href="#/shop" class="v2-btn">Explore Our Soaps ${I.arrow}</a>
-  </div></div></section>`;
-}
-
-/* Option 1 About: photo banner with the breadcrumb only, Brief with Vision & Mission, Our Story, Why Choose Us, Our Values, Shelf to Bath */
+/* About: photo banner with the breadcrumb only, Brief with Vision & Mission, Our Story, Why Choose Us, Our Values, Shelf to Bath */
 function aboutPage1() {
   const photo = (id, alt) => `<img src="assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
   const values = [
@@ -1560,7 +1322,7 @@ function contactPage2() {
     { ic: 'chat', t: 'WhatsApp', v: wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">+${esc(wa)}</a>` : v2Placeholder('WhatsApp number to be added'), s: 'Send us your queries' },
   ];
   const req = '<b aria-hidden="true">*</b>';
-  return `${homeVariant === '1' ? s1Banner('Contact', 'Contact Us', '<picture><img src="assets/banner-contact.webp" alt="Coolaqua and Neem-Tulsi bathing bars with mint, ice and aloe" width="2000" height="689" fetchpriority="high" /></picture>', ' s1-banner--contact') : v2PageHero({ eyebrow: 'Get in Touch', title: 'Contact Us', text: 'Have a question, feedback or need assistance?<br/>We’d love to hear from you.', imgs: [[PRODUCTS[4], 'pack']] })}
+  return `${s1Banner('Contact', 'Contact Us', '<picture><img src="assets/banner-contact.webp" alt="Coolaqua and Neem-Tulsi bathing bars with mint, ice and aloe" width="2000" height="689" fetchpriority="high" /></picture>', ' s1-banner--contact')}
 
   <section class="v2-sec"><div class="container v2-contact">
     <div class="v2-contact__side">
@@ -1610,11 +1372,9 @@ function mountContact2(root) {
     if (!ok) { out.textContent = ''; els.find((el) => el.closest('.invalid'))?.focus(); return; }
     f.reset(); out.textContent = 'Thank you. Your message is ready to send once a contact service is connected (demo).';
   });
-  (async () => { await ensurePhoto(PRODUCTS[4], 'pack'); })();
 }
-function mountAbout2() { (async () => { await ensurePhoto(PRODUCTS[0], 'pack'); })(); }
 
-/* ---------- PRODUCT DETAIL (Option 2) ---------- */
+/* ---------- PRODUCT DETAIL ---------- */
 const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['hero', 'Angled view'], ['top', 'Top view'], ['stack', 'Stacked bars']];
 const pdp2Src = (p, v) => (v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
 const pdp2Cart = v2svg('<path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/>');
@@ -1804,15 +1564,6 @@ function mountProduct2(root) {
   (async () => { await ensurePhoto(p, 'card'); await ensurePhoto(p, 'pack'); for (const x of PRODUCTS) await ensurePhoto(x, 'card'); })();
 }
 
-/* homepage design switch: both options live on the same page (#/) */
-let homeVariant = localStorage.getItem('upra.homeV') === '2' ? '2' : '1';
-const homeView = () => (homeVariant === '2' ? homePage2() : homePage());
-const homeMount = (root) => (homeVariant === '2' ? mountHome2(root) : mountHome(root));
-function setHomeVariant(v) {
-  if (v === homeVariant) return;
-  homeVariant = v; localStorage.setItem('upra.homeV', v);
-  renderRoute();
-}
 function accountPage() {
   return `<section class="page-head"><div class="container"><span class="eyebrow">Account</span><h1>Your <em>account</em></h1><p class="muted">Customer sign-in is not set up yet. Meanwhile, everything you save stays on this device.</p></div></section>
   <section class="section"><div class="container acct-links">
@@ -1821,18 +1572,18 @@ function accountPage() {
     <a href="#/contact" class="acct-link">${I.arrow}<span><strong>Help &amp; contact</strong><small>Questions about an order</small></span></a>
   </div></section>`;
 }
-const V2_ONLY = ['shop', 'product', 'about', 'contact'];   // these pages exist only in the Option 2 design
+const V2_PAGES = ['shop', 'product', 'about', 'contact'];   // pages that use the v2 layout classes, in the site colours (v2-c1)
 const ROUTES = {
-  '': [homeView, homeMount, 'UPRA — Pure Care. Naturally Luxurious.'],
+  '': [homePage, mountHome, 'UPRA — Pure Care. Naturally Luxurious.'],
   collection: [homePage, mountHome, 'The Collection — UPRA'],
-  shop: [() => (homeVariant === '2' ? shopPage2() : shopPage1()), (root) => { if (homeVariant === '2') mountShop2(root); }, 'Shop — UPRA'],
+  shop: [shopPage1, null, 'Shop — UPRA'],
   product: [productPage2, mountProduct2, 'UPRA'],
   cart: [cartPage, null, 'Your Bag — UPRA'],
   checkout: [checkoutPage, mountCheckout, 'Checkout — UPRA'],
   order: [orderPage, null, 'Thank You — UPRA'],
   wishlist: [wishlistPage, null, 'Wishlist — UPRA'],
   account: [accountPage, null, 'Account — UPRA'],
-  about: [() => (homeVariant === '2' ? aboutPage2() : aboutPage1()), (root) => (homeVariant === '2' ? mountAbout2() : mountAbout1(root)), 'Our Story — UPRA'],
+  about: [aboutPage1, mountAbout1, 'Our Story — UPRA'],
   contact: [contactPage2, mountContact2, 'Contact — UPRA'],
   faq: [faqPage, null, 'FAQs — UPRA'],
   shipping: [shippingPage, null, 'Shipping & Returns — UPRA'],
@@ -1840,7 +1591,7 @@ const ROUTES = {
 };
 let route = { name: '', params: {} };
 function parseHash() {
-  if (/^#\/?home-2\b/.test(location.hash)) { homeVariant = '2'; localStorage.setItem('upra.homeV', '2'); history.replaceState(null, '', '#/'); }
+  if (/^#\/?home-2\b/.test(location.hash)) history.replaceState(null, '', '#/');   // old design link
   const h = location.hash.replace(/^#\/?/, '');
   const [path, query] = h.split('?');
   const [name, id] = path.split('/');
@@ -1860,26 +1611,15 @@ function renderRoute(keepScroll = false) {
   const y = scrollY;
   main.innerHTML = view();
   const isHome = route.name === '';
-  document.body.classList.toggle('is-home', isHome && homeVariant === '1');
-  document.body.classList.toggle('is-v2', homeVariant === '2' || V2_ONLY.includes(route.name));
-  // with the homepage on Option 1, the Option 2 pages take the Option 1 colours
-  document.body.classList.toggle('v2-c1', homeVariant === '1' && V2_ONLY.includes(route.name));
+  document.body.classList.toggle('is-home', isHome);
+  document.body.classList.toggle('is-v2', V2_PAGES.includes(route.name));
+  document.body.classList.toggle('v2-c1', V2_PAGES.includes(route.name));
   if (!$('#header > .v2-announce')) {
     const strip = document.createElement('div');
     strip.className = 'v2-announce';
     strip.innerHTML = '<p>' + v2svg(v2Ico.leaf) + '<span>Two Layers Bars</span><i>|</i><span>Kojic Acid &amp; Niacinamide</span><i>|</i><span>Suitable for All Skin Types</span></p><p class="v2-announce__r">' + v2svg(v2Ico.truck) + 'Free Shipping on Orders Above ₹499</p>';
     $('#header').prepend(strip);
   }
-  let sw = $('#homeSwitch');
-  if (!sw) {
-    sw = document.createElement('div');
-    sw.id = 'homeSwitch'; sw.className = 'home-switch'; sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Site design');
-    sw.innerHTML = '<span>Design</span><button type="button" data-hv="1">Option 1</button><button type="button" data-hv="2">Option 2</button>';
-    sw.addEventListener('click', (e) => { const b = e.target.closest('[data-hv]'); if (b) setHomeVariant(b.dataset.hv); });
-    document.body.append(sw);
-  }
-  sw.hidden = false;   // design switch shows on every page
-  sw.querySelectorAll('[data-hv]').forEach((b) => { const on = b.dataset.hv === homeVariant; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   setMeta(title);
   // product pages count as Products
   const navKey = ['product', 'collection'].includes(route.name) ? 'shop' : route.name;
