@@ -1743,7 +1743,7 @@ function productPage2() {
     </div>
   </section>
 
-  <section class="v2-sec" aria-labelledby="v2-good">
+  <section class="v2-sec v2-sec--end" aria-labelledby="v2-good">
     <div class="container">
       <div class="v2-good" data-reveal>
         <span class="v2-good__leaf v2-good__leaf--l" aria-hidden="true">${V2_LEAVES}</span>
@@ -1752,10 +1752,6 @@ function productPage2() {
         <ul class="v2-good__row">${goodness.map(({ n, p: q }) => `<li><a href="#/product/${q.id}"><span class="v2-good__ic" style="--c:${n.c}"><img src="assets/ingredients/${n.img}.svg" alt="" loading="lazy" /></span><strong>${n.n}</strong><small>${n.s}</small></a></li>`).join('')}</ul>
       </div>
     </div>
-  </section>
-
-  <section class="v2-services v2-pdp__services" aria-label="Shopping with UPRA">
-    <div class="container v2-services__row">${V2.services.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div>
   </section>`;
 }
 function mountProduct2(root) {
