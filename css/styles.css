@@ -2507,3 +2507,59 @@ body.v2-c1 .s1-all:hover { background: #111; }
 .h-close .v2-review__card .btn { white-space: nowrap; padding: 0 24px; letter-spacing: .14em; }
 @media (min-width: 1000px) { .h-close .v2-review__card { max-width: 960px; } }
 body.is-home .h-close + .h-contact { padding-top: 0; }
+
+/* ==========================================================================
+   MOTION: scroll reveals play in full, then hover effects respond at once
+   ========================================================================== */
+[data-reveal]:not(.shown) { transition: opacity .9s var(--ease), transform 1s var(--ease), filter .9s var(--ease); transition-delay: var(--d, 0s); }
+[data-reveal="pop"]:not(.shown) { transition: opacity .8s var(--ease), transform 1s cubic-bezier(.34, 1.56, .64, 1); transition-delay: var(--d, 0s); }
+[data-reveal].shown { transition-delay: 0s; }
+
+/* scroll: details inside each block follow the block in */
+@keyframes m-pop { from { scale: .3; opacity: 0; } 60% { scale: 1.12; opacity: 1; } to { scale: 1; } }
+@keyframes m-zoom { from { scale: 1.22; } to { scale: 1; } }
+@keyframes m-rise { from { translate: 0 22px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes m-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: 5deg; } }
+@keyframes m-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -10deg; } 60% { rotate: 7deg; } }
+.in:not(.shown) :is(.usp__icon, .order__icon, .v2-ing__ic, .v2-review__mark, .v2-loop__ic, .join__icon),
+.in:not(.shown):is(.v2-feat, .v2-service, .v2-story__facts li) svg { animation: m-pop .8s var(--ease) calc(var(--d, 0s) + .2s) both; }
+.in:not(.shown) :is(.v2-card__img, .v2-ing__ic) img { animation: m-zoom 1.2s var(--ease) calc(var(--d, 0s) + .1s) both; }
+.v2-story__img.in:not(.shown) img:last-child { animation: m-pop .9s var(--ease) .45s both; }
+.v2-story__text.in:not(.shown) > :is(h2, p, .btn, .v2-btn) { animation: m-rise .8s var(--ease) both; }
+.v2-story__text.in:not(.shown) > h2 { animation-delay: .1s; }
+.v2-story__text.in:not(.shown) > p { animation-delay: .22s; }
+.v2-story__text.in:not(.shown) > :is(.btn, .v2-btn) { animation-delay: .5s; }
+.v2-loop__band.in .v2-loop__leaves { animation: m-sway 7s ease-in-out infinite; }
+
+/* FAQ: the arrow turns back while an answer closes, and the answer fades in */
+.faq-list details.is-closing summary::after, .accordion details.is-closing summary::after { transform: none; }
+.v2-faq__item.is-closing summary::after { transform: rotate(45deg) translate(-2px, -2px); }
+:is(.faq-list, .v2-faq) details[open] > p, .accordion details[open] > .acc-body { animation: m-rise .45s var(--ease); }
+.faq-list details[open]:not(.is-closing) summary { color: var(--olive); }
+
+/* hover (mouse only, so nothing sticks after a tap) */
+.usp__item, .v2-service, .v2-feat { transition: background .4s; }
+.usp__item.shown, .v2-feat.shown { transition: background .4s; }
+.v2-ing strong, .v2-service strong, .order__steps strong { transition: color .3s; }
+.v2-review__card.shown { transition: translate .5s var(--ease), box-shadow .5s var(--ease); }
+.v2-review__mark { transition: transform .5s var(--ease); }
+.v2-story__img img { transition: transform .8s var(--ease), translate .2s linear; }
+.v2-arrow svg { transition: translate .3s var(--ease); }
+.order__steps li::after { content: ''; position: absolute; left: 24px; right: 24px; bottom: -1px; height: 2px; background: var(--olive); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
+@media (hover: hover) {
+  .usp__item:hover { background: rgba(90, 154, 42, .05); }
+  .usp__item:hover .usp__icon { background: var(--olive); color: #fff; }
+  .v2-ing:hover strong { color: var(--v2-g); }
+  .v2-story__img:hover img:first-child { transform: scale(1.02); }
+  .v2-story__img:hover img:last-child { transform: translateY(-8px) rotate(2deg); }
+  .order__steps li:hover::after { transform: scaleX(1); }
+  .order__steps li:hover strong { color: var(--olive); }
+  .v2-review__card:hover { translate: 0 -5px; box-shadow: 0 26px 44px -28px rgba(0, 0, 0, .5); }
+  .v2-review__card:hover .v2-review__mark { transform: scale(1.15) rotate(-8deg); }
+  .v2-loop__band:hover .v2-loop__ic svg { animation: m-wiggle .8s var(--ease); }
+  .v2-arrow--r:hover svg { translate: 3px 0; }
+  .v2-arrow--l:hover svg { translate: -3px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in *, details > * { animation: none !important; }
+}

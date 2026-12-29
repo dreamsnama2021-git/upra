@@ -96,12 +96,13 @@ async function ensurePhoto(p, v) {
   applyPhotos();
 }
 async function renderPhotosDeferred() {
-  await ensurePhoto(PRODUCTS[0], 'pack');
-  for (const p of PRODUCTS) await ensurePhoto(p, 'card');
+  // only what the current page shows: each render briefly blocks the page, which makes scrolling stutter
+  const keys = new Set($$('img[data-photo]').filter((im) => !im.closest('[hidden]')).map((im) => im.dataset.photo));
+  for (const k of keys) { const [id, v] = k.split(':'); if (byId(id)) await ensurePhoto(byId(id), v); }
 }
 async function renderShotsDeferred() {
   await renderPhotosDeferred();
-  if (!three) return;
+  if (!three || !$('img[data-shot], .hotspots')) return;
   const idle = () => new Promise((res) => (window.requestIdleCallback ? requestIdleCallback(res, { timeout: 600 }) : setTimeout(res, 60)));
   try {
     const vw = Math.min(innerWidth, 1920), aspect = innerWidth / (innerHeight * (innerWidth > 900 ? 1.12 : 0.9) * 1.2);
@@ -329,9 +330,15 @@ function headerOnScroll() {
   lastY = y;
 }
 
+// once a reveal has played, "shown" hands the element back to its own quick hover transitions
+function settle(el) {
+  if (document.body.classList.contains('is-loading')) { setTimeout(() => settle(el), 300); return; }
+  const d = parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0;
+  setTimeout(() => el.classList.add('shown'), 1500 + d * 1000);
+}
 function mountReveals(root) {
-  const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  $$('[data-reveal], [data-split]', root).forEach((el) => (reduceMotion ? el.classList.add('in') : io.observe(el)));
+  const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); settle(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  $$('[data-reveal], [data-split]', root).forEach((el) => (reduceMotion ? el.classList.add('in', 'shown') : io.observe(el)));
   cleanups.push(() => io.disconnect());
 }
 function mountParallax(root) {
@@ -1136,7 +1143,7 @@ function barCarousel() {
   return `<div class="v2-carousel">
         <button class="v2-arrow v2-arrow--l" data-v2scroll="-1" aria-label="Scroll back">${I.arrow}</button>
         <div class="v2-best__track" id="v2Track">${PRODUCTS.map((x, i) => `<article class="v2-card" data-reveal style="--d:${i * 0.06}s">
-          <a class="v2-card__img v2-card__img--photo" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
+          <a class="v2-card__img v2-card__img--photo" href="#/product/${x.id}" aria-label="View ${esc(x.fullName)}"><img src="assets/collection/${x.id}.webp" alt="${esc(x.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
           <button class="v2-card__wish ${state.wish.includes(x.id) ? 'on' : ''}" data-wish="${x.id}" aria-pressed="${state.wish.includes(x.id)}" aria-label="Save ${esc(x.name)} to wishlist">${I.heart}</button>
           <h3><a href="#/product/${x.id}">${esc(x.name)} Bathing Bar</a></h3>
           <p>${esc(x.tagline)} · ${esc(x.weight)}</p>
@@ -1281,7 +1288,7 @@ const v2PriceMin = () => Math.min(...PRODUCTS.map((p) => p.price));
 const v2PriceMax = () => Math.max(...PRODUCTS.map((p) => p.price));
 function v2Card(p) {
   return `<article class="v2-card v2-pop">
-    <a class="v2-card__img v2-card__img--photo" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" width="1671" height="941" /></a>
+    <a class="v2-card__img v2-card__img--photo" href="#/product/${p.id}" aria-label="View ${esc(p.fullName)}"><img src="assets/collection/${p.id}.webp" alt="${esc(p.fullName)} with its ingredients" loading="lazy" decoding="async" width="1671" height="941" /></a>
     <button class="v2-card__wish ${state.wish.includes(p.id) ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${state.wish.includes(p.id)}" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
     <h3><a href="#/product/${p.id}">${esc(p.fullName)}</a></h3>
     <p>${esc(v2Sig(p))} · ${esc(p.weight)}</p>
@@ -1809,6 +1816,7 @@ function renderRoute(keepScroll = false) {
   $$('.nav a[data-link], .mobile-nav a[data-link]').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#/${navKey}`));
   mount?.(main);
   mountMotion(main); mountMotion2(main); mountReveals(main); mountParallax(main); mountMagnetic(main);
+  if (!document.body.classList.contains('is-loading')) renderPhotosDeferred();
   if (keepScroll) scrollTo(0, y); else scrollTo({ top: 0, behavior: 'instant' });
   headerOnScroll();
 }
@@ -1862,6 +1870,30 @@ document.addEventListener('keydown', (e) => {
     else closeMobileNav();
   }
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); openSearch(); }
+});
+
+/* FAQs: one answer open at a time, with a smooth open and close */
+const ACCORDIONS = '.faq-list, .v2-faq, .accordion';
+function slideDetails(d, open) {
+  const from = d.offsetHeight;
+  d._slide?.cancel();
+  d.open = false; const shut = d.offsetHeight;
+  d.open = true; const full = d.offsetHeight;
+  d.classList.toggle('is-closing', !open);
+  const done = () => { d.open = open; d.classList.remove('is-closing'); d.style.overflow = ''; d._slide = null; };
+  if (reduceMotion) { done(); return; }
+  d.style.overflow = 'hidden';
+  const a = d._slide = d.animate({ height: [from + 'px', (open ? full : shut) + 'px'] }, { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+  a.onfinish = done;
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('summary')?.parentElement, box = d?.closest(ACCORDIONS);
+  if (!box) return;
+  e.preventDefault();
+  const isOpen = (x) => x.open && !x.classList.contains('is-closing');
+  const open = !isOpen(d);
+  if (open) $$('details', box).forEach((x) => { if (x !== d && isOpen(x)) slideDetails(x, false); });
+  slideDetails(d, open);
 });
 
 document.addEventListener('click', (e) => {
