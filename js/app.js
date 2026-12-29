@@ -612,7 +612,9 @@ function homePage() {
     </div>
   </section>
 
-  <section class="section h-contact" aria-labelledby="contact-title">
+  ${closingSections('h-close')}
+
+  <section class="section h-contact" aria-labelledby="contact-title" hidden>
     <div class="container">
       <form class="join" id="joinForm" novalidate data-reveal>
         <span class="join__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span>
@@ -632,6 +634,7 @@ function homePage() {
 }
 
 function mountHome(root) {
+  mountLoop(root);
   let hero = null;
   const hc = $('.h-hero__canvas', root);
   if (three && hc) { hero = new three.ShowcaseStage(hc, PRODUCTS[homeState.i], { leaves: false }); cleanups.push(() => hero.dispose()); }
@@ -1070,6 +1073,41 @@ function v2Slide(p) {
     <p class="v2-hero__bar"><b style="--c:${p.color}"></b><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
     <div class="v2-hero__ctas"><a href="#/product/${p.id}" class="v2-btn">Shop Now ${I.arrow}</a><button class="v2-btn v2-btn--ghost" data-add="${p.id}">${I.bag} Add to Cart</button></div>`;
 }
+// Review card, "Stay in the Loop" and service strip, shared by both homepages (cls adds the Option 1 colours)
+const closingSections = (cls = '') => `<section class="v2-sec v2-review ${cls}" aria-label="Reviews">
+    <div class="container">
+      <div class="v2-review__card" data-reveal>
+        <span class="v2-review__mark" aria-hidden="true">“</span>
+        <div><h3>Tried an UPRA bar?</h3><p>We’d love to hear how it felt. Share your experience and it could be featured here.</p></div>
+        <a href="#/contact" class="${cls ? 'btn btn--ghost' : 'v2-btn v2-btn--ghost'}">Share Your Review ${I.arrow}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-loop ${cls}" aria-labelledby="v2-loop">
+    <div class="container">
+      <form class="v2-loop__band" id="v2Join" novalidate data-reveal>
+        ${V2_LEAVES}
+        <span class="v2-loop__ic">${v2svg('<rect x="2.6" y="5" width="18.8" height="14" rx="1.6"/><path d="M3.2 6.2l8.8 6.9 8.8-6.9"/>')}</span>
+        <div><h2 id="v2-loop">Stay in the Loop</h2><p>Get updates on new launches, special offers and more.</p></div>
+        <div class="v2-loop__field"><label class="sr-only" for="v2Email">Email address</label><input id="v2Email" type="email" placeholder="Enter your email address" autocomplete="email" required /><button type="submit">Subscribe ${I.arrow}</button></div>
+        <p class="v2-loop__msg" id="v2Msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="v2-services ${cls}" aria-label="Shopping with UPRA">
+    <div class="container v2-services__row">${V2.services.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div>
+  </section>`;
+function mountLoop(root) {
+  listen($('#v2Join', root), 'submit', (ev) => {
+    ev.preventDefault();
+    const inp = $('#v2Email', root), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+    $('#v2Msg', root).textContent = ok ? 'Thank you. You’re on the list (demo: connect your email provider).' : 'Please enter a valid email address.';
+    $('#v2Join', root).classList.toggle('is-error', !ok);
+    if (ok) inp.value = '';
+  });
+}
 // "Our Story" with two photos, shared by both homepages (cls adds the Option 1 colours)
 const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labelledby="v2-story">
     <div class="container v2-story__grid">
@@ -1156,31 +1194,7 @@ function homePage2() {
     </div>
   </section>
 
-  <section class="v2-sec v2-review" aria-label="Reviews">
-    <div class="container">
-      <div class="v2-review__card" data-reveal>
-        <span class="v2-review__mark" aria-hidden="true">“</span>
-        <div><h3>Tried an UPRA bar?</h3><p>We’d love to hear how it felt. Share your experience and it could be featured here.</p></div>
-        <a href="#/contact" class="v2-btn v2-btn--ghost">Share Your Review ${I.arrow}</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="v2-loop" aria-labelledby="v2-loop">
-    <div class="container">
-      <form class="v2-loop__band" id="v2Join" novalidate data-reveal>
-        ${V2_LEAVES}
-        <span class="v2-loop__ic">${v2svg('<rect x="2.6" y="5" width="18.8" height="14" rx="1.6"/><path d="M3.2 6.2l8.8 6.9 8.8-6.9"/>')}</span>
-        <div><h2 id="v2-loop">Stay in the Loop</h2><p>Get updates on new launches, special offers and more.</p></div>
-        <div class="v2-loop__field"><label class="sr-only" for="v2Email">Email address</label><input id="v2Email" type="email" placeholder="Enter your email address" autocomplete="email" required /><button type="submit">Subscribe ${I.arrow}</button></div>
-        <p class="v2-loop__msg" id="v2Msg" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <section class="v2-services" aria-label="Shopping with UPRA">
-    <div class="container v2-services__row">${V2.services.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div>
-  </section>`;
+  ${closingSections()}`;
 }
 function mountHome2(root) {
   homeState.v2 = homeState.v2 || 0;
@@ -1201,13 +1215,7 @@ function mountHome2(root) {
     else if ((el = e.target.closest('[data-v2go]'))) go(+el.dataset.v2go);
     else if ((el = e.target.closest('[data-v2scroll]'))) scrollBars(el, root);
   });
-  listen($('#v2Join', root), 'submit', (ev) => {
-    ev.preventDefault();
-    const inp = $('#v2Email', root), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
-    $('#v2Msg', root).textContent = ok ? 'Thank you. You’re on the list (demo: connect your email provider).' : 'Please enter a valid email address.';
-    $('#v2Join', root).classList.toggle('is-error', !ok);
-    if (ok) inp.value = '';
-  });
+  mountLoop(root);
   // render every pack photo for the slider in the background
   (async () => { for (const p of PRODUCTS) await ensurePhoto(p, 'pack'); })();
 }
