@@ -1462,7 +1462,7 @@ function aboutPage2() {
   </div></div></section>`;
 }
 
-/* Option 1 About: photo banner with the breadcrumb only, Brief with Vision & Mission, Our Story, Our Values, Shelf to Bath */
+/* Option 1 About: photo banner with the breadcrumb only, Brief with Vision & Mission, Our Story, Why Choose Us, Our Values, Shelf to Bath */
 function aboutPage1() {
   const photo = (id, alt) => `<img src="assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
   const values = [
@@ -1471,6 +1471,15 @@ function aboutPage1() {
     ['flask', 'Thoughtful Actives', 'Kojic Acid, Niacinamide and Alpha Arbutin in each one.'],
     ['heart', 'Customer Trust', 'Clear, honest product information.'],
   ];
+  const why = [
+    ['layers', 'Two layers in one bar', 'Every bar in the collection is made in two layers.'],
+    ['drop', 'The same three actives', 'Kojic Acid, Niacinamide and Alpha Arbutin, whichever bar you pick.'],
+    ['sprout', 'Its own botanicals', 'Saffron, oud, neem, rice or mint: every bar has a different character.'],
+    ['heart', 'For all skin types', 'Every pack is labelled suitable for all skin types.'],
+    ['search', 'Ingredients up front', 'See what each bar is infused with on its product page.'],
+    ['smile', 'Easy to choose', 'Just five bars, so finding your favourite is simple.'],
+  ];
+  const whyList = (from) => `<ul>${why.slice(from, from + 3).map(([ic, t, d], i) => `<li data-reveal="${from ? 'right' : 'left'}" style="--d:${i * 0.1}s"><i>${v2i(ic)}</i><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}</ul>`;
   const steps = [
     ['search', 'Choose', 'Pick a bar by its botanical signature.'],
     ['bag', 'Add to bag', 'One tap from any product card.'],
@@ -1510,6 +1519,15 @@ function aboutPage1() {
       <figure data-reveal="up">${photo('neem-tulsi', 'Neem-Tulsi bathing bar with neem and tulsi leaves')}</figure>
       <figure data-reveal="up" style="--d:.12s">${photo('de-tan', 'De-Tan bathing bar with saffron and sandalwood')}</figure>
       <figure data-reveal="up" style="--d:.24s">${photo('rice-potato', 'Rice Potato bathing bar with rice and potato')}</figure>
+    </div>
+  </div></section>
+
+  <section class="a1-sec a1-why" aria-labelledby="a1-why"><div class="container">
+    <h2 id="a1-why" data-reveal>Why Choose Us</h2>
+    <div class="a1-why__grid">
+      ${whyList(0)}
+      <figure data-reveal="scale">${photo('coolaqua', 'Coolaqua bathing bar with mint leaves and ice')}</figure>
+      ${whyList(3)}
     </div>
   </div></section>
 

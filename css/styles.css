@@ -2668,6 +2668,20 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .a1-mosaic figure:first-child { grid-row: 1 / -1; }
 .a1-mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
 
+/* why choose us: three reasons either side of an arched photo */
+.a1-why h2 { text-align: center; }
+.a1-why__grid { display: grid; grid-template-columns: 1fr minmax(0, 1.05fr) 1fr; gap: clamp(28px, 4.4vw, 76px); align-items: center; margin-top: clamp(30px, 3.8vw, 60px); }
+.a1-why figure { margin: 0; overflow: hidden; aspect-ratio: .84; border-radius: 999px 999px 26px 26px; background: #eef4e6; }
+.a1-why figure img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 50%; transition: transform 1s var(--ease); }
+.a1-why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 3.2vw, 50px); }
+.a1-why li { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.a1-why ul:first-child li { grid-template-columns: 1fr auto; text-align: right; }
+.a1-why ul:first-child i { order: 2; }
+.a1-why i { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #f1f6ea; transition: background .4s, transform .5s var(--ease); }
+.a1-why i svg { width: 27px; height: 27px; fill: none; stroke: #437a1d; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; }
+.a1-why h3 { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.25; }
+.a1-why li p { font-size: 16px; margin-top: 6px; }
+
 /* values */
 .a1-values { background: #111; }
 .a1-values__grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(30px, 6vw, 110px); align-items: start; }
@@ -2696,7 +2710,9 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .in:not(.shown) > i { animation: m-pop .8s var(--ease) calc(var(--d, 0s) + .2s) both; }
 
 @media (hover: hover) {
-  .a1-mosaic figure:hover img { transform: scale(1.06); }
+  .a1-why li:hover i { background: #5a9a2a; transform: scale(1.08); }
+  .a1-why li:hover i svg { stroke: #fff; }
+  .a1-why figure:hover img, .a1-mosaic figure:hover img { transform: scale(1.06); }
   .a1-vm article:hover { translate: 0 -8px; box-shadow: 0 30px 44px -32px rgba(0, 0, 0, .55); }
   .a1-vm article:hover i { transform: rotate(-10deg) scale(1.06); }
   .a1-values li:hover { padding-left: 14px; }
@@ -2707,6 +2723,12 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .a1-banner > img { object-position: 78% 60%; }
   .a1-brief__grid, .a1-story__grid, .a1-values__grid { grid-template-columns: 1fr; }
   .a1-mosaic { gap: 10px; aspect-ratio: 1.1; }
+  .a1-why h2 { text-align: left; }
+  .a1-why__grid { grid-template-columns: 1fr; gap: 26px; }
+  .a1-why figure { order: -1; aspect-ratio: 1; width: min(100%, 320px); margin-inline: auto; }
+  .a1-why ul { gap: 26px; }
+  .a1-why ul:first-child li { grid-template-columns: auto 1fr; text-align: left; }
+  .a1-why ul:first-child i { order: 0; }
   .a1-vm { grid-template-columns: 1fr; gap: 58px; }
   .a1-vm article { min-height: 0; }
   .a1-vm article:last-child { margin-top: 0; }
