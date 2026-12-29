@@ -1393,7 +1393,14 @@ function shopPage1() {
   const list = PRODUCTS.filter((p) => (!cat || p.category === cat)
     && (!q || `${p.name} ${p.tagline} ${p.category} ${p.infused.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
   const title = q ? `Results for “${esc(q)}”` : cat ? `${esc(cat)} Soaps` : 'All Soaps';
-  return `${v2PageHero({ crumb: 'Shop', title: 'Our Soap Collection', text: 'Five Two Layers bathing bars, each with Kojic Acid, Niacinamide and its own botanical signature.', imgs: ['assets/collection/neem-tulsi.webp', 'assets/collection/de-tan.webp'] })}
+  return `<section class="s1-banner">
+    <img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" />
+    <div class="container"><div class="s1-banner__copy" data-reveal>
+      <nav class="s1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">Products</span></nav>
+      <h1>Our Soap Collection</h1>
+      <p>Five Two Layers bathing bars, each with Kojic Acid, Niacinamide and its own botanical signature.</p>
+    </div></div>
+  </section>
   <section class="v2-sec"><div class="container">
     <div class="v2-results__bar">
       <h2>${title} <small>(${list.length} Product${list.length === 1 ? '' : 's'})</small></h2>
