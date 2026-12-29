@@ -1394,7 +1394,7 @@ function shopPage1() {
     && (!q || `${p.name} ${p.tagline} ${p.category} ${p.infused.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
   const title = q ? `Results for “${esc(q)}”` : cat ? `${esc(cat)} Soaps` : 'All Soaps';
   return `<section class="s1-banner">
-    <img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" />
+    <picture><source media="(min-width: 768px)" srcset="assets/banner-products-wide.webp" width="2000" height="654" /><img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" /></picture>
     <div class="container"><div class="s1-banner__copy" data-reveal>
       <nav class="s1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">Products</span></nav>
       <h1>Our Soap Collection</h1>
