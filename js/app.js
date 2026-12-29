@@ -1274,6 +1274,15 @@ function v2PageHero({ eyebrow, crumb, title, text, cta = '', imgs }) {
     <div class="v2-phero__media" style="--n:${imgs.length}" aria-hidden="true">${imgs.map((x) => (typeof x === 'string' ? `<img src="${x}" alt="" />` : `<img data-photo="${x[0].id}:${x[1]}" src="${photoSrc(x[0], x[1])}" alt="" />`)).join('')}</div>
   </section>`;
 }
+/* Option 1 page banner: photo, light black shade, centred breadcrumb and heading (Products, About, Contact) */
+const s1Wide = '<picture><source media="(min-width: 768px)" srcset="assets/banner-products-wide.webp" width="2000" height="654" /><img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" /></picture>';
+const s1Banner = (crumb, title, media = s1Wide, cls = '') => `<section class="s1-banner${cls}">
+    ${media}
+    <div class="container"><div class="s1-banner__copy" data-reveal>
+      <nav class="s1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">${crumb}</span></nav>
+      <h1>${title}</h1>
+    </div></div>
+  </section>`;
 const v2Strip = (items, label) => `<section class="v2-strip" aria-label="${label}"><div class="container"><div class="v2-services__row">${items.map((s) => `<a class="v2-service" href="${s.href}">${v2svg(s.ic)}<span><strong>${s.t}</strong><small>${s.s}</small></span></a>`).join('')}</div></div></section>`;
 const V2_FACTS = [
   { t: 'Two Layers Bars', s: 'As printed on every pack', href: '#/about', ic: v2Ico.layers },
@@ -1393,13 +1402,7 @@ function shopPage1() {
   const list = PRODUCTS.filter((p) => (!cat || p.category === cat)
     && (!q || `${p.name} ${p.tagline} ${p.category} ${p.infused.join(' ')}`.toLowerCase().includes(q.toLowerCase())));
   const title = q ? `Results for “${esc(q)}”` : cat ? `${esc(cat)} Soaps` : 'All Soaps';
-  return `<section class="s1-banner">
-    <picture><source media="(min-width: 768px)" srcset="assets/banner-products-wide.webp" width="2000" height="654" /><img src="assets/banner-products.webp" alt="The five UPRA bathing bars with rice, mint, saffron and sandalwood" width="1672" height="941" fetchpriority="high" /></picture>
-    <div class="container"><div class="s1-banner__copy" data-reveal>
-      <nav class="s1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">Products</span></nav>
-      <h1>Our Soap Collection</h1>
-    </div></div>
-  </section>
+  return `${s1Banner('Products', 'Our Soap Collection')}
   <section class="v2-sec"><div class="container">
     <div class="v2-results__bar">
       <h2>${title} <small>(${list.length} Product${list.length === 1 ? '' : 's'})</small></h2>
@@ -1493,11 +1496,7 @@ function aboutPage1() {
     ['truck', 'Delivery', 'Your order comes to your door.'],
     ['smile', 'Enjoy', 'Lather, rinse and take your time.'],
   ];
-  return `<section class="a1-banner" aria-label="About UPRA">
-    <h1 class="sr-only">About UPRA</h1>
-    <img src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />
-    <div class="container"><nav class="a1-crumb" aria-label="Breadcrumb"><a href="#/">Home</a>${I.arrow}<span aria-current="page">About</span></nav></div>
-  </section>
+  return `${s1Banner('About', 'About Us', '<img src="assets/hero-option2.webp" alt="The five UPRA bathing bars on stone slabs" width="1774" height="887" fetchpriority="high" />', ' a1-banner')}
 
   <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container a1-brief__grid">
     <div class="a1-brief__text">
@@ -1581,7 +1580,7 @@ function contactPage2() {
   ];
   const faqs = FAQS.filter((f) => !/^\[/.test(f.a)).slice(0, 5);
   const req = '<b aria-hidden="true">*</b>';
-  return `${v2PageHero({ eyebrow: 'Get in Touch', title: 'Contact Us', text: 'Have a question, feedback or need assistance?<br/>We’d love to hear from you.', imgs: [[PRODUCTS[4], 'pack']] })}
+  return `${homeVariant === '1' ? s1Banner('Contact', 'Contact Us') : v2PageHero({ eyebrow: 'Get in Touch', title: 'Contact Us', text: 'Have a question, feedback or need assistance?<br/>We’d love to hear from you.', imgs: [[PRODUCTS[4], 'pack']] })}
 
   <section class="v2-sec"><div class="container v2-contact">
     <div class="v2-contact__side">
