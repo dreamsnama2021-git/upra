@@ -364,8 +364,6 @@ function mountMotion(root) {
   });
   tag('.usp__item');
   tag('.faq-list details', '', 0.05);
-  tag('.h-notes .pd-card__media', 'left', 0);
-  tag('.h-notes .pd-card__panel', 'right', 0);
   tag('.footer__cols > div, .footer__brand', '', 0.08);
   tag('.card', '', 0.07);
   tag('.page-head h1, .page-head p', '', 0.1);
@@ -500,7 +498,7 @@ function lineArt(seed = 1, flip = false) {
   return s + '</svg>';
 }
 
-const homeState = { i: 0, buy: 0, notes: 0, nq: 1, size: 1, timer: null, pendingScroll: null };
+const homeState = { i: 0, buy: 0, size: 1, timer: null, pendingScroll: null };
 const SIZES = [{ n: 1, label: '1 bar' }, { n: 3, label: '3 bars' }, { n: 5, label: '5 bars' }];
 const spaced = (s) => `· ${esc(s.toUpperCase())} ·`;
 
@@ -508,40 +506,6 @@ function heroInfo(p) {
   return `<p class="h-hero__line"><strong>${esc(p.name)}</strong> · ${esc(p.tagline)} · ${money(p.price)}</p>
     <div class="h-hero__ctas"><a class="btn magnetic" href="#/product/${p.id}">Shop ${esc(p.name)}</a>
     <a class="link-line" href="#/" data-scroll="collection">View collection ${I.arrow}</a></div>`;
-}
-function qtyPill() {
-  const q = homeState.nq, s = Math.max(1, q - 1);
-  return `<div class="qty-pill" role="group" aria-label="Quantity">
-    <button data-qp="-1" aria-label="Fewer">−</button>
-    ${[s, s + 1, s + 2].map((n) => `<button data-qv="${n}" class="${n === q ? 'on' : ''}" aria-pressed="${n === q}">${n}</button>`).join('')}
-    <button data-qp="1" aria-label="More">+</button></div>`;
-}
-function notesPanel(i) {
-  const p = PRODUCTS[i];
-  const sig = p.infused.filter((x) => !['Kojic Acid', 'Niacinamide', 'Alpha Arbutin'].includes(x));
-  return `<span class="eyebrow">What’s inside</span>
-    <div class="notes-tabs" role="tablist" aria-label="Choose a bar">
-      ${PRODUCTS.map((x, k) => `<button role="tab" class="${k === i ? 'active' : ''}" aria-selected="${k === i}" data-notes="${k}">${esc(x.name)}</button>`).join('')}
-    </div>
-    <h2 class="pd-card__title">${esc(p.name)}<span>Bathing Bar</span></h2>
-    <p class="pd-card__tag">${esc(p.tagline)}</p>
-    <p class="pd-card__price">${money(p.price)} <small>/ Bar</small></p>
-    ${qtyPill()}
-    <button class="btn btn--block magnetic pd-card__add" data-notes-add>${I.bag} Add to Cart</button>
-    <div class="pd-tabs" role="tablist">
-      <button role="tab" class="active" aria-selected="true" data-pdtab="learn">Learn more</button>
-      <button role="tab" aria-selected="false" data-pdtab="ing">Ingredients</button>
-    </div>
-    <div class="pd-tabpanel" data-pdpanel="learn"><ul class="pd-bullets">
-      <li>Two Layers Bar · ${esc(p.weight || '125 g')}</li>
-      <li>Infused with ${sig.map(esc).join(' &amp; ')}</li>
-      <li>With Kojic Acid, Niacinamide &amp; Alpha Arbutin</li>
-      <li>Suitable for all skin types</li>
-    </ul></div>
-    <div class="pd-tabpanel" data-pdpanel="ing" hidden>
-      <p>${esc(p.description)}</p>
-      <div class="pd-chips">${p.infused.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-    </div>`;
 }
 function buyInfo() {
   const p = PRODUCTS[homeState.buy], sz = SIZES[homeState.size];
@@ -629,17 +593,6 @@ function homePage() {
 
   ${storySection('h-story')}
 
-  <section class="h-notes" id="ingredients" aria-label="What's inside">
-    <div class="pd-card">
-      <div class="pd-card__media">
-        <img id="notesImg" data-photo="${PRODUCTS[0].id}:pack" src="${photoSrc(PRODUCTS[0], 'pack')}" alt="${esc(PRODUCTS[0].fullName)} with its pack" />
-        <button class="icon-btn pd-card__wish ${state.wish.includes(PRODUCTS[0].id) ? 'on' : ''}" id="notesWish" data-wish="${PRODUCTS[0].id}" aria-pressed="${state.wish.includes(PRODUCTS[0].id)}" aria-label="Save to wishlist">${I.heart}</button>
-      </div>
-      <div class="pd-card__panel"><div class="pd-card__inner fade-swap" id="notesPanel">${notesPanel(0)}</div></div>
-    </div>
-  </section>
-
-
   <section class="section h-delivery" id="delivery" aria-label="Ordering and questions">
     <div class="container">
       <div class="order__head" data-reveal><span class="eyebrow">Ordering</span><h2 class="h2">How ordering <em class="serif-italic">works</em></h2></div>
@@ -679,10 +632,9 @@ function homePage() {
 }
 
 function mountHome(root) {
-  let hero = null, notes = null;
-  const hc = $('.h-hero__canvas', root), nc = $('.h-notes__stage canvas', root);
+  let hero = null;
+  const hc = $('.h-hero__canvas', root);
   if (three && hc) { hero = new three.ShowcaseStage(hc, PRODUCTS[homeState.i], { leaves: false }); cleanups.push(() => hero.dispose()); }
-  if (three && nc) { notes = new three.ShowcaseStage(nc, PRODUCTS[0], { leaves: false }); cleanups.push(() => notes.dispose()); }
 
   const swap = (el, html) => { el.classList.add('out'); setTimeout(() => { el.innerHTML = html; el.classList.remove('out'); mountMagnetic(el); }, 340); };
   // big name behind the bar: biggest size that still fits the banner width
@@ -753,27 +705,6 @@ function mountHome(root) {
     let el;
     if ((el = e.target.closest('[data-v2scroll]'))) { scrollBars(el, root); return; }
     if ((el = e.target.closest('[data-hero]'))) { scrollToHero(homeState.i + Number(el.dataset.hero)); return; }
-    if ((el = e.target.closest('[data-notes]'))) {
-      const i = Number(el.dataset.notes), p = PRODUCTS[i];
-      homeState.notes = i; homeState.nq = 1;
-      const im = $('#notesImg', root); im.style.opacity = 0;
-      im.dataset.photo = `${p.id}:pack`;
-      setTimeout(() => { im.src = photoSrc(p, 'pack'); im.alt = `${p.fullName} with its pack`; im.style.opacity = 1; ensurePhoto(p, 'pack'); }, 250);
-      const w = $('#notesWish', root), on = state.wish.includes(p.id);
-      w.dataset.wish = p.id; w.classList.toggle('on', on); w.setAttribute('aria-pressed', on);
-      swap($('#notesPanel', root), notesPanel(i));
-      return;
-    }
-    if ((el = e.target.closest('[data-qp], [data-qv]'))) {
-      homeState.nq = el.dataset.qv ? Number(el.dataset.qv) : Math.min(20, Math.max(1, homeState.nq + Number(el.dataset.qp)));
-      $('.qty-pill', root).outerHTML = qtyPill(); return;
-    }
-    if ((el = e.target.closest('[data-pdtab]'))) {
-      $$('[data-pdtab]', root).forEach((b) => { b.classList.toggle('active', b === el); b.setAttribute('aria-selected', b === el); });
-      $$('[data-pdpanel]', root).forEach((p) => { p.hidden = p.dataset.pdpanel !== el.dataset.pdtab; });
-      return;
-    }
-    if (e.target.closest('[data-notes-add]')) { addToCart(PRODUCTS[homeState.notes].id, homeState.nq); return; }
     if ((el = e.target.closest('[data-scroll-buy]'))) { setBuy(Number(el.dataset.scrollBuy)); $('#buy', root).scrollIntoView({ behavior: 'smooth' }); return; }
     if ((el = e.target.closest('[data-buy]'))) { setBuy(Number(el.dataset.buy)); return; }
     if (e.target.closest('[data-home-add]')) {
