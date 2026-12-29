@@ -1462,7 +1462,7 @@ function aboutPage2() {
   </div></div></section>`;
 }
 
-/* Option 1 About: photo banner with the breadcrumb only, Brief, Our Story, Vision & Mission, Our Values, Shelf to Bath */
+/* Option 1 About: photo banner with the breadcrumb only, Brief with Vision & Mission, Our Story, Our Values, Shelf to Bath */
 function aboutPage1() {
   const photo = (id, alt) => `<img src="assets/collection/${id}.webp" alt="${alt}" loading="lazy" decoding="async" width="1671" height="941" />`;
   const values = [
@@ -1485,14 +1485,18 @@ function aboutPage1() {
   </section>
 
   <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container a1-brief__grid">
-    <div class="a1-brief__head" data-reveal>
-      <h2 id="a1-brief">Brief</h2>
-      <p>UPRA makes Two Layers bathing bars for everyday care.</p>
-    </div>
     <div class="a1-brief__text">
+      <div class="a1-brief__head" data-reveal>
+        <h2 id="a1-brief">Brief</h2>
+        <p>UPRA makes Two Layers bathing bars for everyday care.</p>
+      </div>
       <p data-reveal="up">We are a bathing-bar brand built around one simple idea: the soap you use every day deserves some thought. Every bar we make comes in two layers and weighs 125 g.</p>
       <p data-reveal="up" style="--d:.1s">Each one is infused with Kojic Acid, Niacinamide and Alpha Arbutin, then finished with its own botanical signature. De-Tan has saffron and sandalwood, Amber Oud has oud and sandalwood, Neem-Tulsi has neem and tulsi, Rice Potato has rice husk and potato starch, and Coolaqua has menthol and mint.</p>
       <p data-reveal="up" style="--d:.2s">All five bars are labelled suitable for all skin types, so you can simply choose the one you like best.</p>
+    </div>
+    <div class="a1-vm">
+      <article data-reveal="up"><i>${v2i('eye')}</i><h3>Our Vision</h3><p>To be a bathing-bar brand people trust and enjoy, every single day.</p></article>
+      <article data-reveal="up" style="--d:.14s"><i>${v2i('target')}</i><h3>Our Mission</h3><p>To make everyday cleansing gentle, simple and a little special.</p></article>
     </div>
   </div></section>
 
@@ -1507,14 +1511,6 @@ function aboutPage1() {
       <figure data-reveal="up">${photo('neem-tulsi', 'Neem-Tulsi bathing bar with neem and tulsi leaves')}</figure>
       <figure data-reveal="up" style="--d:.12s">${photo('de-tan', 'De-Tan bathing bar with saffron and sandalwood')}</figure>
       <figure data-reveal="up" style="--d:.24s">${photo('rice-potato', 'Rice Potato bathing bar with rice and potato')}</figure>
-    </div>
-  </div></section>
-
-  <section class="a1-sec a1-vm" aria-labelledby="a1-vm"><div class="container">
-    <h2 id="a1-vm" data-reveal>Vision &amp; Mission</h2>
-    <div class="a1-vm__grid">
-      <article data-reveal="up">${photo('amber-oud', '')}<div>${v2i('eye')}<h3>Our Vision</h3><p>To be a bathing-bar brand people trust and enjoy, every single day.</p></div></article>
-      <article data-reveal="up" style="--d:.12s">${photo('coolaqua', '')}<div>${v2i('target')}<h3>Our Mission</h3><p>To make everyday cleansing gentle, simple and a little special.</p></div></article>
     </div>
   </div></section>
 
