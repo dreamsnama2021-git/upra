@@ -2760,3 +2760,16 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 @media (min-width: 768px) { .s1-banner { height: 26vw; } .s1-banner picture img { object-position: 50% 50%; } }
 @media (min-width: 768px) and (max-width: 1099px) { .s1-banner { height: calc(25vw / var(--tz)); } .s1-banner h1 { font-size: 46px; } }
 @media (min-width: 1700px) { .s1-banner { height: 25vw; } }
+
+/* Contact: details beside the form, then the office and its map across the full width */
+.v2-contact { align-items: stretch; }
+.v2-contact__side { display: flex; flex-direction: column; }
+.v2-contact__side .v2-reach { flex: 1; display: grid; }
+.v2-contact .v2-form { height: 100%; }
+.v2-contact .v2-office { grid-column: 1 / -1; margin-top: 0; padding: clamp(18px, 2vw, 28px); display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+.v2-contact .v2-map { aspect-ratio: auto; height: 360px; }
+.v2-contact .v2-map__btn { margin: 4px 0 0 52px; }
+@media (max-width: 767px) {
+  .v2-contact .v2-office { grid-template-columns: minmax(0, 1fr); }
+  .v2-contact .v2-map { height: 260px; }
+}

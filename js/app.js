@@ -1568,7 +1568,6 @@ function contactPage2() {
     { ic: 'mail', t: 'Email Us', v: `<a href="mailto:${SOCIAL.email}">${esc(SOCIAL.email)}</a>`, s: 'Write to us any time' },
     { ic: 'chat', t: 'WhatsApp', v: wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener">+${esc(wa)}</a>` : v2Placeholder('WhatsApp number to be added'), s: 'Send us your queries' },
   ];
-  const faqs = FAQS.filter((f) => !/^\[/.test(f.a)).slice(0, 5);
   const req = '<b aria-hidden="true">*</b>';
   return `${homeVariant === '1' ? s1Banner('Contact', 'Contact Us') : v2PageHero({ eyebrow: 'Get in Touch', title: 'Contact Us', text: 'Have a question, feedback or need assistance?<br/>We’d love to hear from you.', imgs: [[PRODUCTS[4], 'pack']] })}
 
@@ -1576,11 +1575,6 @@ function contactPage2() {
     <div class="v2-contact__side">
       <div class="v2-ltitle" data-reveal><span></span><h2>Reach Us Directly</h2></div>
       <div class="v2-reach">${rows.map((r) => `<div class="v2-reach__row" data-reveal><span class="v2-sqic">${v2i(r.ic)}</span><div><h3>${r.t}</h3><p class="v2-reach__v">${r.v}</p><small>${r.s}</small></div></div>`).join('')}</div>
-      <div class="v2-office" data-reveal>
-        <div class="v2-office__head">${v2i('pin')}<div><h3>Our Office</h3><p>${esc(SOCIAL.address)}</p></div></div>
-        <div class="v2-map"><iframe src="https://www.google.com/maps?q=${SOCIAL.mapPin}&z=16&output=embed" title="Map showing the UPRA office at ${esc(SOCIAL.address)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
-        <a class="v2-map__btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Diamond Industrial Estate, Dahisar East, Mumbai, Maharashtra 400068')}" target="_blank" rel="noopener">View on Google Maps ${v2i('ext')}</a>
-      </div>
     </div>
     <div class="v2-contact__main">
       <form class="v2-form" id="v2Contact" novalidate data-reveal>
@@ -1597,11 +1591,11 @@ function contactPage2() {
         <p class="v2-form__msg" id="v2cMsgOut" role="status"></p>
         <span class="v2-form__leaves" aria-hidden="true">${v2svg('<path d="M4 20C4 11 9 6 19 4c-1 10-6 15-15 16z"/><path d="M4 20l9-9M8 16.5h4M10.5 13.5V10"/>')}</span>
       </form>
-      <div class="v2-faq">
-        ${v2Title('Frequently Asked Questions', 'v2-faqh')}
-        ${faqs.map((f, i) => `<details class="v2-faq__item" ${i ? '' : 'open'}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
-        <a class="v2-faq__more" href="#/faq">See all FAQs ${I.arrow}</a>
-      </div>
+    </div>
+    <div class="v2-office" data-reveal>
+      <div><div class="v2-office__head">${v2i('pin')}<div><h3>Our Office</h3><p>${esc(SOCIAL.address)}</p></div></div>
+      <a class="v2-map__btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Diamond Industrial Estate, Dahisar East, Mumbai, Maharashtra 400068')}" target="_blank" rel="noopener">View on Google Maps ${v2i('ext')}</a></div>
+      <div class="v2-map"><iframe src="https://www.google.com/maps?q=${SOCIAL.mapPin}&z=16&output=embed" title="Map showing the UPRA office at ${esc(SOCIAL.address)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
     </div>
   </div></section>
   ${v2Strip(V2.services, 'Shopping with UPRA')}`;
