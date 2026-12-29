@@ -1487,8 +1487,7 @@ function aboutPage1() {
   <section class="a1-sec a1-brief" aria-labelledby="a1-brief"><div class="container a1-brief__grid">
     <div class="a1-brief__text">
       <div class="a1-brief__head" data-reveal>
-        <h2 id="a1-brief">Brief</h2>
-        <p>UPRA makes Two Layers bathing bars for everyday care.</p>
+        <h2 id="a1-brief">About Upra</h2>
       </div>
       <p data-reveal="up">We are a bathing-bar brand built around one simple idea: the soap you use every day deserves some thought. Every bar we make comes in two layers and weighs 125 g.</p>
       <p data-reveal="up" style="--d:.1s">Each one is infused with Kojic Acid, Niacinamide and Alpha Arbutin, then finished with its own botanical signature. De-Tan has saffron and sandalwood, Amber Oud has oud and sandalwood, Neem-Tulsi has neem and tulsi, Rice Potato has rice husk and potato starch, and Coolaqua has menthol and mint.</p>
