@@ -1306,7 +1306,7 @@ function aboutPage1() {
     <div class="a1-mosaic">
       <figure data-reveal="up"><img src="/assets/about-story.webp" alt="Amber Oud and Coolaqua bathing bars on a stone slab" loading="lazy" decoding="async" width="960" height="1280" /></figure>
       <figure data-reveal="up" style="--d:.12s"><img src="/assets/about-story-2.webp" alt="Neem-Tulsi and Rice Potato bathing bars on a stone slab" loading="lazy" decoding="async" width="900" height="900" /></figure>
-      <figure data-reveal="up" style="--d:.24s">${photo('rice-potato', 'Rice Potato bathing bar with rice and potato')}</figure>
+      <figure data-reveal="up" style="--d:.24s"><img src="/assets/about-story-3.webp" alt="Red and orange UPRA bathing bars on stone slabs with honey" loading="lazy" decoding="async" width="900" height="900" /></figure>
     </div>
   </div></section>
 
