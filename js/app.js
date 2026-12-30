@@ -1343,6 +1343,8 @@ function mountAbout1(root) {
 }
 
 /* ---------- CONTACT ---------- */
+// blurred leaves down both sides of a section; the right side is the left one flipped
+const sideLeaves = () => ['l', 'r'].map((s) => `<div class="v2-side v2-side--${s}" aria-hidden="true">${[1, 2, 3].map((n) => `<img src="/assets/leaf-${n}.webp" alt="" />`).join('')}</div>`).join('');
 function contactPage2() {
   const phone = SOCIAL.phone, wa = SOCIAL.whatsapp;
   const rows = [
@@ -1353,7 +1355,7 @@ function contactPage2() {
   const req = '<b aria-hidden="true">*</b>';
   return `${s1Banner('Contact', 'Contact Us', '<picture><img src="/assets/banner-contact.webp" alt="Coolaqua and Neem-Tulsi bathing bars with mint, ice and aloe" width="2000" height="689" fetchpriority="high" /></picture>', ' s1-banner--contact')}
 
-  <section class="v2-sec"><div class="container v2-contact">
+  <section class="v2-sec v2-leafy">${sideLeaves()}<div class="container v2-contact">
     <div class="v2-contact__side">
       <div class="v2-ltitle" data-reveal><span></span><h2>Reach Us Directly</h2></div>
       <div class="v2-reach">${rows.map((r) => `<div class="v2-reach__row" data-reveal><span class="v2-sqic">${v2i(r.ic)}</span><div><h3>${r.t}</h3><p class="v2-reach__v">${r.v}</p><small>${r.s}</small></div></div>`).join('')}</div>

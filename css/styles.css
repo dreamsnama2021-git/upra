@@ -2865,3 +2865,15 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 /* product photo strip: 5 at a time, the arrows bring in the rest */
 @media (min-width: 768px) { .v2-gal__thumbs { max-height: 374px; } }
 @media (min-width: 641px) and (max-width: 767px) { .v2-gal__thumbs { max-width: 464px; } }
+
+/* blurred leaves down both sides of a section (right side is flipped) */
+.v2-leafy { position: relative; }
+.v2-leafy > .container { position: relative; z-index: 1; }
+.v2-side { --w: clamp(120px, 10vw, 210px); position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--w) * 1.2); overflow: hidden; pointer-events: none; }
+.v2-side--r { left: auto; right: 0; transform: scaleX(-1); }
+.v2-side img { position: absolute; width: var(--w); height: auto; filter: blur(3px); opacity: .8; }
+.v2-side img:nth-child(1) { top: 5%; left: calc(var(--w) * -.36); }
+.v2-side img:nth-child(2) { top: 45%; left: calc(var(--w) * -.42); transform: rotate(14deg); }
+.v2-side img:nth-child(3) { top: 80%; left: calc(var(--w) * -.34); transform: rotate(-12deg); }
+@media (max-width: 1099px) { .v2-side { --w: 84px; } .v2-side img { filter: blur(2px); } .v2-side img:nth-child(n) { left: calc(var(--w) * -.6); } }
+@media (max-width: 767px) { .v2-side { --w: 60px; } }
