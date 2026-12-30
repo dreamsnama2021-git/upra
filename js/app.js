@@ -1411,6 +1411,7 @@ const GALLERY = {
   'amber-oud': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
   'neem-tulsi': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
   'rice-potato': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
+  'coolaqua': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
 };
 const pdp2Views = (p) => GALLERY[p.id] || PDP2_VIEWS;
 const pdp2Src = (p, v) => (GALLERY[p.id] && v !== 'cover' ? `/assets/gallery/${p.id}-${v}.webp` : v === 'cover' ? `/assets/collection/${p.id}.webp` : v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
