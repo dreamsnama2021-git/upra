@@ -2818,3 +2818,36 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .h-hero__ctas .link-line { font-size: 10.5px; letter-spacing: .06em; }
   .h-hero__ctas .link-line svg { display: none; }
 }
+
+/* HOMEPAGE BANNER: real soap photos resting on the podium.
+   --bh = banner height, --ph = drawn height of the podium photo, --rest = where the soap touches the podium. */
+.h-hero__stage { --sw: calc(var(--ph) * .54); top: var(--rest); bottom: auto; left: calc(50% + var(--ph) * .127); width: var(--sw); height: 0; aspect-ratio: auto; translate: none; }
+.h-hero__stage::before { content: ''; position: absolute; left: 3%; right: 1%; bottom: calc(var(--sw) * -.034); height: calc(var(--sw) * .12); border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 38, 12, .55), rgba(70, 38, 12, .22) 60%, transparent); filter: blur(7px); }
+.h-hero__soap { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; opacity: 0; visibility: hidden; transform: translateY(-9%) scale(.94); transform-origin: 50% 100%; transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
+.h-hero__soap.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .2s, transform .8s var(--ease) .2s, visibility 0s .2s; }
+@media (min-width: 768px) {
+  .h-hero { --bh: max(88svh, 600px); --ph: max(var(--bh), calc(100vw / 2.293)); --rest: calc(var(--bh) * .5 + var(--ph) * .306); --word-lift: .442; }
+  .h-hero__sticky { background-size: auto var(--ph); background-position: center; }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .h-hero { --ph: var(--sh); --rest: calc(var(--sh) * .806); }
+  .h-hero__sticky { background-position: calc(50vw - var(--sh) * 1.274) 0; }
+  .h-hero__stage { --sw: min(calc(var(--sh) * .56), 84vw); left: 50%; top: var(--rest); width: var(--sw); }
+}
+@media (max-width: 1099px) and (max-height: 560px) and (orientation: landscape) {
+  .h-hero { --bh: max(100svh, 330px); --ph: max(var(--bh), calc(100vw / 2.293)); --rest: calc(var(--bh) * .5 + var(--ph) * .306); }
+  .h-hero__sticky { background-size: auto var(--ph); }
+  .h-hero__stage { top: var(--rest); left: calc(50% + var(--ph) * .127); width: var(--sw); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .h-hero__stage:hover .h-hero__soap.on { transform: translateY(-3%); transition: transform .6s var(--ease); } }
+@media (prefers-reduced-motion: reduce) { .h-hero__soap, .h-hero__soap.on { transform: none; transition: opacity .2s; } }
+/* these four are photographed at a slight tilt: level them so they sit flat on the podium */
+.h-hero__soap:not(:first-child) { transform-origin: 10% 100%; rotate: 2.6deg; }
+/* upright tablets: podium in the middle, slightly smaller soap */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .h-hero { --word-lift: .4; }
+  .h-hero__sticky { background-position: calc(50vw - var(--ph) * 1.274) 0; }
+  .h-hero__stage { --sw: min(calc(var(--ph) * .46), 62vw); left: 50%; }
+  .h-hero__word { left: 0; }
+}
+@media (max-width: 767px) and (orientation: portrait) { .h-hero__word { bottom: calc(var(--hh) - var(--sh) * .5); } }

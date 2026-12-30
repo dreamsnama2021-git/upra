@@ -536,7 +536,7 @@ function homePage() {
    <div class="h-hero__sticky">
     <div class="h-hero__word" aria-hidden="true"><span>${esc(PRODUCTS[homeState.i].name)}</span></div>
     <div class="h-hero__stage">
-      ${three ? '<canvas class="h-hero__canvas" role="img" aria-label="3D view of the featured UPRA bar. Drag to rotate."></canvas>' : `<img class="h-hero__fallback" id="heroImg" src="${img(p)}" alt="" />`}
+      ${PRODUCTS.map((x, i) => `<img class="h-hero__soap${i === 0 ? ' on' : ''}" src="/assets/hero-soaps/${x.id}.webp" alt="${esc(x.name)} soap bar by UPRA" width="1200" height="${x.id === 'de-tan' ? 580 : 510}" decoding="async" fetchpriority="${i === 0 ? 'high' : 'low'}" />`).join('')}
     </div>
     <div class="h-hero__copy">
       <span class="eyebrow">Two Layers Bars · 125 g</span>
@@ -642,10 +642,6 @@ function homePage() {
 
 function mountHome(root) {
   mountLoop(root);
-  let hero = null;
-  const hc = $('.h-hero__canvas', root);
-  if (three && hc) { hero = new three.ShowcaseStage(hc, PRODUCTS[homeState.i], { leaves: false }); cleanups.push(() => hero.dispose()); }
-
   const swap = (el, html) => { el.classList.add('out'); setTimeout(() => { el.innerHTML = html; el.classList.remove('out'); mountMagnetic(el); }, 340); };
   // big name behind the bar: biggest size that still fits the banner width
   const word = $('.h-hero__word', root);
@@ -667,8 +663,7 @@ function mountHome(root) {
     homeState.i = (i + PRODUCTS.length) % PRODUCTS.length;
     const p = PRODUCTS[homeState.i];
     setWord(p.name);
-    hero?.setProduct(p);
-    if (!hero) $('#heroImg', root).src = img(p);
+    $$('.h-hero__soap', root).forEach((el, k) => el.classList.toggle('on', k === homeState.i));
     swap($('#heroInfo', root), heroInfo(p));
     $('#heroCount', root).textContent = `0${homeState.i + 1} / 0${PRODUCTS.length}`;
     $$('.h-hero__progress i', root).forEach((d, k) => d.classList.toggle('on', k === homeState.i));
