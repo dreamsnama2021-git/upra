@@ -1408,6 +1408,7 @@ const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['her
 // Products with real photos: assets/gallery/<product>-<name>.webp ('cover' is the Products page photo)
 const GALLERY = {
   'de-tan': [['1', 'Side view'], ['2', 'With its pack'], ['3', 'Front view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
+  'amber-oud': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
 };
 const pdp2Views = (p) => GALLERY[p.id] || PDP2_VIEWS;
 const pdp2Src = (p, v) => (GALLERY[p.id] && v !== 'cover' ? `/assets/gallery/${p.id}-${v}.webp` : v === 'cover' ? `/assets/collection/${p.id}.webp` : v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
