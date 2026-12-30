@@ -1420,7 +1420,6 @@ function productPage2() {
   const p = byId(route.params.id);
   if (!p) return notFound();
   const k = PRODUCTS.indexOf(p);
-  const nat = V2.nature[k] || V2.nature[0];
   const wished = state.wish.includes(p.id);
   const related = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
   const goodness = [0, 1, 2, 3].map((i) => ({ n: V2.nature[(k + i) % V2.nature.length], p: PRODUCTS[(k + i) % PRODUCTS.length] }));
@@ -1482,7 +1481,6 @@ function productPage2() {
           <ul class="v2-ticks">${points.map((t) => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
         </div>
         <div class="v2-kb">
-          <div class="v2-kb__img" style="--c:${nat.c}"><img src="/assets/ingredients/${nat.img}.svg" alt="${esc(nat.n)}" loading="lazy" /></div>
           <div class="v2-kb__list"><h3>Key Benefits</h3>
             <ul>${benefits.map((b) => `<li><span>${v2svg(b.ic)}</span>${b.t}</li>`).join('')}</ul>
           </div>
