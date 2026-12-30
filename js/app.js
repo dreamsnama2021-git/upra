@@ -1371,7 +1371,7 @@ function contactPage2() {
         </div>
         <button type="submit" class="v2-btn v2-form__send">${v2i('send')} Send Message</button>
         <p class="v2-form__msg" id="v2cMsgOut" role="status"></p>
-        <span class="v2-form__leaves" aria-hidden="true">${v2svg('<path d="M4 20C4 11 9 6 19 4c-1 10-6 15-15 16z"/><path d="M4 20l9-9M8 16.5h4M10.5 13.5V10"/>')}</span>
+        <img class="v2-form__leaves" src="/assets/leaf-branch.webp" width="640" height="322" alt="" aria-hidden="true" />
       </form>
     </div>
     <div class="v2-office" data-reveal>
