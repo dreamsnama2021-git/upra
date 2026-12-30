@@ -1405,7 +1405,12 @@ function mountContact2(root) {
 
 /* ---------- PRODUCT DETAIL ---------- */
 const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['hero', 'Angled view'], ['top', 'Top view'], ['cover', 'With its ingredients']];
-const pdp2Src = (p, v) => (v === 'cover' ? `/assets/collection/${p.id}.webp` : v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
+// Products with real photos: assets/gallery/<product>-<name>.webp ('cover' is the Products page photo)
+const GALLERY = {
+  'de-tan': [['1', 'Side view'], ['2', 'With its pack'], ['3', 'Front view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
+};
+const pdp2Views = (p) => GALLERY[p.id] || PDP2_VIEWS;
+const pdp2Src = (p, v) => (GALLERY[p.id] && v !== 'cover' ? `/assets/gallery/${p.id}-${v}.webp` : v === 'cover' ? `/assets/collection/${p.id}.webp` : v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
 const pdp2Cart = v2svg('<path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/>');
 function productPage2() {
   const p = byId(route.params.id);
@@ -1443,12 +1448,12 @@ function productPage2() {
         <div class="v2-gal__rail">
           <button type="button" class="v2-gal__step" data-gstep="-1" aria-label="Previous image">${v2svg('<path d="M6 15l6-6 6 6"/>')}</button>
           <div class="v2-gal__thumbs" role="tablist" aria-label="Product images">
-            ${PDP2_VIEWS.map(([v, l], i) => `<button type="button" class="v2-gal__thumb ${i ? '' : 'on'}" role="tab" aria-selected="${!i}" aria-label="${l}" data-gview="${v}"><img ${v === 'card' || v === 'pack' ? `data-photo="${p.id}:${v}"` : ''} src="${pdp2Src(p, v)}" alt="" /></button>`).join('')}
+            ${pdp2Views(p).map(([v, l], i) => `<button type="button" class="v2-gal__thumb ${i ? '' : 'on'}" role="tab" aria-selected="${!i}" aria-label="${l}" data-gview="${v}"><img ${v === 'card' || v === 'pack' ? `data-photo="${p.id}:${v}"` : ''} src="${pdp2Src(p, v)}" alt="" /></button>`).join('')}
           </div>
           <button type="button" class="v2-gal__step" data-gstep="1" aria-label="Next image">${v2svg('<path d="M6 9l6 6 6-6"/>')}</button>
         </div>
         <div class="v2-gal__main" id="v2GalMain">
-          <img id="v2GalImg" data-photo="${p.id}:card" src="${pdp2Src(p, 'card')}" alt="${esc(p.fullName)}" />
+          <img id="v2GalImg" ${GALLERY[p.id] ? '' : `data-photo="${p.id}:card"`} src="${pdp2Src(p, pdp2Views(p)[0][0])}" alt="${esc(p.fullName)}" />
           <button type="button" class="v2-gal__wish ${wished ? 'on' : ''}" data-wish="${p.id}" aria-pressed="${wished}" aria-label="Save ${esc(p.name)} to wishlist">${I.heart}</button>
           <button type="button" class="v2-gal__zoom" id="v2GalZoom" aria-label="Zoom image">${v2svg('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.2v5.6M8.2 11h5.6"/>')}</button>
         </div>
