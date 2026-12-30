@@ -1425,13 +1425,6 @@ function productPage2() {
   const related = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
   const goodness = [0, 1, 2, 3].map((i) => ({ n: V2.nature[(k + i) % V2.nature.length], p: PRODUCTS[(k + i) % PRODUCTS.length] }));
   const sig = v2Sig(p);
-  const feats = [
-    { t: 'Two Layers', s: 'Bathing Bar', ic: v2Ico.layers },
-    { t: 'Kojic Acid &', s: 'Niacinamide', ic: v2Ico.drop },
-    { t: 'With Alpha', s: 'Arbutin', ic: v2Ico.sprout },
-    { t: esc(p.mood.join(' & ')), s: 'Signature', ic: v2Ico.leaf },
-    { t: 'Suitable for', s: 'All Skin Types', ic: v2Ico.heart },
-  ];
   const points = [
     'A two-layer bathing bar, as printed on the pack',
     'Infused with Kojic Acid, Niacinamide and Alpha Arbutin',
@@ -1477,8 +1470,6 @@ function productPage2() {
         </div>
       </div>
     </div>
-
-    <ul class="v2-pdp__feats" aria-label="In every bar">${feats.map((f) => `<li>${v2svg(f.ic)}<span>${f.t}<br/>${f.s}</span></li>`).join('')}</ul>
 
     <div class="v2-tabs" role="tablist" aria-label="Product information">
       ${tab('details', 'Product Details', true)}${tab('ingredients', 'Ingredients', false)}${tab('use', 'How to Use', false)}${tab('reviews', 'Reviews', false)}
