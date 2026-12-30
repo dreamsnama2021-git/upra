@@ -2856,5 +2856,6 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .h-hero__word { left: 0; }
 }
 @media (max-width: 767px) and (orientation: portrait) { .h-hero__word { bottom: calc(var(--hh) - var(--sh) * .5); } }
-/* six product photos: shorter thumbnails, so the strip ends level with the main photo */
-@media (min-width: 1100px) { .v2-gal__thumbs:has(> :nth-child(6)) { gap: 8px; } .v2-gal__thumbs:has(> :nth-child(6)) .v2-gal__thumb { height: 50px; } }
+/* product photo strip: 5 at a time, the arrows bring in the rest */
+@media (min-width: 768px) { .v2-gal__thumbs { max-height: 374px; } }
+@media (min-width: 641px) and (max-width: 767px) { .v2-gal__thumbs { max-width: 464px; } }

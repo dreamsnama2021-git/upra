@@ -1549,11 +1549,23 @@ function mountProduct2(root) {
 
   const main = $('#v2GalMain', root), big = $('#v2GalImg', root), thumbs = $$('.v2-gal__thumb', root), qty = $('#v2Qty', root);
   let cur = 0;
-  const show = (i) => {
+  // the strip shows 5 photos; an arrow opens the next photo and moves the strip one place
+  const strip = $('.v2-gal__thumbs', root);
+  let first = 0;
+  const moveStrip = (dir) => {
+    const row = strip.scrollWidth > strip.clientWidth + 4, side = row ? 'offsetLeft' : 'offsetTop';
+    const step = thumbs[1][side] - thumbs[0][side] || 1;
+    const fits = Math.max(1, Math.floor(((row ? strip.clientWidth : strip.clientHeight) + 12) / step));
+    first = Math.round((row ? strip.scrollLeft : strip.scrollTop) / step) + dir;
+    first = Math.max(cur - fits + 1, Math.min(cur, first));
+    first = Math.max(0, Math.min(thumbs.length - fits, first));
+    strip.scrollTo({ [row ? 'left' : 'top']: first * step, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  const show = (i, dir = 0) => {
     cur = (i + thumbs.length) % thumbs.length;
     const v = thumbs[cur].dataset.gview;
     thumbs.forEach((t, j) => { t.classList.toggle('on', j === cur); t.setAttribute('aria-selected', j === cur); });
-    thumbs[cur].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    moveStrip(dir);
     main.classList.remove('zoom');
     big.classList.add('out');
     setTimeout(() => {
@@ -1570,7 +1582,7 @@ function mountProduct2(root) {
   listen(root, 'click', (e) => {
     let el;
     if ((el = e.target.closest('[data-gview]'))) show(thumbs.indexOf(el));
-    else if ((el = e.target.closest('[data-gstep]'))) show(cur + +el.dataset.gstep);
+    else if ((el = e.target.closest('[data-gstep]'))) show(cur + +el.dataset.gstep, +el.dataset.gstep);
     else if ((el = e.target.closest('[data-q]'))) setQty2(+qty.value + +el.dataset.q);
     else if ((el = e.target.closest('[data-tab]'))) openTab(el.dataset.tab);
     else if (e.target.closest('#v2Add')) { addToCart(p.id, +qty.value || 1); }
