@@ -1343,8 +1343,8 @@ function mountAbout1(root) {
 }
 
 /* ---------- CONTACT ---------- */
-// blurred leaves down both sides of a section; the right side is the left one flipped
-const sideLeaves = () => ['l', 'r'].map((s) => `<div class="v2-side v2-side--${s}" aria-hidden="true">${[1, 2, 3].map((n) => `<img src="/assets/leaf-${n}.webp" alt="" />`).join('')}</div>`).join('');
+// a blurred fan of three leaves at each side of a section; the right one is flipped and sits higher
+const sideLeaves = () => ['l', 'r'].map((s) => `<div class="v2-side v2-side--${s}" aria-hidden="true">${[2, 3, 3].map((n) => `<img src="/assets/leaf-${n}.webp" alt="" />`).join('')}</div>`).join('');
 function contactPage2() {
   const phone = SOCIAL.phone, wa = SOCIAL.whatsapp;
   const rows = [
