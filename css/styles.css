@@ -1967,13 +1967,13 @@ body.is-v2 main > .v2-strip:last-child { padding-bottom: var(--v2-sec-gap); }
 .v2-field small { display: none; font-size: 12.5px; color: #c0392b; }
 .v2-field.invalid input, .v2-field.invalid select, .v2-field.invalid textarea { border-color: #d93025; }
 .v2-field.invalid small { display: block; }
-.v2-form__send { margin-top: 22px; height: 50px; padding: 0 30px; font-size: 16px; }
+.v2-form__send { position: relative; z-index: 1; margin-top: 22px; height: 50px; padding: 0 30px; font-size: 16px; }
 .v2-form__send svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
 .v2-form__msg { margin: 12px 0 0; font-size: 14px; color: var(--v2-g); font-weight: 700; }
 .v2-form__msg:empty { display: none; }
 .v2-form__leaves { position: absolute; right: 14px; bottom: 6px; width: 200px; height: auto; pointer-events: none; }
 @media (max-width: 1099px) { .v2-form__leaves { width: 160px; } }
-@media (max-width: 767px) { .v2-form__leaves { width: min(100px, 100vw - 274px); right: 8px; bottom: 10px; } }
+@media (max-width: 767px) { .v2-form__leaves { width: min(160px, 100vw - 215px); right: 8px; bottom: 8px; } }
 .v2-faq { margin-top: clamp(30px, 3vw, 40px); }
 .v2-faq .v2-title { margin-bottom: 18px; }
 .v2-faq .v2-title h2 { font-size: clamp(22px, 2vw, 28px); }
