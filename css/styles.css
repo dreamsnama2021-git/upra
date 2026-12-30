@@ -2828,8 +2828,8 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
 .h-hero__soap { --d: calc(var(--sw) * .3); position: absolute; left: 0; bottom: 0; width: 100%; visibility: hidden; transform-style: preserve-3d; transition: transform .6s var(--ease); }
 .h-hero__soap.on { visibility: visible; }
 .h-hero__soap img { display: block; width: 100%; height: auto; }
-.h-hero__soap .h-hero__slice { display: none; position: absolute; inset: 0; height: 100%; transform: translateZ(calc(var(--d) * var(--z) * -1)); filter: brightness(.86); }
-.h-hero__stage.is-spinning .h-hero__slice { display: block; }
+.h-hero__soap .h-hero__slice { position: absolute; inset: 0; height: 100%; transform: translateZ(calc(var(--d) * var(--z) * -1)); filter: brightness(.86); }
+.h-hero__stage.is-spinning { --slice: block; }
 .h-hero__stage.is-spinning .h-hero__soap { transition: none; transform: translateY(calc(var(--up) * -14%)) scale(calc(1 - var(--up) * .22)) translateZ(calc(var(--d) * -.5)) rotateY(var(--turn)) translateZ(calc(var(--d) * .5)); }
 @media (min-width: 768px) {
   .h-hero { --bh: max(88svh, 600px); --ph: max(var(--bh), calc(100vw / 2.293)); --rest: calc(var(--bh) * .5 + var(--ph) * .306); --word-lift: .442; }

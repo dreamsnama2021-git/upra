@@ -1,0 +1,3 @@
+# Browsers check for a newer page, CSS and JS on every visit
+/*
+  Cache-Control: public, max-age=0, must-revalidate

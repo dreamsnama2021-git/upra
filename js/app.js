@@ -1,7 +1,7 @@
 /* ==========================================================================
    UPRA — application: store, router, pages, interactions
    ========================================================================== */
-import { STORE, PRODUCTS, CATEGORIES, BENEFITS, BOTANICALS, FAQS, SOCIAL } from './data.js';
+import { STORE, PRODUCTS, CATEGORIES, BENEFITS, BOTANICALS, FAQS, SOCIAL } from './data.js?v=a8dc0318';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -665,7 +665,7 @@ function mountHome(root) {
   if (!reduceMotion) soaps.forEach((el) => {
     const src = el.firstElementChild.src;
     for (let k = 1; k <= 28; k++) {
-      const im = new Image(); im.src = src; im.alt = ''; im.className = 'h-hero__slice'; im.style.setProperty('--z', k / 28);
+      const im = new Image(); im.src = src; im.alt = ''; im.className = 'h-hero__slice'; im.style.display = 'var(--slice, none)'; im.style.setProperty('--z', k / 28);
       if (k === 28) im.style.filter = 'none';
       el.append(im);
     }
@@ -1826,7 +1826,7 @@ async function boot() {
   try { await Promise.race([Promise.all([document.fonts.load('600 64px "Quicksand"'), document.fonts.load('400 16px "Nunito"'), document.fonts.load('400 30px "Jost"'), document.fonts.load('600 60px "Oswald"'), document.fonts.load('600 30px "Jost"')]), new Promise((r) => setTimeout(r, 2500))]); } catch {}
   progress(0.2);
   try {
-    const mod = await import('./soap3d.js');
+    const mod = await import('./soap3d.js?v=64ebf8c4');
     if (mod.webglAvailable()) { await mod.preloadLogo(); three = mod; }
   } catch (e) { console.warn('3D engine unavailable, using static imagery', e); }
   progress(0.35);

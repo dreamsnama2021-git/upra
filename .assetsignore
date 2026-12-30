@@ -8,4 +8,5 @@ node_modules
 screenshots
 server.js
 README.md
+tools
 wrangler.jsonc
