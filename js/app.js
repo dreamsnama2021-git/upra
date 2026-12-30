@@ -1409,6 +1409,7 @@ const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['her
 const GALLERY = {
   'de-tan': [['1', 'Side view'], ['2', 'With its pack'], ['3', 'Front view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
   'amber-oud': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
+  'neem-tulsi': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
   'rice-potato': [['1', 'Front view'], ['2', 'With its pack'], ['3', 'Side view'], ['4', 'Back view'], ['cover', 'With its ingredients'], ['front-back', 'Front and back']],
 };
 const pdp2Views = (p) => GALLERY[p.id] || PDP2_VIEWS;
