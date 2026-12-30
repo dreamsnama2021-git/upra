@@ -536,7 +536,7 @@ function homePage() {
    <div class="h-hero__sticky">
     <div class="h-hero__word" aria-hidden="true"><span>${esc(PRODUCTS[homeState.i].name)}</span></div>
     <div class="h-hero__stage">
-      ${PRODUCTS.map((x, i) => `<img class="h-hero__soap${i === 0 ? ' on' : ''}" src="/assets/hero-soaps/${x.id}.webp" alt="${esc(x.name)} soap bar by UPRA" width="1200" height="${x.id === 'de-tan' ? 580 : 510}" decoding="async" fetchpriority="${i === 0 ? 'high' : 'low'}" />`).join('')}
+      ${PRODUCTS.map((x, i) => `<div class="h-hero__soap${i === 0 ? ' on' : ''}"><img src="/assets/hero-soaps/${x.id}.webp" alt="${esc(x.name)} soap bar by UPRA" width="1200" height="${x.id === 'de-tan' ? 580 : 510}" decoding="async" fetchpriority="${i === 0 ? 'high' : 'low'}" /></div>`).join('')}
     </div>
     <div class="h-hero__copy">
       <span class="eyebrow">Two Layers Bars · 125 g</span>
@@ -659,11 +659,45 @@ function mountHome(root) {
   };
   fitWord(); document.fonts?.ready.then(fitWord);
   listen(window, 'resize', fitWord);
+  // Changing bars: one full turn, the next bar taking over while the soap is side-on.
+  // Copies of the photo stacked behind it give the bar real thickness as it turns.
+  const stage = $('.h-hero__stage', root), soaps = $$('.h-hero__soap', root);
+  if (!reduceMotion) soaps.forEach((el) => {
+    const src = el.firstElementChild.src;
+    for (let k = 1; k <= 28; k++) {
+      const im = new Image(); im.src = src; im.alt = ''; im.className = 'h-hero__slice'; im.style.setProperty('--z', k / 28);
+      if (k === 28) im.style.filter = 'none';
+      el.append(im);
+    }
+  });
+  let shown = homeState.i, spin = null, queued = null, spinRaf = 0;
+  cleanups.push(() => cancelAnimationFrame(spinRaf));
+  const showSoap = (i) => { shown = i; soaps.forEach((el, k) => el.classList.toggle('on', k === i)); };
+  const spinTo = (i, dir) => {
+    if (reduceMotion) { showSoap(i); return; }
+    if (spin) { if (spin.swapped) queued = [i, dir]; else spin.to = i; return; }
+    if (i === shown) return;
+    spin = { to: i, dir, t0: performance.now(), swapped: false };
+    stage.classList.add('is-spinning');
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, now - spin.t0) / 1100);
+      const e = t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) * (1 - t);
+      const up = Math.sin(Math.PI * t);
+      if (!spin.swapped && e >= 0.25) { spin.swapped = true; showSoap(spin.to); }
+      stage.style.setProperty('--turn', (e * 360 * spin.dir).toFixed(2) + 'deg');
+      stage.style.setProperty('--up', up.toFixed(3));
+      if (t < 1) { spinRaf = requestAnimationFrame(step); return; }
+      spin = null; stage.classList.remove('is-spinning');
+      if (queued) { const q = queued; queued = null; spinTo(...q); }
+    };
+    spinRaf = requestAnimationFrame(step);
+  };
   const goHero = (i) => {
+    const dir = i < homeState.i ? -1 : 1;
     homeState.i = (i + PRODUCTS.length) % PRODUCTS.length;
     const p = PRODUCTS[homeState.i];
     setWord(p.name);
-    $$('.h-hero__soap', root).forEach((el, k) => el.classList.toggle('on', k === homeState.i));
+    spinTo(homeState.i, dir);
     swap($('#heroInfo', root), heroInfo(p));
     $('#heroCount', root).textContent = `0${homeState.i + 1} / 0${PRODUCTS.length}`;
     $$('.h-hero__progress i', root).forEach((d, k) => d.classList.toggle('on', k === homeState.i));

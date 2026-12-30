@@ -2823,8 +2823,14 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
    --bh = banner height, --ph = drawn height of the podium photo, --rest = where the soap touches the podium. */
 .h-hero__stage { --sw: calc(var(--ph) * .54); top: var(--rest); bottom: auto; left: calc(50% + var(--ph) * .127); width: var(--sw); height: 0; aspect-ratio: auto; translate: none; }
 .h-hero__stage::before { content: ''; position: absolute; left: 3%; right: 1%; bottom: calc(var(--sw) * -.034); height: calc(var(--sw) * .12); border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 38, 12, .55), rgba(70, 38, 12, .22) 60%, transparent); filter: blur(7px); }
-.h-hero__soap { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; opacity: 0; visibility: hidden; transform: translateY(-9%) scale(.94); transform-origin: 50% 100%; transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
-.h-hero__soap.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease .2s, transform .8s var(--ease) .2s, visibility 0s .2s; }
+.h-hero__stage { perspective: calc(var(--sw) * 3.4); perspective-origin: 50% calc(var(--sw) * -.24); }
+.h-hero__stage::before { opacity: calc(1 - var(--up, 0) * .55); transform: scaleX(calc(1 - var(--up, 0) * .35)); }
+.h-hero__soap { --d: calc(var(--sw) * .3); position: absolute; left: 0; bottom: 0; width: 100%; visibility: hidden; transform-style: preserve-3d; transition: transform .6s var(--ease); }
+.h-hero__soap.on { visibility: visible; }
+.h-hero__soap img { display: block; width: 100%; height: auto; }
+.h-hero__soap .h-hero__slice { display: none; position: absolute; inset: 0; height: 100%; transform: translateZ(calc(var(--d) * var(--z) * -1)); filter: brightness(.86); }
+.h-hero__stage.is-spinning .h-hero__slice { display: block; }
+.h-hero__stage.is-spinning .h-hero__soap { transition: none; transform: translateY(calc(var(--up) * -14%)) scale(calc(1 - var(--up) * .22)) translateZ(calc(var(--d) * -.5)) rotateY(var(--turn)) translateZ(calc(var(--d) * .5)); }
 @media (min-width: 768px) {
   .h-hero { --bh: max(88svh, 600px); --ph: max(var(--bh), calc(100vw / 2.293)); --rest: calc(var(--bh) * .5 + var(--ph) * .306); --word-lift: .442; }
   .h-hero__sticky { background-size: auto var(--ph); background-position: center; }
@@ -2839,10 +2845,9 @@ body.is-home .h-close + .h-contact { padding-top: 0; }
   .h-hero__sticky { background-size: auto var(--ph); }
   .h-hero__stage { top: var(--rest); left: calc(50% + var(--ph) * .127); width: var(--sw); }
 }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .h-hero__stage:hover .h-hero__soap.on { transform: translateY(-3%); transition: transform .6s var(--ease); } }
-@media (prefers-reduced-motion: reduce) { .h-hero__soap, .h-hero__soap.on { transform: none; transition: opacity .2s; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .h-hero__stage:not(.is-spinning):hover .h-hero__soap.on { transform: translateY(-3%); } }
 /* these four are photographed at a slight tilt: level them so they sit flat on the podium */
-.h-hero__soap:not(:first-child) { transform-origin: 10% 100%; rotate: 2.6deg; }
+.h-hero__soap:not(:first-child) img { transform-origin: 10% 100%; rotate: 2.6deg; }
 /* upright tablets: podium in the middle, slightly smaller soap */
 @media (min-width: 768px) and (max-aspect-ratio: 1/1) {
   .h-hero { --word-lift: .4; }
