@@ -1141,8 +1141,8 @@ function mountLoop(root) {
 const storySection = (cls = '') => `<section class="v2-story ${cls}" aria-labelledby="v2-story">
     <div class="container v2-story__grid">
       <div class="v2-story__img" data-reveal="left">
-        <img data-photo="neem-tulsi:card" src="${photoSrc(PRODUCTS[2], 'card')}" alt="Neem-Tulsi bathing bar" loading="lazy" />
-        <img data-photo="de-tan:card" src="${photoSrc(PRODUCTS[0], 'card')}" alt="De-Tan bathing bar" loading="lazy" />
+        <img src="/assets/story-neem-tulsi.webp" alt="Neem-Tulsi bathing bar on a stone slab with neem and tulsi leaves" width="1254" height="1254" loading="lazy" />
+        <img src="/assets/story-cream-bar.webp" alt="Cream UPRA bathing bar with orange specks on a stone slab" width="800" height="800" loading="lazy" />
       </div>
       <div class="v2-story__text" data-reveal>
         <span class="v2-eyebrow">Our Story</span>

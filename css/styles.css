@@ -2040,7 +2040,7 @@ body.is-v2 main > .v2-strip:last-child { padding-bottom: var(--v2-sec-gap); }
 .v2-story__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 4.5vw, 72px); align-items: center; }
 .v2-story__img { position: relative; min-height: 0; align-self: auto; aspect-ratio: 1.25; overflow: visible; }
 .v2-story__img img { position: absolute; object-fit: cover; border-radius: 16px; box-shadow: 0 26px 44px -30px rgba(31, 74, 20, .6); }
-.v2-story__img img:first-child { inset: 0 18% 14% 0; width: 82%; height: 86%; }
+.v2-story__img img:first-child { inset: 0 18% 14% 0; width: 82%; height: 86%; object-position: 50% 45%; }
 .v2-story__img img:last-child { right: 0; bottom: 0; width: 44%; height: 46%; border: 6px solid var(--v2-cream); }
 .v2-story__text { padding: 0; }
 .v2-story__text h2 { margin-top: 12px; }
