@@ -1304,7 +1304,7 @@ function aboutPage1() {
       <a href="/shop" class="btn magnetic">Shop all bars ${I.arrow}</a>
     </div>
     <div class="a1-mosaic">
-      <figure data-reveal="up">${photo('neem-tulsi', 'Neem-Tulsi bathing bar with neem and tulsi leaves')}</figure>
+      <figure data-reveal="up"><img src="/assets/about-story.webp" alt="Amber Oud and Coolaqua bathing bars on a stone slab" loading="lazy" decoding="async" width="960" height="1280" /></figure>
       <figure data-reveal="up" style="--d:.12s">${photo('de-tan', 'De-Tan bathing bar with saffron and sandalwood')}</figure>
       <figure data-reveal="up" style="--d:.24s">${photo('rice-potato', 'Rice Potato bathing bar with rice and potato')}</figure>
     </div>
