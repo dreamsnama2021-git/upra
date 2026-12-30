@@ -1404,8 +1404,8 @@ function mountContact2(root) {
 }
 
 /* ---------- PRODUCT DETAIL ---------- */
-const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['hero', 'Angled view'], ['top', 'Top view'], ['stack', 'Stacked bars']];
-const pdp2Src = (p, v) => (v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
+const PDP2_VIEWS = [['card', 'In the setting'], ['pack', 'With its pack'], ['hero', 'Angled view'], ['top', 'Top view'], ['cover', 'With its ingredients']];
+const pdp2Src = (p, v) => (v === 'cover' ? `/assets/collection/${p.id}.webp` : v === 'card' || v === 'pack' ? photoSrc(p, v) : img(p, v));
 const pdp2Cart = v2svg('<path d="M1.8 3.6h2.9l2.6 11.3h10.4l2.3-8H6"/><circle cx="9.2" cy="19.2" r="1.5"/><circle cx="16.8" cy="19.2" r="1.5"/>');
 function productPage2() {
   const p = byId(route.params.id);
